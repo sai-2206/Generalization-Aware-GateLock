@@ -1,4 +1,57 @@
-# GateLock base-paper reproduction
+# Generalization-Aware GateLock: Fault-Impact-Based Gate Selection for Input-Dependent Logic Locking
+
+**Authors:** T. Chakri, M. K V N P Sai Dinesh, and T. Sree R Vikas Gowd  
+**Affiliation:** Electronics and Communication Department, Amrita Vishwa Vidyapeetham, Bengaluru  
+**License:** [MIT](LICENSE) · **Reference Baseline Paper:** [GateLock (IEEE TVLSI 2024)](https://doi.org/10.1109/TVLSI.2023.3340350)
+
+This repository provides (1) a frozen, formally verified SystemVerilog/Python reproduction of the **GateLock** input-dependent key-based logic locking (IDKLL) baseline across ISCAS'85 benchmarks (`C17`, `C432`, `C880`, `C1908`), and (2) an isolated comparative evaluation (`novelty_v1/`) of **Random Selection**, a deterministic **Greedy Reference**, and our proposed **Generalization-Aware** gate-selection method (`5`-fold population-std penalty with $\alpha = 1.0$ and base-$e$ normalized primary-output entropy regularization with $\lambda = 5.0$, tuned strictly on `C432` validation data and transferred without retuning).
+
+## Key Verified Outcomes (Software-Only Evaluation)
+
+- **Frozen Baseline Integrity:** `68/68` canonical Task J baseline files match SHA-256 digests (`check_baseline_freeze.py`).
+- **Disjoint Vector Splits:** `33/33` dataset checks pass (`10,000` train / `5,000` validation / `5,000` held-out test vectors per benchmark, zero cross-split or historical overlap).
+- **Formal & Synthesis Verification:** `114/114` Yosys `sat -verify` equivalence proofs (`PASS_EQUIVALENT`) and `111/111` generic Yosys syntheses (`$scopeinfo` excluded).
+- **Functional Cross-Checks (`T1–T4`):** `108/108` primary RTL invocations and `432/432` RTL-vs-Python metric cross-checks pass (`188/192` secondary seed cross-checks pass; `1` Windows Icarus driver crash on `c432/random_seed3/g16/test` is preserved as `FAIL_COMPILE` and covered by Python `model_corruption.py`).
+
+### Held-Out Test T2 Bit Corruption (`BC%`, `N = 5,000`)
+
+| Benchmark | Method | `G=8` | `G=16` | `G=32` | `G=64` |
+| --- | --- | ---: | ---: | ---: | ---: |
+| **C432** (`36` PI, `7` PO) | `random_frozen_seed1` | `26.5143%` | `29.6400%` | `36.6743%` | `37.5000%` |
+| **C432** | `greedy_ref` | `40.3686%` | `40.7629%` | `40.7771%` | **`42.0057%`** |
+| **C432** | `gen_aware` | **`42.1829%`** | **`45.5029%`** | **`45.2200%`** | `41.3714%` |
+| **C880** (`60` PI, `26` PO) | `random_frozen_seed1` | `12.0262%` | `8.9077%` | `15.3223%` | `28.5954%` |
+| **C880** | `greedy_ref` | `33.4431%` | **`48.0662%`** | **`53.7669%`** | `54.5492%` |
+| **C880** | `gen_aware` | `33.4431%` | `47.9115%` | `53.6992%` | **`54.9954%`** |
+| **C1908** (`33` PI, `25` PO) | `random_frozen_seed1` | `20.8984%` | `23.0920%` | `30.9496%` | `38.2768%` |
+| **C1908** | `greedy_ref` | **`36.1352%`** | `68.0248%` | **`95.7144%`** | `95.5544%` |
+| **C1908** | `gen_aware` | `36.1064%` | **`68.0272%`** | `95.6800%` | **`95.5904%`** |
+
+*(Scope boundaries: generic Yosys logic cells do not replace Vivado FPGA LUT/timing/power PPA for novelty circuits, and wrong-key fault corruption does not prove SAT/SMT or structural-attack resistance. See [corrected achievements and limitations](results/task_p1_publication_readiness/corrected_achievements_and_limitations.md).)*
+
+## Repository Structure
+
+- [`rtl/`](rtl/) & [`benchmarks/`](benchmarks/) & [`generated/`](generated/) — Canonical 6 locked primitives, `gl_key2`/`key_mem` LUT memory, ISCAS'85 `.bench` netlists, and frozen baseline RTL.
+- [`novelty_v1/`](novelty_v1/README.md) — Isolated comparative workspace: disjoint `.mem` splits (`datasets/`), gate selectors (`selectors/`), generated circuits (`generated/`), and verification/audit pipelines (`pipeline/`).
+- [`scripts/`](scripts/) & [`verification/`](verification/) & [`security/`](security/) — Netlist parser, Verilog generator, packed/scalar testbenches, Yosys formal miters, and baseline SAT/brute-force/theory scripts.
+- [`results/task_p1_publication_readiness/`](results/task_p1_publication_readiness/TASK_P1_REPORT.md) & [`results/task_o_final_closure/`](results/task_o_final_closure/TASK_O_REPORT.md) — Consolidated audited CSVs, `PNG`/`PDF`/`SVG` publication figures, and non-destructive [software demonstration guide](results/task_p1_publication_readiness/corrected_software_demonstration_guide.md).
+- [`publication/task_q2_ieee_final/`](publication/task_q2_ieee_final/TASK_Q2_REPORT.md) & [`publication/`](publication/Generalization_Aware_Fault_Impact_Based_Gate_Selection_for_Input_Dependent_Logic_Locking__2_.pdf) — Six-page IEEE conference LaTeX source (`main.tex`, `references.bib`, vector figures) and compiled PDF.
+- [`docs/`](docs/) & [`manifests/`](manifests/) & [`vivado/`](vivado/) — Authoritative specifications, threat model, Vivado import manifests, and historical OOC Vivado scripts/wrappers.
+
+## Quick Non-Destructive Verification
+
+```powershell
+# Verify 68/68 frozen baseline files, 33/33 disjoint dataset checks, and full Task O/P1 audit accounting
+python novelty_v1/pipeline/check_baseline_freeze.py --phase verify
+python novelty_v1/pipeline/dataset_gen.py --benchmark c432 --verify-only
+python novelty_v1/pipeline/dataset_gen.py --benchmark c880 --verify-only
+python novelty_v1/pipeline/dataset_gen.py --benchmark c1908 --verify-only
+python novelty_v1/pipeline/audit_task_p1.py --verify-only
+```
+
+---
+
+## GateLock base-paper reproduction
 
 The canonical project contains the original, open and activated GateLock designs for C432, C880 and C1908. The design matrix includes 8, 16, 32 and 64 randomly selected two-input replacements per benchmark. C17 and the paper's XOR example are separate functional demonstrations. See the [implementation report](docs/implementation_report.md), [run status](results/status.csv), [reuse manifest](docs/reuse_manifest.csv) and [authoritative specification](docs/GateLock_Implementation_Specification.md). [Reference paper](https://doi.org/10.1109/TVLSI.2023.3340350)
 

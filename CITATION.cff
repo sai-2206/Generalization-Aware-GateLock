@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it using the metadata below."
+title: "Generalization-Aware Fault-Impact-Based Gate Selection for Input-Dependent Logic Locking"
+type: software
+authors:
+  - family-names: "T."
+    given-names: "Chakri"
+    affiliation: "Amrita Vishwa Vidyapeetham, Bengaluru"
+    email: "bl.en.u4ece23252@bl.students.amrita.edu"
+  - family-names: "Muvvala"
+    given-names: "K V N P Sai Dinesh"
+    affiliation: "Amrita Vishwa Vidyapeetham, Bengaluru"
+    email: "bl.en.u4ece23259@bl.students.amrita.edu"
+  - family-names: "T."
+    given-names: "Sree R Vikas Gowd"
+    affiliation: "Amrita Vishwa Vidyapeetham, Bengaluru"
+    email: "bl.en.u4ece23251@bl.students.amrita.edu"
+repository-code: "https://github.com/sai-2206/Generalization-Aware-GateLock"
+license: MIT
+keywords:
+  - hardware-security
+  - logic-locking
+  - gatelock
+  - idkll
+  - fault-impact
+  - formal-verification
+  - iscas85
