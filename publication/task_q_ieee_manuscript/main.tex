@@ -1,0 +1,250 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{balance}
+
+\begin{document}
+
+\title{Generalization-Aware Fault-Impact-Based Gate Selection for Input-Dependent Logic Locking}
+
+\author{
+\IEEEauthorblockN{Author Placeholder 1\IEEEauthorrefmark{1}, Author Placeholder 2\IEEEauthorrefmark{1}, Author Placeholder 3\IEEEauthorrefmark{1}, and Author Placeholder 4\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}[Department and Institution Placeholder]\\
+Email: \{author1-email-placeholder, author2-email-placeholder, author3-email-placeholder, author4-email-placeholder\}@domain.placeholder}
+}
+
+\maketitle
+
+\begin{abstract}
+Logic locking protects integrated-circuit intellectual property against untrusted fabrication entities, yet selecting which gates to lock strongly shapes functional wrong-key corruption. Conventional GateLock evaluation pairs input-dependent locked gates with random gate selection, which can underutilize available fault-propagation paths, while single-split greedy selection risks overfitting to one training sample without accounting for subset dispersion or output imbalance. This paper presents a reproducible, software-based comparative study pairing a frozen GateLock architectural baseline with a generalization-aware fault-impact gate-selection methodology. The proposed selector augments mean training wrong-key bit corruption across five folds with a population standard-deviation stability penalty and base-$e$ normalized primary-output entropy regularization, tuned solely on C432 training and validation data and transferred without retuning to C880 and C1908 over nested gate counts $G \in \{8, 16, 32, 64\}$. Using mutually disjoint 10,000-vector training, 5,000-vector validation, and 5,000-vector held-out test splits, all 36 primary configurations pass 108/108 packed Register-Transfer-Level simulations, 432/432 primary metric cross-checks, 114/114 Yosys formal equivalence proofs, 111/111 generic synthesis runs, and 33/33 dataset integrity checks while preserving 68 manifest-listed baseline artifacts. On held-out test vectors, the proposed selector raises T2 bit corruption over frozen seed-1 random locking across all 12/12 configurations (up to $+64.7304$~percentage points on C1908, peaking at $95.6800\%$ at $G=32$ and reaching $95.5904\%$ at $G=64$). Against a deterministic greedy reference across the 12 test pairs, outcomes are benchmark-dependent: the proposed method leads on 6 pairs, ties on 1, and trails on 5 for T2 bit corruption and 5-subset dispersion---achieving clear gains on C432 ($G=8,16,32$) while performing comparably on C880 and C1908---with similar generic Yosys cell counts. These results show that generalization-aware regularization improves stability and corruption where single-split greedy selection is noisy without claiming universal dominance or cryptographic attack proof.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Hardware security, input-dependent logic locking, GateLock, fault-impact gate selection, generalization stability, formal equivalence verification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Globalized semiconductor manufacturing exposes integrated-circuit (IC) intellectual property (IP) to unauthorized cloning, overproduction, and reverse engineering in untrusted foundries~\cite{roy2008epic,rajendran2015fault,roshan2021y86}. Logic locking mitigates these risks by inserting key-programmable structures so the netlist operates correctly only when activated by a secret key stored in tamper-resistant memory~\cite{roy2008epic,yasin2017sfll}. However, classical static key-based locking proved susceptible to Boolean satisfiability (SAT) attacks that prune incorrect keys iteratively using distinguishing input patterns~\cite{subramanyan2015sat}. Subsequent point-function defenses traded output corruptibility for exponential SAT resistance, motivating approximate, double-dip, bypass, and structural attacks~\cite{yasin2016sarlock,xie2016antisat,shamsi2017appsat,shen2017doubledip,sirone2020fall}.
+
+To combine high output corruption with SAT resistance and low overhead, Rathor et al.~\cite{rathor2024gatelock} introduced GateLock, an input-dependent key-based logic locking (IDKLL) architecture that replaces selected internal gates with input-dependent locked primitives driven by a local key memory. Recent comparative studies continue to examine IDKLL alongside point-function locking schemes such as SARLock~\cite{bysani2025idkll}. Crucially, however, GateLock defines an architectural primitive and key-mapping mechanism, whereas \emph{which gates are selected for replacement} governs functional corruption under invalid keys~\cite{rajendran2015fault}. Relying on random gate selection leaves fault observability uneven across inputs and primary outputs (POs), while purely greedy selection on a single training dataset can over-concentrate corruption on specific outputs or fluctuate across unseen workloads.
+
+In this work, we strictly separate the reproduced GateLock hardware architecture~\cite{rathor2024gatelock} from our original methodological contribution: an evaluation-isolated comparative study of random baseline selection, a newly implemented training-set greedy reference, and a proposed generalization-aware selector. Using fixed ISCAS'85 combinational benchmarks~\cite{brglez1985iscas} under a strictly software-based verification flow, our contributions are:
+\begin{enumerate}
+    \item A frozen, manifest-verified baseline reproduction of the six GateLock primitives and two-row LUT key memory (68/68 manifest-listed reference artifacts preserved) paired with explicit architectural and threat-model boundary notes.
+    \item A generalization-aware gate-selection formulation incorporating 5-fold population standard-deviation regularization and base-$e$ normalized PO entropy across disjoint training, validation, and held-out test splits.
+    \item A cross-benchmark comparative evaluation (36 primary configurations across C432, C880, and C1908 without parameter retuning) backed by 108/108 primary Register-Transfer-Level (RTL) simulations, 432/432 primary cross-checks, 114/114 formal equivalence checks, and 111/111 generic Yosys cell counts, reporting both favorable and unfavorable outcomes transparently.
+\end{enumerate}
+
+\section{Related Work}
+\subsection{Classical Logic Locking and SAT-Era Defenses}
+Random XOR/XNOR key-gate insertion (EPIC) established combinational logic locking~\cite{roy2008epic}, after which Rajendran et al.~\cite{rajendran2012dac,rajendran2015fault} demonstrated that unguided insertion enables attackers to sensitize individual key bits and introduced fault-analysis metrics connecting IC testing to output corruptibility. Subramanyan et al.~\cite{subramanyan2015sat} formulated the oracle-guided SAT attack, motivating point-function countermeasures such as SARLock~\cite{yasin2016sarlock} and Anti-SAT~\cite{xie2016antisat} that restrict pruning per distinguishing input query. Because point-function designs suffer low output error rates, approximate and structural attacks—AppSAT~\cite{shamsi2017appsat}, Double DIP~\cite{shen2017doubledip}, and FALL~\cite{sirone2020fall}—as well as stripped-function and cascaded architectures (SFLL~\cite{yasin2017sfll}, CAS-Lock~\cite{shakya2020caslock}) emerged around the security--corruptibility trade-off. Across hardware IP security, researchers at Amrita Vishwa Vidyapeetham have explored logic locking in Y86 processors~\cite{roshan2021y86}, trustworthy scan obfuscation for wireless applications~\cite{shiny2022scan}, side-channel path-delay and supervised machine-learning netlist analysis for hardware Trojan detection~\cite{tiwari2023trojan,gowtham2021trojan}, and IDKLL versus SARLock trade-offs~\cite{bysani2025idkll}.
+
+\subsection{Input-Dependent Locking and Selection Research Gap}
+GateLock~\cite{rathor2024gatelock} replaces fixed global keys with two-input key pairs that vary dynamically with gate inputs through distributed LUT key memories, invalidating fixed-key SAT assumptions~\cite{rathor2024gatelock,bysani2025idkll}. Nevertheless, GateLock's published evaluation emphasized random gate replacement over unpartitioned workload vectors. Two methodological gaps remain open: (i) strict isolation between selection training sets, validation hyperparameter tuning, and held-out evaluation workloads; and (ii) quantifying whether variance- and PO-entropy-regularized greedy selection improves unseen-workload corruption stability across diverse multi-output benchmarks without circuit-specific retuning. Our study examines these gaps directly without claiming exclusivity in broader fault-guided locking literature.
+
+\section{Baseline GateLock Architecture}
+Fig.~\ref{fig:arch} summarizes the reproduced GateLock architecture derived from~\cite{rathor2024gatelock} and preserved verbatim in our frozen baseline. GateLock operates at the gate level on eligible two-input gates parsed from unlocked ISCAS'85 combinational netlists~\cite{brglez1985iscas}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig_arch_gatelock.pdf}
+    \caption{Reproduced GateLock architecture: (1) eligible two-input gate selection from the unlocked netlist, (2) two-row LUT key memory \texttt{gl\_key2} and locked primitive cell, and (3) three generated RTL evaluation wrappers.}
+    \label{fig:arch}
+\end{figure}
+
+\subsection{Six Locked Primitives and LUT Key Memory}
+The canonical library implements six deterministic two-input combinational cells---\texttt{locked\_and}, \texttt{locked\_nand}, \texttt{locked\_or}, \texttt{locked\_nor}, \texttt{locked\_xor}, and \texttt{locked\_xnor}---driven by original gate inputs $(A, B)$ and two key inputs $(K_1, K_2)$. For example, \texttt{locked\_and} and \texttt{locked\_xor} realize:
+\begin{align}
+    Y_{\text{AND}} &= (K_2 \land \neg A) \lor (K_2 \land B) \lor (\neg K_1 \land A \land \neg B), \label{eq:locked_and}\\
+    Y_{\text{XOR}} &= (\neg K_1 \land B) \lor (K_2 \land \neg B) \lor (K_1 \land \neg A \land \neg B). \label{eq:locked_xor}
+\end{align}
+In~\eqref{eq:locked_and}, programming $(K_1, K_2) = (0,0)$ when $A=0$ holds $Y_{\text{AND}}=0$, while $(K_1, K_2)=(1,1)$ when $A=1$ yields $Y_{\text{AND}} = B$, reproducing $A \land B$ across all four input states~\cite{rathor2024gatelock}. Consistent with our implementation audit, the frozen RTL matches the circuit diagrams of~\cite{rathor2024gatelock} where the published Fig.~3 OR and XOR captions differed in $\neg K_1$ versus $K_1$. Each replaced gate pairs with a parameterized combinational two-row lookup module (\texttt{gl\_key2}) addressed by input $A$: row \texttt{INIT[1:0]} supplies $(K_1,K_2)$ for $A=0$ and row \texttt{INIT[3:2]} serves $A=1$, giving $4G$ logical LUT bits for $G$ replaced gates. Valid activation sets \texttt{GOOD\_INIT = 4'b1100}, whereas all-bad wrong-key injection applies \texttt{BAD\_INIT = 4'b0011}.
+
+\subsection{Generated Wrappers and Baseline Reproduction Findings}
+RTL generation emits three synthesis roles per configuration: (i) \texttt{\_open}, exposing external $2G$-bit \texttt{key\_in} ports without embedded memory; (ii) \texttt{\_top}, instantiating $G$ embedded \texttt{gl\_key2} LUT modules; and (iii) \texttt{\_activity\_fixture}, multiplexing runtime \texttt{init\_i} and \texttt{fixed\_i} patterns via \texttt{use\_fixed} for simulation tests. Under \texttt{GOOD\_INIT}, synthesis tools can constant-propagate the local $A$-addressed rule~\cite{rathor2024gatelock}. All 68 manifest-listed canonical baseline files match Task~J SHA-256 checksums (retaining historical pre-migration XC7A35T Vivado unlocked references of 56, 62, and 79 LUTs for C432, C880, and C1908), while 32/64/128-bit brute-force extensions and nine literature attacks from~\cite{rathor2024gatelock} remain outside our executed experimental scope.
+
+\section{Proposed Methodology}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig_meth_workflow.pdf}
+    \caption{Proposed comparative workflow: strict separation of baseline lock, disjoint training/validation/test splits, selector tuning on C432 train/validation only, unretuned cross-benchmark transfer, and multi-engine software verification.}
+    \label{fig:workflow}
+\end{figure}
+
+Fig.~\ref{fig:workflow} outlines our comparative methodology inside the isolated \texttt{novelty\_v1} workspace. All compared selectors choose nested gate prefixes $G \in \{8, 16, 32, 64\}$ from the same eligible gate pool per circuit, ordered deterministically by netlist index for tie breaking.
+
+\subsection{Compared Gate-Selection Strategies}
+\begin{enumerate}
+    \item \textbf{Frozen Seed-1 Random Baseline (\texttt{random\_frozen\_seed1}):} Shuffles the eligible pool deterministically with seed~1 (plus seeds 2--5 as a secondary sensitivity check), ignoring training data.
+    \item \textbf{Deterministic Greedy Reference (\texttt{greedy\_ref}):} Because historical greedy scripts were absent from the active repository, we implemented a deterministic training-set baseline. At each step $t = 1 \dots 64$, it adds the remaining gate maximizing all-bad wrong-key bit corruption ($\text{BC\%}$) across the full training split.
+    \item \textbf{Proposed Generalization-Aware Selector (\texttt{gen\_aware}):} To avoid single-split overfitting and narrow PO localization, \texttt{gen\_aware} splits the $N_{\text{tr}}=10{,}000$ training vectors contiguously into $K=5$ folds ($2{,}000$ vectors each) and favors gates with high mean fold corruption, low inter-fold variance, and high PO entropy.
+\end{enumerate}
+
+\subsection{Exact Metric and Objective Definitions}
+For a vector set of size $n_{\text{vecs}}$ on a benchmark with $n_{\text{po}}$ primary outputs, let $y_{i,j}^{(g)}$ and $y_{i,j}^{(l)}$ denote golden and locked outputs ($j \in \{1,\dots,n_{\text{po}}\}$), and let $b_j = \sum_{i=1}^{n_{\text{vecs}}} (y_{i,j}^{(g)} \oplus y_{i,j}^{(l)})$. All-bad wrong-key T2 vector corruption ($\text{VC\%}$) and bit corruption ($\text{BC\%}$) are defined as:
+\begin{align}
+    \text{VC\%} &= \frac{100}{n_{\text{vecs}}} \sum_{i=1}^{n_{\text{vecs}}} \mathbb{I}\!\left[\bigvee_{j=1}^{n_{\text{po}}} (y_{i,j}^{(g)} \oplus y_{i,j}^{(l)})\right], \label{eq:vc}\\
+    \text{BC\%} &= \frac{100}{n_{\text{vecs}} \cdot n_{\text{po}}} \sum_{j=1}^{n_{\text{po}}} b_j. \label{eq:bc}
+\end{align}
+Let $B_j$ be the cumulative mismatched bits on output $j$ summed across all $K=5$ training folds. Output-corruption dispersion is quantified using base-$e$ normalized Shannon entropy $H_{\text{norm}}(\mathbf{B}) \in [0, 1]$ (set to $0$ when $\sum_r B_r = 0$ or $n_{\text{po}} \le 1$):
+\begin{equation}
+    p_j = \frac{B_j}{\sum_{r=1}^{n_{\text{po}}} B_r}, \qquad
+    H_{\text{norm}}(\mathbf{B}) = \frac{-\sum_{j:\,B_j>0} p_j \ln(p_j)}{\ln(n_{\text{po}})}. \label{eq:hent}
+\end{equation}
+For candidate gate $g_c$ appended to the selected prefix, let $\text{BC}_k$ be fold-$k$ bit corruption. \texttt{gen\_aware} selects $g_c$ maximizing:
+\begin{equation}
+    \text{Score}(g_c) = \mu_{\text{fold}}(\text{BC}) - \lambda \cdot \sigma_{\text{pop,fold}}(\text{BC}) + \alpha \cdot H_{\text{norm}}(\mathbf{B}), \label{eq:score}
+\end{equation}
+where $\sigma_{\text{pop,fold}}(\text{BC}) = \sqrt{\frac{1}{K}\sum_{k=1}^{K}(\text{BC}_k - \bar{\text{BC}})^2}$ uses population standard deviation (\texttt{pstdev}, $K=5$). Held-out subset variability partitions the $5{,}000$ test vectors into $5$ disjoint $1{,}000$-vector subsets using the same $K=5$ \texttt{pstdev} metric, whereas 5-seed random sensitivity reports sample standard deviation (\texttt{stdev}, $S-1=4$).
+
+\subsection{Validation Tuning and Unretuned Cross-Benchmark Transfer}
+Held-out test vectors are strictly locked out during parameter tuning. Over the $3 \times 3$ grid $\lambda \in \{0.5, 2.0, 5.0\}$ and $\alpha \in \{1.0, 5.0, 10.0\}$ evaluated on C432 training and validation splits alone, tuning maximized the mean across $G \in \{8, 16, 32, 64\}$ of:
+\begin{equation}
+    \text{ValObj}_G = \text{BC}_{\text{val}} - \left|\text{BC}_{\text{train}} - \text{BC}_{\text{val}}\right| + 5.0 \cdot H_{\text{norm,val}}. \label{eq:valobj}
+\end{equation}
+The winning configuration $(\lambda=5.0, \alpha=1.0)$ was frozen before any C880 or C1908 execution and transferred without retuning.
+
+\section{Experimental Setup}
+All experiments were performed in a strictly software-based evaluation environment on Windows 11 using \texttt{Python 3.12.10}, \texttt{Icarus Verilog / VVP 14.0} development (packed four-state simulation), and \texttt{Yosys 0.71+140} (SAT formal equivalence and generic synthesis). Hardware Vivado and XSim tools were intentionally omitted; accordingly, generic Yosys logic-cell counts exclude non-logic \texttt{\$scopeinfo} metadata and must not be equated with physical FPGA LUT counts, timing, or power.
+
+\begin{table}[t]
+\centering
+\caption{ISCAS'85 Benchmark Characteristics, Pools, and Dataset Hygiene}
+\label{tab:setup}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Benchmark & PIs & POs & Eligible 2-In Pool & Unique Disjoint Splits \\
+\midrule
+C432~\cite{brglez1985iscas} & 36 & 7 & 101 (64 NAND, 19 NOR, 18 XOR) & 10k / 5k / 5k \\
+C880~\cite{brglez1985iscas} & 60 & 26 & 255 (105 AND, 60 NAND, 29 OR, 61 NOR) & 10k / 5k / 5k \\
+C1908~\cite{brglez1985iscas} & 33 & 25 & 378 (30 AND, 347 NAND, 1 NOR) & 10k / 5k / 5k \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:setup} details each benchmark circuit and dataset layout. Per benchmark, $20{,}000$ unique pseudorandom input vectors are divided disjointly into $10{,}000$ training, $5{,}000$ validation, and $5{,}000$ held-out test vectors (passing 11/11 integrity checks per circuit, 33/33 total: zero internal duplicates, zero cross-split intersection, and zero overlap with historical baseline vectors). Crossing $3$ benchmarks $\times$ $3$ selectors $\times$ $4$ gate counts ($G \in \{8, 16, 32, 64\}$) yields $36$ primary comparative configurations evaluated across Python and packed RTL under four checks: \textbf{T1} (\texttt{GOOD\_INIT} equivalence), \textbf{T2} (\texttt{BAD\_INIT} all-bad key corruption), \textbf{T3} (mean corruption across $G$ single-gate faults), and \textbf{T4} (one seeded fixed external key pattern---distinct from our historical Task~E report, which averaged four SystemVerilog fixed patterns). Including secondary random-seed (seeds~2--5) runs on held-out test, the full verification plan spans $156$ packed RTL invocations ($108$ primary train/val/test invocations + $48$ secondary invocations) and $624$ Python-to-RTL metric cross-checks, alongside $114$ Yosys formal equivalence miters (\texttt{\_activated}, \texttt{\_open\_bench}, \texttt{\_single\_fault\_fixture}) and $111$ generic Yosys \texttt{synth} flows.
+
+\section{Results and Discussion}
+
+\subsection{Functional Correctness, Formal Equivalence, and Dataset Audits}
+Across all 36/36 primary configurations, every T1 activation check records $0$ vector mismatches and $0$ bit mismatches under \texttt{GOOD\_INIT}. All 108/108 primary train, validation, and held-out test RTL invocations pass and match Python metrics on 432/432 primary T1--T4 cross-checks. Yosys formal equivalence succeeds on 114/114 proofs ($38/38$ per circuit), generic synthesis completes 111/111 runs ($37/37$ per circuit), dataset audits pass 33/33, and 68/68 manifest-listed baseline artifacts remain SHA-256 verified.
+
+\subsection{Held-Out T2 Bit and Vector Corruption}
+\begin{table}[t]
+\centering
+\caption{Held-Out Test ($N=5{,}000$) Comparative Summary and 12-Pair Win/Tie/Loss ($G \in \{8,16,32,64\}$)}
+\label{tab:results}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcrrrrrr@{}}
+\toprule
+Bench & $G$ & \multicolumn{3}{c}{Held-Out T2 BC\%} & \multicolumn{2}{c}{5-Sub \texttt{pstdev} (pp)} & $|\Delta_{\text{Tr-Te}}|$ \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+ & & Rand1 & Greedy & Prop & Greedy & Prop & Prop (pp) \\
+\midrule
+C432 & 8  & 26.5143 & 40.3686 & \textbf{42.1829} & 0.6118 & \textbf{0.2283} & 0.4271 \\
+C432 & 16 & 29.6400 & 40.7629 & \textbf{45.5029} & 0.6456 & \textbf{0.3169} & \textbf{0.0971} \\
+C432 & 32 & 36.6743 & 40.7771 & \textbf{45.2200} & 0.4963 & \textbf{0.4713} & 0.4414 \\
+C432 & 64 & 37.5000 & \textbf{42.0057} & 41.3714 & 0.5534 & \textbf{0.5460} & 0.4157 \\
+C880 & 8  & 12.0262 & 33.4431 & 33.4431 & 0.0889 & 0.0889 & 0.0877 \\
+C880 & 16 &  8.9077 & \textbf{48.0662} & 47.9115 & \textbf{0.1431} & 0.1520 & \textbf{0.1088} \\
+C880 & 32 & 15.3223 & \textbf{53.7669} & 53.6992 & \textbf{0.2306} & 0.2871 & 0.1192 \\
+C880 & 64 & 28.5954 & 54.5492 & \textbf{54.9954} & \textbf{0.1571} & 0.1640 & \textbf{0.0808} \\
+C1908 & 8  & 20.8984 & \textbf{36.1352} & 36.1064 & \textbf{0.1430} & 0.1494 & 0.0640 \\
+C1908 & 16 & 23.0920 & 68.0248 & \textbf{68.0272} & \textbf{0.1392} & 0.1491 & \textbf{0.0548} \\
+C1908 & 32 & 30.9496 & \textbf{95.7144} & 95.6800 & 0.1222 & \textbf{0.1198} & \textbf{0.0692} \\
+C1908 & 64 & 38.2768 & 95.5544 & \textbf{95.5904} & 0.1893 & \textbf{0.1004} & 0.0916 \\
+\midrule
+\multicolumn{8}{@{}l@{}}{12-Pair Prop vs. Greedy (\texttt{c880} $G=8$ tie): T2 BC 6W/1T/5L; 5-Sub \texttt{pstdev} 6W/1T/5L; Gap 5W/1T/6L.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/fig01_t2_bit_corruption.pdf}
+    \caption{Held-out test ($N=5{,}000$) T2 bit corruption ($\text{BC\%}$) across C432, C880, and C1908 on a uniform 0--105\% scale. The shaded band displays the observed descriptive \texttt{[min, max]} range over five random seeds rather than a confidence interval.}
+    \label{fig:t2bc}
+\end{figure*}
+
+Table~\ref{tab:results} and Fig.~\ref{fig:t2bc} summarize held-out T2 outcomes. Across all 12/12 configurations, both deterministic fault-impact selectors substantially exceed \texttt{random\_frozen\_seed1}, with proposed gains spanning $+3.8714$ to $+15.8629$~pp on C432, $+21.4169$ to $+39.0038$~pp on C880, and $+15.2080$ to $+64.7304$~pp on C1908. On C1908, \texttt{gen\_aware} reaches $36.1064\%$ ($G=8$), $68.0272\%$ ($G=16$), a maximum of $95.6800\%$ at $G=32$, and $95.5904\%$ at $G=64$. T2 vector corruption reaches $99.76\%$--$100.00\%$ across all deterministic selectors versus $57.80\%$--$98.10\%$ for random locking on C432.
+
+Against \texttt{greedy\_ref}, however, performance is clearly benchmark-dependent: across the 12 test pairs, \texttt{gen\_aware} leads on 6, ties on 1 (\texttt{c880} $G=8$ identical selection), and trails on 5 for T2 $\text{BC\%}$. Noticeable margins concentrate on C432 ($+1.8143$, $+4.7400$, and $+4.4429$~pp at $G=8,16,32$), whereas all C880 ($G=16,32$ within $0.16$~pp) and C1908 ($G=8$--$64$ within $0.04$~pp) differences remain below $0.5$~pp and are treated as descriptively comparable rather than statistically indistinguishable. Similarly, higher normalized output entropy $H_{\text{norm}}$ is not universal: while deterministic selection elevates C880 and C1908 $H_{\text{norm}}$ sharply over random locking (e.g., C1908 $G=32$: $0.9984$ vs.\ $0.7588$), C432 \texttt{gen\_aware} ($0.9426$--$0.9521$) trails \texttt{greedy\_ref} at three gate counts.
+
+\subsection{Held-Out Subset Variability and Train--Test Generalization Gap}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig03_held_out_subset_variability.pdf}
+    \caption{Descriptive held-out variability (\texttt{pstdev} across five disjoint 1,000-vector subsets in percentage points, lower is better) on a uniform 0--0.8~pp scale.}
+    \label{fig:subvar}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig04_generalization_gap.pdf}
+    \caption{Absolute train-to-test generalization gap ($|\text{BC}_{\text{train}} - \text{BC}_{\text{test}}|$, pp; lower is better) across benchmarks on a uniform 0--1.4~pp scale.}
+    \label{fig:gengap}
+\end{figure}
+
+Fig.~\ref{fig:subvar} illustrates subset stability. On C432, \texttt{gen\_aware} reduces 5-subset \texttt{pstdev} at all four gate counts ($0.2283$ vs.\ $0.6118$~pp at $G=8$; $0.3169$ vs.\ $0.6456$~pp at $G=16$; $0.4713$ vs.\ $0.4963$~pp at $G=32$; $0.5460$ vs.\ $0.5534$~pp at $G=64$). Overall 12-pair dispersion stands at 6W/1T/5L (with C1908 $G=32,64$ also favoring \texttt{gen\_aware}, $0.1198$ and $0.1004$~pp). Descriptive 5-seed random means ($\pm$ sample \texttt{stdev}) span $29.44 \pm 2.79\%$ to $37.76 \pm 1.63\%$ (C432), $13.03 \pm 2.52\%$ to $25.77 \pm 5.75\%$ (C880), and $16.69 \pm 4.91\%$ to $31.92 \pm 4.14\%$ (C1908), confirming high seed sensitivity absent in deterministic methods. Across Fig.~\ref{fig:gengap}, train-to-test gaps ($|\text{Train} - \text{Test}|$) yield 5W/1T/6L versus \texttt{greedy\_ref}; large $N=10{,}000/5{,}000$ samples restrict deterministic C880 and C1908 gaps to $0.0020$--$0.2265$~pp, leaving narrow headroom compared with C432 ($0.0971$ vs.\ $0.4571$~pp at $G=16$).
+
+\subsection{T3 and T4 Trade-offs and Generic Synthesis Logic-Cell Overhead}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig08_yosys_resource_overhead.pdf}
+    \caption{Generic Yosys net logic-cell overhead relative to unlocked \texttt{\_orig} (C432=122, C880=257, C1908=205; \texttt{\$scopeinfo} excluded) across \texttt{\_open} and \texttt{\_activity\_fixture}.}
+    \label{fig:yosys}
+\end{figure}
+
+Under auxiliary single-gate T3 faults across the 12 test pairs, \texttt{greedy\_ref} records higher mean $\text{BC\%}$ on 9 pairs versus 2 for \texttt{gen\_aware} and 1 tie (\texttt{c880} $G=8$), while single-pattern T4 favors \texttt{gen\_aware} on 6 pairs versus 5 for \texttt{greedy\_ref} and 1 tie ($52.8216\%$ vs.\ $45.1168\%$ at C1908 $G=64$). Generic Yosys synthesis (111/111 runs, \texttt{\$scopeinfo} excluded) confirms resource parity across selectors (Fig.~\ref{fig:yosys}): relative to unlocked cell counts ($122$ C432, $257$ C880, $205$ C1908), \texttt{gen\_aware} \texttt{\_open} wrappers require $156$--$295$ ($+27.87\%$--$+141.80\%$), $270$--$419$ ($+5.06\%$--$+63.04\%$), and $224$--$347$ ($+9.27\%$--$+69.27\%$) cells, tracking \texttt{greedy\_ref} ($+29.51\%$--$+138.52\%$, $+5.06\%$--$+61.09\%$, $+8.29\%$--$+74.63\%$) and random baselines closely. Test-multiplexed \texttt{\_activity\_fixture} wrappers reach $+179.51\%$ (C432) and $+157.07\%$ (C1908) at $G=64$.
+
+\subsection{Experimental Reproducibility and Verification Accounting}
+\begin{table}[t]
+\centering
+\caption{Programmatic Verification and Retry Accounting Across Benchmarks}
+\label{tab:verif}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Verification Metric & C432 & C880 & C1908 & Total \\
+\midrule
+Planned RTL Invocations & 52 & 52 & 52 & 156 \\
+Successful Invocations (1st Att.) & 51 (44) & 52 (43) & 52 (46) & 155 (133) \\
+Unique Retried: Pass / Fail & 7 / 1 & 9 / 0 & 6 / 0 & 22 / 1 \\
+Extra Retry Events (Total Att.) & 11 (63) & 10 (62) & 8 (60) & 29 (185) \\
+Primary RTL / Metric Checks & 36 / 144 & 36 / 144 & 36 / 144 & 108 / 432 \\
+Total Cross-Checks Matched & 204/208 & 208/208 & 208/208 & 620/624 \\
+Formal / Generic Yosys Pass & 38 / 37 & 38 / 37 & 38 / 37 & 114 / 111 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:verif} logs RTL simulation accounting transparently: transient Windows Icarus driver access violations (\texttt{0xC0000005}) occurred in 23 unique configurations out of 156, where 22 passed after retry (17 on attempt~2, 5 on attempt~3; 29 retry events, 185 total compiler attempts) and 1 secondary run (\texttt{c432/random\_seed3/g16/test}) failed after 3 attempts, leaving 155/156 invocations and 620/624 metric cross-checks complete (432/432 primary checks intact). Verified Python evaluation ($30.2400\%$ T2 $\text{BC\%}$) is preserved for that secondary data point.
+
+\section{Limitations and Future Scope}
+The presented results remain subject to five explicit boundaries:
+\begin{enumerate}
+    \item \textbf{Benchmark-Dependent Comparative Behavior:} \texttt{gen\_aware} does not dominate \texttt{greedy\_ref} universally; advantages concentrate on C432 and subset dispersion, whereas C880 and C1908 outcomes remain close.
+    \item \textbf{Descriptive Scope:} Fixed uniform samples ($N=5{,}000$, $K=5$ \texttt{pstdev}, $S=5$ \texttt{stdev}) yield descriptive metrics only, without inferential significance tests or confidence bounds.
+    \item \textbf{Single-Circuit Tuning and Software Proxy:} Parameters $(\lambda=5.0, \alpha=1.0)$ came from C432 validation alone, and Yosys generic cells cannot substitute for physical FPGA area, critical-path delay, or dynamic power.
+    \item \textbf{No Empirical Cryptographic Proof:} Wrong-key fault corruption evaluates functional observability rather than SAT, AppSAT, FALL, or 32/64/128-bit brute-force security resilience.
+    \item \textbf{Secondary RTL Crash:} One secondary Windows Icarus simulation relies on Python reference metrics (620/624 RTL cross-checks).
+\end{enumerate}
+
+Future work---distinct from the frozen Task~P1 study---includes multi-circuit validation tuning over larger ISCAS'89/ITC'99/EPFL designs, physical Vivado place-and-route characterization, and coupled functional-plus-SAT attack benchmarks.
+
+\section{Conclusion}
+This study presented an audited, software-based evaluation pairing the frozen GateLock LUT-locked architecture with random, deterministic greedy, and generalization-aware fault-impact gate selection across C432, C880, and C1908. Verified across 36/36 primary configurations, 108/108 primary RTL runs (432/432 cross-checks), 114/114 formal proofs, 111/111 generic synthesis flows, 33/33 dataset integrity checks, and 68/68 preserved baseline artifacts, the proposed selector consistently improves held-out T2 bit corruption over random locking (reaching $95.6800\%$ at $G=32$ and $95.5904\%$ at $G=64$ on C1908). Relative to deterministic greedy selection, results are benchmark-dependent (6W/1T/5L on T2 $\text{BC\%}$ and subset variability, clearest on C432 $G=8$--$32$), with comparable generic cell overhead and clear boundaries separating functional fault impact from formal security proofs and physical hardware implementation.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

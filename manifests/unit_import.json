@@ -1,0 +1,69 @@
+[
+  {
+    "simulation_top": "tb_small",
+    "design_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/idkll_example/idkll_key_memory.sv",
+      "rtl/idkll_example/idkll_locked.sv",
+      "rtl/idkll_example/idkll_original.sv",
+      "rtl/idkll_example/idkll_top.sv",
+      "rtl/memory/gl_key2.sv",
+      "rtl/memory/key_mem.sv"
+    ],
+    "schematic_tops": [
+      "idkll_original",
+      "idkll_locked",
+      "idkll_key_memory",
+      "idkll_top",
+      "locked_and",
+      "locked_nand",
+      "locked_or",
+      "locked_nor",
+      "locked_xor",
+      "locked_xnor"
+    ],
+    "constraints": [],
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/idkll_example/idkll_key_memory.sv",
+      "rtl/idkll_example/idkll_locked.sv",
+      "rtl/idkll_example/idkll_original.sv",
+      "rtl/idkll_example/idkll_top.sv",
+      "rtl/memory/gl_key2.sv",
+      "rtl/memory/key_mem.sv",
+      "verification/tb/tb_small.sv"
+    ]
+  },
+  {
+    "simulation_top": "tb_c17_gatelock",
+    "original_top": "c17_orig",
+    "open_top": "c17_locked",
+    "activated_top": "c17_gatelock_top",
+    "constraints": [],
+    "design_sources": [
+      "rtl/gates/locked_nand.sv",
+      "rtl/memory/key_mem.sv",
+      "rtl/c17/c17_gatelock_top.sv",
+      "rtl/c17/c17_locked.sv",
+      "rtl/c17/c17_orig.sv"
+    ],
+    "simulation_sources": [
+      "rtl/gates/locked_nand.sv",
+      "rtl/memory/key_mem.sv",
+      "rtl/c17/c17_gatelock_top.sv",
+      "rtl/c17/c17_locked.sv",
+      "rtl/c17/c17_orig.sv",
+      "verification/tb/tb_c17_gatelock.sv"
+    ]
+  }
+]

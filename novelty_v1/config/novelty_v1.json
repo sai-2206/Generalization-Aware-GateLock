@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "study_title": "Generalization-Aware Fault-Impact-Based Gate Selection for Input-Dependent Logic Locking",
+  "scope": "software_only",
+  "baseline_freeze_manifest": "results/task_j_baseline_closure/baseline_reference_manifest.csv",
+  "baseline_seed": 1,
+  "secondary_random_seeds": [2, 3, 4, 5],
+  "gate_counts": [8, 16, 32, 64],
+  "icarus_jobs": 1,
+  "packed_lanes": 256,
+  "yosys_synth": {
+    "commands": [
+      "hierarchy -check -top {top}",
+      "proc",
+      "flatten",
+      "opt -full",
+      "synth -top {top}",
+      "stat"
+    ],
+    "exclude_cell_types": ["$scopeinfo"],
+    "vivado_required": false,
+    "xsim_required": false
+  },
+  "benchmarks": {
+    "c432": {
+      "bench_path": "benchmarks/original/c432.bench",
+      "npi": 36,
+      "npo": 7,
+      "historical_vectors": "generated/c432/vectors.mem",
+      "split_sizes": {
+        "train": 10000,
+        "val": 5000,
+        "test": 5000
+      },
+      "dataset_seeds": {
+        "train": "gatelock:novelty_v1:c432:train:v1",
+        "val": "gatelock:novelty_v1:c432:val:v1",
+        "test": "gatelock:novelty_v1:c432:test:v1"
+      }
+    },
+    "c880": {
+      "bench_path": "benchmarks/original/c880.bench",
+      "npi": 60,
+      "npo": 26,
+      "historical_vectors": "generated/c880/vectors.mem",
+      "split_sizes": {
+        "train": 10000,
+        "val": 5000,
+        "test": 5000
+      },
+      "dataset_seeds": {
+        "train": "gatelock:novelty_v1:c880:train:v1",
+        "val": "gatelock:novelty_v1:c880:val:v1",
+        "test": "gatelock:novelty_v1:c880:test:v1"
+      }
+    },
+    "c1908": {
+      "bench_path": "benchmarks/original/c1908.bench",
+      "npi": 33,
+      "npo": 25,
+      "historical_vectors": "generated/c1908/vectors.mem",
+      "split_sizes": {
+        "train": 10000,
+        "val": 5000,
+        "test": 5000
+      },
+      "dataset_seeds": {
+        "train": "gatelock:novelty_v1:c1908:train:v1",
+        "val": "gatelock:novelty_v1:c1908:val:v1",
+        "test": "gatelock:novelty_v1:c1908:test:v1"
+      }
+    }
+  }
+}

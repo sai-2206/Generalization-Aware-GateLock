@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "yosys",
+    "-s",
+    "prove.ys"
+  ],
+  "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\yosys.exe",
+  "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\formal\\corrected-formal\\c1908_g32_single_fault_fixture",
+  "started_utc": "2026-11-27T09:49:54.284627+00:00",
+  "seconds": 61.656,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "8d61e048b2d4d3a7d9e73ef1f448329885195cd4d32ee0a8cdae58f3130e182a"
+}

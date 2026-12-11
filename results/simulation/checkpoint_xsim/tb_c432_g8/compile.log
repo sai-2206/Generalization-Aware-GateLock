@@ -1,0 +1,28 @@
+['xvlog', '-sv', 'C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv', 'C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv', 'C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv', 'C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv', 'C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv', 'C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv', 'C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv', 'C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/checkpoint_xsim/tb_c432_g8/timescale-7-c432_orig.sv', 'C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/checkpoint_xsim/tb_c432_g8/timescale-8-c432_g8_open.sv', 'C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/checkpoint_xsim/tb_c432_g8/timescale-9-c432_g8_top.sv', 'C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/checkpoint_xsim/tb_c432_g8/timescale-10-c432_g8_activity_fixture.sv', 'C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c432/g08/tb_c432_g8.sv']
+executable=C:\Users\thali\Vivado\2023.2\bin\xvlog.bat initialization=C:\Users\thali\Vivado\2023.2\settings64.bat cwd=C:\HST\GateLock_Antigravity\GateLock_Base_Paper\results\simulation\checkpoint_xsim\tb_c432_g8
+ECHO is off.
+ECHO is off.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_and
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_nand
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_or
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_nor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_xor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_xnor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv" into library work
+INFO: [VRFC 10-311] analyzing module gl_key2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/checkpoint_xsim/tb_c432_g8/timescale-7-c432_orig.sv" into library work
+INFO: [VRFC 10-311] analyzing module c432_orig
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/checkpoint_xsim/tb_c432_g8/timescale-8-c432_g8_open.sv" into library work
+INFO: [VRFC 10-311] analyzing module c432_g8_open
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/checkpoint_xsim/tb_c432_g8/timescale-9-c432_g8_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module c432_g8_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/checkpoint_xsim/tb_c432_g8/timescale-10-c432_g8_activity_fixture.sv" into library work
+INFO: [VRFC 10-311] analyzing module c432_g8_activity_fixture
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c432/g08/tb_c432_g8.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_c432_g8

@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "xsim",
+    "smoke",
+    "-runall"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xsim.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\preflight\\corrected-native",
+  "started_utc": "2026-11-27T09:49:24.494948+00:00",
+  "seconds": 21.64,
+  "timeout_s": 180,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "88af3f654ba536da7a9d876c383d251b37f64ab901f0a06e9f09687a65804869"
+}

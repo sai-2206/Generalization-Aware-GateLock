@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "-V"
+  ],
+  "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\vvp.exe",
+  "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\preflight\\corrected-01",
+  "started_utc": "2026-11-27T09:47:07.885397+00:00",
+  "seconds": 1.125,
+  "timeout_s": 180,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "173b89ce2bba1ee1eff176af3eb4c619563f9d717af3de216d6014723c20c8f0"
+}

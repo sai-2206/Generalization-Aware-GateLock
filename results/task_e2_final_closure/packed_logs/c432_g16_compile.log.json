@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "iverilog",
+    "-g2012",
+    "-s",
+    "tb_c432_g16",
+    "-o",
+    "sim.vvp",
+    "packed.sv"
+  ],
+  "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+  "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\packed_val_c432_g16\\tb_c432_g16",
+  "started_utc": "2026-11-28T12:13:17.814158+00:00",
+  "seconds": 0.203,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "9a0e38b75302b5ecddaef842128b476b34b68f5cc4259a20bf9258a77db177db"
+}

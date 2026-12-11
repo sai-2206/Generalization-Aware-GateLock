@@ -1,0 +1,90 @@
+diff --git a/GateLock_Base_Paper/scripts/xsim_activity.py.orig b/GateLock_Base_Paper/scripts/xsim_activity.py
+index 0182f21..7758ecd 100644
+--- a/GateLock_Base_Paper/scripts/xsim_activity.py.orig
++++ b/GateLock_Base_Paper/scripts/xsim_activity.py
+@@ -34,13 +34,13 @@ def main():
+         w.mkdir()
+         power_files = [*cfg["sources"], cfg["activity_source"]]
+         data = [cfg["vector_file"]]
+-        plusargs = ["-testplusarg",f"vectors={ROOT/cfg['vector_file']}"]
++        plusargs = ["-testplusarg", f"vectors={(ROOT/cfg['vector_file']).as_posix()}"]
+         if cfg["activity_keys"]:
+-            plusargs += ["-testplusarg",f"keys={ROOT/cfg['activity_keys']}"]
++            plusargs += ["-testplusarg", f"keys={(ROOT/cfg['activity_keys']).as_posix()}"]
+             data.append(cfg["activity_keys"])
+-        cmds = [(["xvlog","-sv",*xsim_sources(power_files,w)],"compile.log"),
+-                (["xelab","-mt","2","-debug","typical","power_tb","-s","power_snapshot"],"elaborate.log"),
+-                (["xsim","power_snapshot","-tclbatch",str(tcl),*plusargs],"simulation.log")]
++        cmds = [(["xvlog", "-sv", *xsim_sources(power_files, w)], "compile.log"),
++                (["xelab", "-mt", "2", "-debug", "typical", "power_tb", "-s", "power_snapshot"], "elaborate.log"),
++                (["xsim", "power_snapshot", "-tclbatch", tcl.as_posix(), *plusargs], "simulation.log")]
+         code, elapsed, log = 0, 0, w/"compile.log"
+         for cmd, name in cmds:
+             log = w/name
+
+diff --git a/GateLock_Base_Paper/scripts/vivado_matrix.py.orig b/GateLock_Base_Paper/scripts/vivado_matrix.py
+index b1db07a..646ce0f 100644
+--- a/GateLock_Base_Paper/scripts/vivado_matrix.py.orig
++++ b/GateLock_Base_Paper/scripts/vivado_matrix.py
+@@ -127,7 +127,7 @@ def main():
+         p.error("SAIF fixtures are for the combinational cores")
+     imports = {c["top"]:c for c in json.loads((ROOT/"manifests/vivado_import.json").read_text())}
+     out = ROOT / "results/vivado" / args.run_id
+-    out.mkdir(parents=True)
++    out.mkdir(parents=True, exist_ok=True)
+     executable = args.vivado
+     version_code, _ = command([executable,"-version"], out / "version.log", out, 90)
+     version_text = (out / "version.log").read_text(errors="replace")
+@@ -139,12 +139,12 @@ def main():
+         sources = imported["registered_sources"] if args.registered else cfg["sources"]
+         xdc = (imported["registered_constraints"] if args.registered else cfg["constraints"])[0]
+         d = out / top
+-        d.mkdir()
+-        saif = str((args.saif_dir / f"{top}.saif").resolve()) if args.saif_dir else "-"
++        d.mkdir(exist_ok=True)
++        saif = (args.saif_dir / f"{top}.saif").resolve().as_posix() if args.saif_dir else "-"
+         input_files = [*sources, xdc, TCL]
+         digest = sources_hash(input_files)
+         manifest = d / "input.txt"
+-        manifest.write_text("\n".join([str(ROOT),top,cfg["part"],str(cfg["period_ns"]),
++        manifest.write_text("\n".join([ROOT.resolve().as_posix(),top,cfg["part"],str(cfg["period_ns"]),
+                                       xdc,saif,args.strip_path,"registered" if args.registered else "core",*sources]) + "\n",
+                             encoding="utf-8")
+         log = d / "console.log"
+@@ -155,9 +155,20 @@ def main():
+             elapsed = 0.0
+         elif args.saif_dir and not Path(saif).is_file():
+             status, reason, elapsed = "BLOCKED", "Requested SAIF is missing", 0.0
++        elif (d/"synth.dcp").is_file() and (d/"route.dcp").is_file() and log.is_file() and f"GATELOCK ROUTE PASS {top}" in log.read_text(errors="replace"):
++            synth = route = True
++            status = "PASS"
++            log_json = log.with_name(log.name + ".json")
++            elapsed = 0.0
++            if log_json.is_file():
++                try:
++                    elapsed = json.loads(log_json.read_text(encoding="utf-8")).get("duration_s", 0.0)
++                except Exception:
++                    pass
++            reason = f"reused completed run (synth_marker=True; route_marker=True)"
+         else:
+-            code, elapsed = command([executable,"-mode","batch","-source",str(ROOT/TCL),
+-                                      "-tclargs",str(manifest),str(d)],log,d,args.timeout)
++            code, elapsed = command([executable,"-mode","batch","-source",(ROOT/TCL).resolve().as_posix(),
++                                      "-tclargs",manifest.resolve().as_posix(),d.resolve().as_posix()],log,d,args.timeout)
+             transcript = log.read_text(errors="replace")
+             synth = f"GATELOCK SYNTH PASS {top}" in transcript and (d/"synth.dcp").is_file()
+             route = f"GATELOCK ROUTE PASS {top}" in transcript and (d/"route.dcp").is_file()
+
+diff --git a/GateLock_Base_Paper/vivado/tcl/run_core.tcl.orig b/GateLock_Base_Paper/vivado/tcl/run_core.tcl
+index 921f7fb..88bc3b1 100644
+--- a/GateLock_Base_Paper/vivado/tcl/run_core.tcl.orig
++++ b/GateLock_Base_Paper/vivado/tcl/run_core.tcl
+@@ -49,7 +49,7 @@ proc stage_reports {dir stage measurement} {
+         checked_report [file join $dir methodology.rpt] {report_methodology}
+     }
+     if {[llength [info commands report_switching_activity]]} {
+-        if {[catch {report_switching_activity -file [file join $dir switching_activity.rpt]} msg]} {
++        if {[catch {report_switching_activity -file [file join $dir switching_activity.rpt] [get_nets -hier]} msg]} {
+             puts "Switching activity diagnostics unavailable: $msg"
+         }
+     }

@@ -1,0 +1,32 @@
+--- scripts/verify.py.orig+++ scripts/verify.py@@ -30,7 +30,7 @@         if not re.search(r"(?m)^\s*`timescale\b", text):
+             path = work / f"timescale-{i}-{path.name}"
+             path.write_text("`timescale 1ns/1ps\n" + text, encoding="utf-8")
+-        files.append(str(path))
++        files.append(str(path.as_posix()))
+     return files
+ def sources_hash(sources):
+     h = hashlib.sha256()
+@@ -160,14 +160,14 @@     top, sources, vector = case
+     work = out / top
+     work.mkdir()
+-    files = [str(ROOT / f) for f in sources]
++    files = [(ROOT / f).as_posix() for f in sources]
+     if engine == "iverilog":
+         compile_cmd = ["iverilog", "-g2012", "-s", top, "-o", "sim.vvp", *files]
+         ccode, elapsed = command(compile_cmd, work / "compile.log", work, timeout)
+         usable = ccode == 0 and (work / "sim.vvp").is_file()
+         sim_cmd = ["vvp", "sim.vvp"]
+         if vector:
+-            sim_cmd += [f"+vectors={ROOT / vector}", "+wave=sample.vcd"]
++            sim_cmd += [f"+vectors={(ROOT / vector).as_posix()}", "+wave=sample.vcd"]
+     else:
+         ccode, elapsed = command(["xvlog", "-sv", *xsim_sources(sources, work)], work / "compile.log", work, timeout)
+         usable = ccode == 0 and not re.search(r"(?m)^ERROR:", (work/"compile.log").read_text(errors="replace"))
+@@ -181,7 +181,7 @@         (work / "waves.tcl").write_text(wave + "run all\nquit\n", encoding="utf-8")
+         sim_cmd = ["xsim", top, "-tclbatch", "waves.tcl", "-wdb", "sample.wdb"]
+         if vector:
+-            sim_cmd += ["-testplusarg", f"vectors={ROOT / vector}"]
++            sim_cmd += ["-testplusarg", f"vectors={(ROOT / vector).as_posix()}"]
+     log = work / "simulation.log"
+     scode = None
+     if usable:

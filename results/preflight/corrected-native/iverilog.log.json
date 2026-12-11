@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "iverilog",
+    "-V"
+  ],
+  "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+  "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\preflight\\corrected-native",
+  "started_utc": "2026-11-27T09:48:52.318516+00:00",
+  "seconds": 0.516,
+  "timeout_s": 180,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "3d5bf75eb3cee619877fcceb1c9f3fc682093c8212c93ec58092a619f660c67a"
+}

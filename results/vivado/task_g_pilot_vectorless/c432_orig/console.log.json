@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "vivado",
+    "-mode",
+    "batch",
+    "-source",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/vivado/tcl/run_core.tcl",
+    "-tclargs",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado/task_g_pilot_vectorless/c432_orig/input.txt",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado/task_g_pilot_vectorless/c432_orig"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\vivado.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\vivado\\task_g_pilot_vectorless\\c432_orig",
+  "started_utc": "2026-11-28T16:36:37.965284+00:00",
+  "seconds": 83.641,
+  "timeout_s": 1800,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "0cfe215a2312ff8b33c2ba52038d7d0af1c9b8a33478d057470bb521e1300b26"
+}

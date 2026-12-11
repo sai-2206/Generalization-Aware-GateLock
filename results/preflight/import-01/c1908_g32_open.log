@@ -1,0 +1,111 @@
+['yosys', '-p', 'read_verilog -sv "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_and.sv" "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_nand.sv" "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_or.sv" "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_nor.sv" "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_xor.sv" "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_xnor.sv" "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/generated/c1908/g32/c1908_g32_open.sv"; hierarchy -check -top c1908_g32_open; proc; flatten; check -assert']
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+128 (git sha1 8759daead, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Running command `read_verilog -sv "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_and.sv" "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_nand.sv" "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_or.sv" "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_nor.sv" "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_xor.sv" "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_xnor.sv" "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/generated/c1908/g32/c1908_g32_open.sv"; hierarchy -check -top c1908_g32_open; proc; flatten; check -assert' --
+
+1. Executing Verilog-2005 frontend: C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_and.sv
+Parsing SystemVerilog input from `C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_and.sv' to AST representation.
+Generating RTLIL representation for module `\locked_and'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_nand.sv
+Parsing SystemVerilog input from `C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_nand.sv' to AST representation.
+Generating RTLIL representation for module `\locked_nand'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_or.sv
+Parsing SystemVerilog input from `C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_or.sv' to AST representation.
+Generating RTLIL representation for module `\locked_or'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_nor.sv
+Parsing SystemVerilog input from `C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_nor.sv' to AST representation.
+Generating RTLIL representation for module `\locked_nor'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_xor.sv
+Parsing SystemVerilog input from `C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_xor.sv' to AST representation.
+Generating RTLIL representation for module `\locked_xor'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_xnor.sv
+Parsing SystemVerilog input from `C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_xnor.sv' to AST representation.
+Generating RTLIL representation for module `\locked_xnor'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/generated/c1908/g32/c1908_g32_open.sv
+Parsing SystemVerilog input from `C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/generated/c1908/g32/c1908_g32_open.sv' to AST representation.
+Generating RTLIL representation for module `\c1908_g32_open'.
+Successfully finished Verilog frontend.
+
+8. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1. Analyzing design hierarchy..
+Top module:  \c1908_g32_open
+Used module:     \locked_nand
+Used module:     \locked_and
+
+8.2. Analyzing design hierarchy..
+Top module:  \c1908_g32_open
+Used module:     \locked_nand
+Used module:     \locked_and
+Removing unused module `\locked_xnor'.
+Removing unused module `\locked_xor'.
+Removing unused module `\locked_nor'.
+Removing unused module `\locked_or'.
+Removed 4 unused modules.
+
+9. Executing PROC pass (convert processes to netlists).
+
+9.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+9.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+9.4. Executing PROC_INIT pass (extract init attributes).
+
+9.5. Executing PROC_ARST pass (detect async resets in processes).
+
+9.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+9.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+9.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+9.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+9.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+9.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module c1908_g32_open.
+<suppressed ~166 debug messages>
+Optimizing module locked_nand.
+Optimizing module locked_and.
+
+10. Executing FLATTEN pass (flatten design).
+Deleting now unused module locked_nand.
+Deleting now unused module locked_and.
+<suppressed ~32 debug messages>
+
+11. Executing CHECK pass (checking for obvious problems).
+Checking module c1908_g32_open...
+Found and reported 0 problems.
+
+End of script. Logfile hash: 68bb1bfbcb
+Yosys 0.71+128 (git sha1 8759daead, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 6% 8x read_verilog (0 sec), 6% 2x proc_clean (0 sec), ...

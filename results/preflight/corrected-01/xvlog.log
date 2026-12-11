@@ -1,0 +1,5 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/results/preflight/corrected-01/timescale-0-smoke.sv" into library work
+INFO: [VRFC 10-311] analyzing module equal
+INFO: [VRFC 10-311] analyzing module unequal
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/verification/tb/tb_smoke.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_smoke

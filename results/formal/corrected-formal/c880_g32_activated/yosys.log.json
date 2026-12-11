@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "yosys",
+    "-s",
+    "prove.ys"
+  ],
+  "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\yosys.exe",
+  "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\formal\\corrected-formal\\c880_g32_activated",
+  "started_utc": "2026-11-27T09:49:17.631296+00:00",
+  "seconds": 2.407,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "2c45d4fc7d580d9583062bd9e5e6a3c886d10d2c575b2065540744c0aef04812"
+}

@@ -1,0 +1,2 @@
+case,check,status,compile_exit,simulation_exit,seconds,source_sha256,artifact
+tb_c880_g64,xsim,PASS,0,0,469.453,67b6a7f79fb8ec6b0d2c5cd7b3ccc8a0e02b91095e704f9d61bde3130c52c788,results/simulation/group2_xsim_g64/tb_c880_g64/simulation.log

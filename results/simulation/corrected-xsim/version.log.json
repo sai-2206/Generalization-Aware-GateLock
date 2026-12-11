@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "xsim",
+    "-version"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xsim.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\corrected-xsim",
+  "started_utc": "2026-11-27T09:50:51.553147+00:00",
+  "seconds": 6.86,
+  "timeout_s": 30,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "bd2dd181bf79b9b5860ec27e3cf5efe0f184f569b1d40c6a4432aad704b367eb"
+}

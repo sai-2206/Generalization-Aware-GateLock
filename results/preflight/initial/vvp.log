@@ -1,0 +1,2 @@
+ICARUS PASS
+verification/tb/tb_smoke.sv:13: $finish called at 4000 (1ps)

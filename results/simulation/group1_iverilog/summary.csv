@@ -1,0 +1,4 @@
+case,check,status,compile_exit,simulation_exit,seconds,source_sha256,artifact
+tb_c432_g16,iverilog,PASS,0,0,177.142,d4a70e70ca45b635ecf2f9dea3a0c5ab8b62525cd420ee17beafbe6b4ba88c66,results/simulation/group1_iverilog/tb_c432_g16/simulation.log
+tb_c432_g32,iverilog,PASS,0,0,857.985,93cf1a550bbcc37f7e0115608cee7bf809fd474a4fbf312f8e6f61868b89b3ef,results/simulation/group1_iverilog/tb_c432_g32/simulation.log
+tb_c432_g64,iverilog,TIMEOUT,0,,1201.219,bc26dc1ebc1a542b1ea8338c0a2c448663c90081273b2cd09dbf036461c974b2,results/simulation/group1_iverilog/tb_c432_g64/simulation.log

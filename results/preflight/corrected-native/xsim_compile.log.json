@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "xvlog",
+    "-sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\preflight\\corrected-native\\timescale-0-smoke.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\verification\\tb\\tb_smoke.sv"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xvlog.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\preflight\\corrected-native",
+  "started_utc": "2026-11-27T09:48:55.084653+00:00",
+  "seconds": 7.593,
+  "timeout_s": 180,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "c94491f29f61828a04485327c4a186e6f3f1034b5171fc1e7276935a048d6b68"
+}

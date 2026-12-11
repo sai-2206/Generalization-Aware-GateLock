@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "yosys",
+    "-s",
+    "unequal.ys"
+  ],
+  "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\yosys.exe",
+  "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\preflight\\corrected-native",
+  "started_utc": "2026-11-27T09:48:53.707293+00:00",
+  "seconds": 0.406,
+  "timeout_s": 180,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "2e557b60abbc5da9bd8d589ddf055752a0be1bca278a5cb7317e725d82f21c2f"
+}

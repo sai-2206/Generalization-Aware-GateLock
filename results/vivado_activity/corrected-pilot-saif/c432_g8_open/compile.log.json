@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "xvlog",
+    "-sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_and.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_nand.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_or.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_nor.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_xor.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_xnor.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\vivado_activity\\corrected-pilot-saif\\c432_g8_open\\timescale-6-c432_g8_open.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\vivado\\activity\\c432_g8_open\\power_tb.sv"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xvlog.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\vivado_activity\\corrected-pilot-saif\\c432_g8_open",
+  "started_utc": "2026-11-27T09:51:49.032110+00:00",
+  "seconds": 6.172,
+  "timeout_s": 600,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "ab31e8c49e1c49376bf3fd6a04507e964324d3bda46fe68f310fc5fee4ea750d"
+}

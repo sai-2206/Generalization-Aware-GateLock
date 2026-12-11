@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "iverilog",
+    "-V"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\task-i-units-smoke",
+  "started_utc": "2026-11-29T13:02:51.437435+00:00",
+  "seconds": 0.125,
+  "timeout_s": 30,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "9cbff58279924a5e24bfe47565f1731f586c6f2fdf4b57eb26fb02a42c5501d8"
+}

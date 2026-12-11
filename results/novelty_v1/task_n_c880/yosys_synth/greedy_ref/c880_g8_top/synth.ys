@@ -1,0 +1,7 @@
+read_verilog -sv "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv" "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv" "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv" "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv" "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv" "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv" "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv" "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/greedy_ref/c880/g08/c880_g8_top.sv"
+hierarchy -check -top c880_g8_top
+proc
+flatten
+opt -full
+synth -top c880_g8_top
+stat

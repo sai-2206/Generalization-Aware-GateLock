@@ -1,0 +1,9 @@
+primitive,count
+GND,1
+VCC,1
+LUT6,11
+LUT4,24
+LUT2,8
+LUT5,10
+LUT3,6
+FDRE,43

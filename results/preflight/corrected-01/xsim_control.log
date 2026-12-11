@@ -1,0 +1,5 @@
+['xsim', 'smoke', '-runall']
+executable=C:\Users\thali\Vivado\2023.2\bin\xsim.bat initialization=C:\Users\thali\Vivado\2023.2\settings64.bat cwd=C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\results\preflight\corrected-01
+ECHO is off.
+ECHO is off.
+ERROR: Please check the snapshot name which is created during 'xelab',the current snapshot name "xsim.dir/smoke/xsimk.exe" does not exist 

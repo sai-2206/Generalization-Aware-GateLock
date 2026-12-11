@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "vvp",
+    "sim.vvp",
+    "+vectors=C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c432/vectors.mem",
+    "+wave=sample.vcd"
+  ],
+  "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\vvp.exe",
+  "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\group1_iverilog\\tb_c432_g64",
+  "started_utc": "2026-11-28T09:11:12.926297+00:00",
+  "seconds": 1200.719,
+  "timeout_s": 1200,
+  "exit_code": null,
+  "failure": "TIMEOUT",
+  "log_sha256": "5165a7a8d006dfafc099b6919f976c8936324869cb60a1e85f6f6590ada21809"
+}

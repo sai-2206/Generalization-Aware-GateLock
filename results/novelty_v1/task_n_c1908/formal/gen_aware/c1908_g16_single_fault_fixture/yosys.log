@@ -1,0 +1,1509 @@
+['yosys', '-s', 'prove.ys']
+executable=S:\VLSI_Tools\oss-cad-suite\bin\yosys.exe initialization=S:\VLSI_Tools\oss-cad-suite\environment.bat cwd=S:\HST\GateLock_Antigravity\GateLock_Base_Paper\results\novelty_v1\task_n_c1908\formal\gen_aware\c1908_g16_single_fault_fixture
+Failed to create file “S:\VLSI_Tools\oss-cad-suite\lib\gdk-pixbuf-2.0\2.10.0\loaders.cache.COYIZ3”: Permission denied
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+140 (git sha1 0aea618d4, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `prove.ys' --
+
+1. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv' to AST representation.
+Generating RTLIL representation for module `\locked_and'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv' to AST representation.
+Generating RTLIL representation for module `\locked_nand'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv' to AST representation.
+Generating RTLIL representation for module `\locked_or'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv' to AST representation.
+Generating RTLIL representation for module `\locked_nor'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv' to AST representation.
+Generating RTLIL representation for module `\locked_xor'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv' to AST representation.
+Generating RTLIL representation for module `\locked_xnor'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv' to AST representation.
+Generating RTLIL representation for module `\gl_key2'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_top.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_top.sv' to AST representation.
+Generating RTLIL representation for module `\c1908_g16_top'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv' to AST representation.
+Generating RTLIL representation for module `\c1908_g16_activity_fixture'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: miter.sv
+Parsing SystemVerilog input from `miter.sv' to AST representation.
+Generating RTLIL representation for module `\miter'.
+Successfully finished Verilog frontend.
+
+11. Executing HIERARCHY pass (managing design hierarchy).
+
+11.1. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \c1908_g16_activity_fixture
+Used module:         \locked_and
+Used module:         \locked_nand
+Used module:     \c1908_g16_top
+Used module:         \gl_key2
+Parameter \INIT = 4'1100
+
+11.2. Executing AST frontend in derive mode using pre-parsed AST for module `\gl_key2'.
+Parameter \INIT = 4'1100
+Generating RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INITS = 64'0011110011001100110011001100110011001100110011001100110011001100
+
+11.3. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'0011110011001100110011001100110011001100110011001100110011001100
+Generating RTLIL representation for module `$paramod$e92e35aa4daff171fa2ab905b7fc33cf00c684cf\c1908_g16_top'.
+Parameter \INITS = 64'1100001111001100110011001100110011001100110011001100110011001100
+
+11.4. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100001111001100110011001100110011001100110011001100110011001100
+Generating RTLIL representation for module `$paramod$51dccdf180b50247a8da5cce8eece105e32ea8b9\c1908_g16_top'.
+Parameter \INITS = 64'1100110000111100110011001100110011001100110011001100110011001100
+
+11.5. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100110000111100110011001100110011001100110011001100110011001100
+Generating RTLIL representation for module `$paramod$83875ce2b6a60cf6883ce59551dbfa80ce59d223\c1908_g16_top'.
+Parameter \INITS = 64'1100110011000011110011001100110011001100110011001100110011001100
+
+11.6. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100110011000011110011001100110011001100110011001100110011001100
+Generating RTLIL representation for module `$paramod$4ef32522df049959832da80183f0c0d4ca716856\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100001111001100110011001100110011001100110011001100
+
+11.7. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100001111001100110011001100110011001100110011001100
+Generating RTLIL representation for module `$paramod$79a72472051df819783e7e4c2794e6847b14780f\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110000111100110011001100110011001100110011001100
+
+11.8. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110000111100110011001100110011001100110011001100
+Generating RTLIL representation for module `$paramod$ef2ce33c33164dcbcb10269c954c6ffebe9cb9fe\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011000011110011001100110011001100110011001100
+
+11.9. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011000011110011001100110011001100110011001100
+Generating RTLIL representation for module `$paramod$ed00ceafadb578a930152b813d1c07bef5629cdf\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100001111001100110011001100110011001100
+
+11.10. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100001111001100110011001100110011001100
+Generating RTLIL representation for module `$paramod$32727e5c169bf2b0a72aa7ff3fdb359319ef62e5\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110000111100110011001100110011001100
+
+11.11. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110000111100110011001100110011001100
+Generating RTLIL representation for module `$paramod$15186c65d23a96a5fbe9b634ce538ace8f42a8dd\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110011000011110011001100110011001100
+
+11.12. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110011000011110011001100110011001100
+Generating RTLIL representation for module `$paramod$3ec9af0366cdf3ad170fd6fad387fac25e92df04\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110011001100001111001100110011001100
+
+11.13. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110011001100001111001100110011001100
+Generating RTLIL representation for module `$paramod$0fda5b8d4cd139c60c832158350988423da94fa7\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110011001100110000111100110011001100
+
+11.14. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110011001100110000111100110011001100
+Generating RTLIL representation for module `$paramod$ca01738fc733f9145b44d2bbae4f78e478d434c0\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110011001100110011000011110011001100
+
+11.15. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110011001100110011000011110011001100
+Generating RTLIL representation for module `$paramod$654a5169412dd492be6b22c97f4c680808b2f41e\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110011001100110011001100001111001100
+
+11.16. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110011001100110011001100001111001100
+Generating RTLIL representation for module `$paramod$a8a6baeae9a3912de0a5da22d759c32317ab4681\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110011001100110011001100110000111100
+
+11.17. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110011001100110011001100110000111100
+Generating RTLIL representation for module `$paramod$ada524bf45ce772d54ced6d95213d6d0b4b7ff5c\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110011001100110011001100110011000011
+
+11.18. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g16_top'.
+Parameter \INITS = 64'1100110011001100110011001100110011001100110011001100110011000011
+Generating RTLIL representation for module `$paramod$a74cac8c372267c303536f490d975e8fab8b035c\c1908_g16_top'.
+
+11.19. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \c1908_g16_activity_fixture
+Used module:         \locked_and
+Used module:         \locked_nand
+Used module:     $paramod$e92e35aa4daff171fa2ab905b7fc33cf00c684cf\c1908_g16_top
+Used module:         \gl_key2
+Used module:     $paramod$51dccdf180b50247a8da5cce8eece105e32ea8b9\c1908_g16_top
+Used module:     $paramod$83875ce2b6a60cf6883ce59551dbfa80ce59d223\c1908_g16_top
+Used module:     $paramod$4ef32522df049959832da80183f0c0d4ca716856\c1908_g16_top
+Used module:     $paramod$79a72472051df819783e7e4c2794e6847b14780f\c1908_g16_top
+Used module:     $paramod$ef2ce33c33164dcbcb10269c954c6ffebe9cb9fe\c1908_g16_top
+Used module:     $paramod$ed00ceafadb578a930152b813d1c07bef5629cdf\c1908_g16_top
+Used module:     $paramod$32727e5c169bf2b0a72aa7ff3fdb359319ef62e5\c1908_g16_top
+Used module:     $paramod$15186c65d23a96a5fbe9b634ce538ace8f42a8dd\c1908_g16_top
+Used module:     $paramod$3ec9af0366cdf3ad170fd6fad387fac25e92df04\c1908_g16_top
+Used module:     $paramod$0fda5b8d4cd139c60c832158350988423da94fa7\c1908_g16_top
+Used module:     $paramod$ca01738fc733f9145b44d2bbae4f78e478d434c0\c1908_g16_top
+Used module:     $paramod$654a5169412dd492be6b22c97f4c680808b2f41e\c1908_g16_top
+Used module:     $paramod$a8a6baeae9a3912de0a5da22d759c32317ab4681\c1908_g16_top
+Used module:     $paramod$ada524bf45ce772d54ced6d95213d6d0b4b7ff5c\c1908_g16_top
+Used module:     $paramod$a74cac8c372267c303536f490d975e8fab8b035c\c1908_g16_top
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+
+11.20. Executing AST frontend in derive mode using pre-parsed AST for module `\gl_key2'.
+Parameter \INIT = 4'0011
+Generating RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+
+11.21. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \c1908_g16_activity_fixture
+Used module:         \locked_and
+Used module:         \locked_nand
+Used module:     $paramod$e92e35aa4daff171fa2ab905b7fc33cf00c684cf\c1908_g16_top
+Used module:         $paramod\gl_key2\INIT=4'1100
+Used module:         $paramod\gl_key2\INIT=4'0011
+Used module:     $paramod$51dccdf180b50247a8da5cce8eece105e32ea8b9\c1908_g16_top
+Used module:     $paramod$83875ce2b6a60cf6883ce59551dbfa80ce59d223\c1908_g16_top
+Used module:     $paramod$4ef32522df049959832da80183f0c0d4ca716856\c1908_g16_top
+Used module:     $paramod$79a72472051df819783e7e4c2794e6847b14780f\c1908_g16_top
+Used module:     $paramod$ef2ce33c33164dcbcb10269c954c6ffebe9cb9fe\c1908_g16_top
+Used module:     $paramod$ed00ceafadb578a930152b813d1c07bef5629cdf\c1908_g16_top
+Used module:     $paramod$32727e5c169bf2b0a72aa7ff3fdb359319ef62e5\c1908_g16_top
+Used module:     $paramod$15186c65d23a96a5fbe9b634ce538ace8f42a8dd\c1908_g16_top
+Used module:     $paramod$3ec9af0366cdf3ad170fd6fad387fac25e92df04\c1908_g16_top
+Used module:     $paramod$0fda5b8d4cd139c60c832158350988423da94fa7\c1908_g16_top
+Used module:     $paramod$ca01738fc733f9145b44d2bbae4f78e478d434c0\c1908_g16_top
+Used module:     $paramod$654a5169412dd492be6b22c97f4c680808b2f41e\c1908_g16_top
+Used module:     $paramod$a8a6baeae9a3912de0a5da22d759c32317ab4681\c1908_g16_top
+Used module:     $paramod$ada524bf45ce772d54ced6d95213d6d0b4b7ff5c\c1908_g16_top
+Used module:     $paramod$a74cac8c372267c303536f490d975e8fab8b035c\c1908_g16_top
+
+11.22. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \c1908_g16_activity_fixture
+Used module:         \locked_and
+Used module:         \locked_nand
+Used module:     $paramod$e92e35aa4daff171fa2ab905b7fc33cf00c684cf\c1908_g16_top
+Used module:         $paramod\gl_key2\INIT=4'1100
+Used module:         $paramod\gl_key2\INIT=4'0011
+Used module:     $paramod$51dccdf180b50247a8da5cce8eece105e32ea8b9\c1908_g16_top
+Used module:     $paramod$83875ce2b6a60cf6883ce59551dbfa80ce59d223\c1908_g16_top
+Used module:     $paramod$4ef32522df049959832da80183f0c0d4ca716856\c1908_g16_top
+Used module:     $paramod$79a72472051df819783e7e4c2794e6847b14780f\c1908_g16_top
+Used module:     $paramod$ef2ce33c33164dcbcb10269c954c6ffebe9cb9fe\c1908_g16_top
+Used module:     $paramod$ed00ceafadb578a930152b813d1c07bef5629cdf\c1908_g16_top
+Used module:     $paramod$32727e5c169bf2b0a72aa7ff3fdb359319ef62e5\c1908_g16_top
+Used module:     $paramod$15186c65d23a96a5fbe9b634ce538ace8f42a8dd\c1908_g16_top
+Used module:     $paramod$3ec9af0366cdf3ad170fd6fad387fac25e92df04\c1908_g16_top
+Used module:     $paramod$0fda5b8d4cd139c60c832158350988423da94fa7\c1908_g16_top
+Used module:     $paramod$ca01738fc733f9145b44d2bbae4f78e478d434c0\c1908_g16_top
+Used module:     $paramod$654a5169412dd492be6b22c97f4c680808b2f41e\c1908_g16_top
+Used module:     $paramod$a8a6baeae9a3912de0a5da22d759c32317ab4681\c1908_g16_top
+Used module:     $paramod$ada524bf45ce772d54ced6d95213d6d0b4b7ff5c\c1908_g16_top
+Used module:     $paramod$a74cac8c372267c303536f490d975e8fab8b035c\c1908_g16_top
+Removing unused module `\c1908_g16_top'.
+Removing unused module `\gl_key2'.
+Removing unused module `\locked_xnor'.
+Removing unused module `\locked_xor'.
+Removing unused module `\locked_nor'.
+Removing unused module `\locked_or'.
+Removed 6 unused modules.
+
+12. Executing PREP pass.
+
+12.1. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1.1. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \c1908_g16_activity_fixture
+Used module:         \locked_and
+Used module:         \locked_nand
+Used module:     $paramod$e92e35aa4daff171fa2ab905b7fc33cf00c684cf\c1908_g16_top
+Used module:         $paramod\gl_key2\INIT=4'1100
+Used module:         $paramod\gl_key2\INIT=4'0011
+Used module:     $paramod$51dccdf180b50247a8da5cce8eece105e32ea8b9\c1908_g16_top
+Used module:     $paramod$83875ce2b6a60cf6883ce59551dbfa80ce59d223\c1908_g16_top
+Used module:     $paramod$4ef32522df049959832da80183f0c0d4ca716856\c1908_g16_top
+Used module:     $paramod$79a72472051df819783e7e4c2794e6847b14780f\c1908_g16_top
+Used module:     $paramod$ef2ce33c33164dcbcb10269c954c6ffebe9cb9fe\c1908_g16_top
+Used module:     $paramod$ed00ceafadb578a930152b813d1c07bef5629cdf\c1908_g16_top
+Used module:     $paramod$32727e5c169bf2b0a72aa7ff3fdb359319ef62e5\c1908_g16_top
+Used module:     $paramod$15186c65d23a96a5fbe9b634ce538ace8f42a8dd\c1908_g16_top
+Used module:     $paramod$3ec9af0366cdf3ad170fd6fad387fac25e92df04\c1908_g16_top
+Used module:     $paramod$0fda5b8d4cd139c60c832158350988423da94fa7\c1908_g16_top
+Used module:     $paramod$ca01738fc733f9145b44d2bbae4f78e478d434c0\c1908_g16_top
+Used module:     $paramod$654a5169412dd492be6b22c97f4c680808b2f41e\c1908_g16_top
+Used module:     $paramod$a8a6baeae9a3912de0a5da22d759c32317ab4681\c1908_g16_top
+Used module:     $paramod$ada524bf45ce772d54ced6d95213d6d0b4b7ff5c\c1908_g16_top
+Used module:     $paramod$a74cac8c372267c303536f490d975e8fab8b035c\c1908_g16_top
+
+12.1.2. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \c1908_g16_activity_fixture
+Used module:         \locked_and
+Used module:         \locked_nand
+Used module:     $paramod$e92e35aa4daff171fa2ab905b7fc33cf00c684cf\c1908_g16_top
+Used module:         $paramod\gl_key2\INIT=4'1100
+Used module:         $paramod\gl_key2\INIT=4'0011
+Used module:     $paramod$51dccdf180b50247a8da5cce8eece105e32ea8b9\c1908_g16_top
+Used module:     $paramod$83875ce2b6a60cf6883ce59551dbfa80ce59d223\c1908_g16_top
+Used module:     $paramod$4ef32522df049959832da80183f0c0d4ca716856\c1908_g16_top
+Used module:     $paramod$79a72472051df819783e7e4c2794e6847b14780f\c1908_g16_top
+Used module:     $paramod$ef2ce33c33164dcbcb10269c954c6ffebe9cb9fe\c1908_g16_top
+Used module:     $paramod$ed00ceafadb578a930152b813d1c07bef5629cdf\c1908_g16_top
+Used module:     $paramod$32727e5c169bf2b0a72aa7ff3fdb359319ef62e5\c1908_g16_top
+Used module:     $paramod$15186c65d23a96a5fbe9b634ce538ace8f42a8dd\c1908_g16_top
+Used module:     $paramod$3ec9af0366cdf3ad170fd6fad387fac25e92df04\c1908_g16_top
+Used module:     $paramod$0fda5b8d4cd139c60c832158350988423da94fa7\c1908_g16_top
+Used module:     $paramod$ca01738fc733f9145b44d2bbae4f78e478d434c0\c1908_g16_top
+Used module:     $paramod$654a5169412dd492be6b22c97f4c680808b2f41e\c1908_g16_top
+Used module:     $paramod$a8a6baeae9a3912de0a5da22d759c32317ab4681\c1908_g16_top
+Used module:     $paramod$ada524bf45ce772d54ced6d95213d6d0b4b7ff5c\c1908_g16_top
+Used module:     $paramod$a74cac8c372267c303536f490d975e8fab8b035c\c1908_g16_top
+Removed 0 unused modules.
+
+12.2. Executing PROC pass (convert processes to netlists).
+
+12.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+12.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+12.2.4. Executing PROC_INIT pass (extract init attributes).
+
+12.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+12.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+12.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+12.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+12.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+12.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+12.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0fda5b8d4cd139c60c832158350988423da94fa7\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod$3ec9af0366cdf3ad170fd6fad387fac25e92df04\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod$15186c65d23a96a5fbe9b634ce538ace8f42a8dd\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod$32727e5c169bf2b0a72aa7ff3fdb359319ef62e5\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod$ed00ceafadb578a930152b813d1c07bef5629cdf\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod$ef2ce33c33164dcbcb10269c954c6ffebe9cb9fe\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod$79a72472051df819783e7e4c2794e6847b14780f\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod$4ef32522df049959832da80183f0c0d4ca716856\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod$83875ce2b6a60cf6883ce59551dbfa80ce59d223\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod$51dccdf180b50247a8da5cce8eece105e32ea8b9\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod$e92e35aa4daff171fa2ab905b7fc33cf00c684cf\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod\gl_key2\INIT=4'1100.
+Optimizing module miter.
+Optimizing module c1908_g16_activity_fixture.
+<suppressed ~179 debug messages>
+Optimizing module $paramod\gl_key2\INIT=4'0011.
+Optimizing module $paramod$a74cac8c372267c303536f490d975e8fab8b035c\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod$ada524bf45ce772d54ced6d95213d6d0b4b7ff5c\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod$a8a6baeae9a3912de0a5da22d759c32317ab4681\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod$654a5169412dd492be6b22c97f4c680808b2f41e\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module $paramod$ca01738fc733f9145b44d2bbae4f78e478d434c0\c1908_g16_top.
+<suppressed ~170 debug messages>
+Optimizing module locked_nand.
+Optimizing module locked_and.
+
+12.3. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$0fda5b8d4cd139c60c832158350988423da94fa7\c1908_g16_top...
+Checking module $paramod$3ec9af0366cdf3ad170fd6fad387fac25e92df04\c1908_g16_top...
+Checking module $paramod$15186c65d23a96a5fbe9b634ce538ace8f42a8dd\c1908_g16_top...
+Checking module $paramod$32727e5c169bf2b0a72aa7ff3fdb359319ef62e5\c1908_g16_top...
+Checking module $paramod$ed00ceafadb578a930152b813d1c07bef5629cdf\c1908_g16_top...
+Checking module $paramod$ef2ce33c33164dcbcb10269c954c6ffebe9cb9fe\c1908_g16_top...
+Checking module $paramod$79a72472051df819783e7e4c2794e6847b14780f\c1908_g16_top...
+Checking module $paramod$4ef32522df049959832da80183f0c0d4ca716856\c1908_g16_top...
+Checking module $paramod$83875ce2b6a60cf6883ce59551dbfa80ce59d223\c1908_g16_top...
+Checking module $paramod$51dccdf180b50247a8da5cce8eece105e32ea8b9\c1908_g16_top...
+Checking module $paramod$e92e35aa4daff171fa2ab905b7fc33cf00c684cf\c1908_g16_top...
+Checking module $paramod\gl_key2\INIT=4'1100...
+Checking module miter...
+Checking module c1908_g16_activity_fixture...
+Checking module $paramod\gl_key2\INIT=4'0011...
+Checking module $paramod$a74cac8c372267c303536f490d975e8fab8b035c\c1908_g16_top...
+Checking module $paramod$ada524bf45ce772d54ced6d95213d6d0b4b7ff5c\c1908_g16_top...
+Checking module $paramod$a8a6baeae9a3912de0a5da22d759c32317ab4681\c1908_g16_top...
+Checking module $paramod$654a5169412dd492be6b22c97f4c680808b2f41e\c1908_g16_top...
+Checking module $paramod$ca01738fc733f9145b44d2bbae4f78e478d434c0\c1908_g16_top...
+Checking module locked_nand...
+Checking module locked_and...
+Found and reported 0 problems.
+
+12.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$0fda5b8d4cd139c60c832158350988423da94fa7\c1908_g16_top.
+Deleting now unused module $paramod$3ec9af0366cdf3ad170fd6fad387fac25e92df04\c1908_g16_top.
+Deleting now unused module $paramod$15186c65d23a96a5fbe9b634ce538ace8f42a8dd\c1908_g16_top.
+Deleting now unused module $paramod$32727e5c169bf2b0a72aa7ff3fdb359319ef62e5\c1908_g16_top.
+Deleting now unused module $paramod$ed00ceafadb578a930152b813d1c07bef5629cdf\c1908_g16_top.
+Deleting now unused module $paramod$ef2ce33c33164dcbcb10269c954c6ffebe9cb9fe\c1908_g16_top.
+Deleting now unused module $paramod$79a72472051df819783e7e4c2794e6847b14780f\c1908_g16_top.
+Deleting now unused module $paramod$4ef32522df049959832da80183f0c0d4ca716856\c1908_g16_top.
+Deleting now unused module $paramod$83875ce2b6a60cf6883ce59551dbfa80ce59d223\c1908_g16_top.
+Deleting now unused module $paramod$51dccdf180b50247a8da5cce8eece105e32ea8b9\c1908_g16_top.
+Deleting now unused module $paramod$e92e35aa4daff171fa2ab905b7fc33cf00c684cf\c1908_g16_top.
+Deleting now unused module $paramod\gl_key2\INIT=4'1100.
+Deleting now unused module c1908_g16_activity_fixture.
+Deleting now unused module $paramod\gl_key2\INIT=4'0011.
+Deleting now unused module $paramod$a74cac8c372267c303536f490d975e8fab8b035c\c1908_g16_top.
+Deleting now unused module $paramod$ada524bf45ce772d54ced6d95213d6d0b4b7ff5c\c1908_g16_top.
+Deleting now unused module $paramod$a8a6baeae9a3912de0a5da22d759c32317ab4681\c1908_g16_top.
+Deleting now unused module $paramod$654a5169412dd492be6b22c97f4c680808b2f41e\c1908_g16_top.
+Deleting now unused module $paramod$ca01738fc733f9145b44d2bbae4f78e478d434c0\c1908_g16_top.
+Deleting now unused module locked_nand.
+Deleting now unused module locked_and.
+<suppressed ~560 debug messages>
+
+12.5. Executing FUTURE pass.
+
+12.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~944 debug messages>
+
+12.7. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Found and reported 0 problems.
+
+12.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 704 unused cells and 27857 unused wires.
+<suppressed ~1409 debug messages>
+
+12.9. Executing OPT pass (performing simple optimizations).
+
+12.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+12.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 39233 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 33988 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 30635 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 28306 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 26411 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 24204 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 22981 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 22164 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 21473 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 20881 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 20414 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 20103 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 19823 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 19419 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 19140 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 18985 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 18799 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 18613 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 18489 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 18334 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 18179 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 18086 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 17962 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 17807 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 17776 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 17745 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 17621 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 17559 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+<suppressed ~65022 debug messages>
+Removed a total of 21674 cells.
+
+12.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1024 debug messages>
+
+12.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+    New input vector for $reduce_or cell $miter.sv:14$reduce_or$2564: { $miter.sv:11$xor$2595_Y $miter.sv:11$xor$2593_Y $miter.sv:11$xor$2591_Y $miter.sv:11$xor$2589_Y $miter.sv:11$xor$2587_Y $miter.sv:11$xor$2585_Y $miter.sv:11$xor$2583_Y $miter.sv:11$xor$2581_Y $miter.sv:11$xor$2579_Y $miter.sv:11$xor$2577_Y $miter.sv:11$xor$2575_Y $miter.sv:11$xor$2573_Y $miter.sv:11$xor$2571_Y $miter.sv:11$xor$2569_Y $miter.sv:11$xor$2567_Y $miter.sv:11$xor$2565_Y }
+  Optimizing cells in module \miter.
+Performed a total of 1 changes.
+
+12.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 17559 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 17227 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 16563 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 16111 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 16051 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 15991 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 15871 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 15751 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 15691 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 15631 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 15421 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 15151 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 15031 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 14911 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 14731 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 14551 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 14431 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 14341 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 14221 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 14041 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 13921 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 13831 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 13771 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 13711 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 13561 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 13355 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 13267 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 13237 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 13117 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 12737 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 12127 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 11402 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 10475 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9265 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 8262 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 7437 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6700 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6276 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 5937 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 5850 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 5792 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 5705 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 5589 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 5270 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 4777 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 4342 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 4110 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 3820 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 3417 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 3103 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2904 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2733 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2676 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2647 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+<suppressed ~44736 debug messages>
+Removed a total of 14912 cells.
+
+12.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 16 unused cells and 17296 unused wires.
+<suppressed ~18 debug messages>
+
+12.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+12.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~80 debug messages>
+
+12.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+12.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 2631 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+12.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+12.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+12.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+12.10. Executing WREDUCE pass (reducing word size of cells).
+
+12.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+12.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+12.13. Executing OPT pass (performing simple optimizations).
+
+12.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+12.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 2631 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+12.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+12.13.4. Finished fast OPT passes.
+
+12.14. Executing SORT pass.
+
+12.15. Printing statistics.
+
+=== miter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    32115 wires
+    37347 wire bits
+    31186 public wires
+    36034 public wire bits
+        2 ports
+       34 port bits
+     2631 cells
+     1028   $and
+       40   $mux
+      623   $not
+      123   $or
+        1   $reduce_or
+      800   $scopeinfo
+       16   $xor
+
+12.16. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Found and reported 0 problems.
+
+13. Executing OPT pass (performing simple optimizations).
+
+13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~50 debug messages>
+
+13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 2614 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~80 debug messages>
+
+13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+    Consolidated identical input bits for $mux cell $flatten\fault_check[0].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1629$ternary$2440:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[0].u_top.mem_10.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[0].u_top.mem_10.row [0]
+      New connections: \fault_check[0].u_top.mem_10.row [1] = \fault_check[0].u_top.mem_10.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[0].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1642$ternary$2450:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[0].u_top.mem_4.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[0].u_top.mem_4.row [0]
+      New connections: \fault_check[0].u_top.mem_4.row [1] = \fault_check[0].u_top.mem_4.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[0].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1649$ternary$2455:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[0].u_top.mem_13.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[0].u_top.mem_13.row [0]
+      New connections: \fault_check[0].u_top.mem_13.row [1] = \fault_check[0].u_top.mem_13.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[0].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1674$ternary$2478:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[0].u_top.mem_2.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[0].u_top.mem_2.row [0]
+      New connections: \fault_check[0].u_top.mem_2.row [1] = \fault_check[0].u_top.mem_2.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[0].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1760$ternary$2550:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[0].u_top.mem_7.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[0].u_top.mem_7.row [0]
+      New connections: \fault_check[0].u_top.mem_7.row [1] = \fault_check[0].u_top.mem_7.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[0].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:616$ternary$1563:
+      Old ports: A=2'00, B=2'11, Y=\fault_check[0].u_top.mem_0.row
+      New ports: A=1'0, B=1'1, Y=\fault_check[0].u_top.mem_0.row [0]
+      New connections: \fault_check[0].u_top.mem_0.row [1] = \fault_check[0].u_top.mem_0.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[10].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1757$ternary$2549:
+      Old ports: A=2'11, B=2'00, Y={ \fault_check[10].u_top.mem_8.row [1] \fault_check[1].u_top.mem_6.row [0] }
+      New ports: A=1'1, B=1'0, Y=\fault_check[1].u_top.mem_6.row [0]
+      New connections: \fault_check[10].u_top.mem_8.row [1] = \fault_check[1].u_top.mem_6.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[10].u_top.\mem_10.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$22502:
+      Old ports: A=2'00, B=2'11, Y=\fault_check[10].u_top.mem_10.row
+      New ports: A=1'0, B=1'1, Y=\fault_check[10].u_top.mem_10.row [0]
+      New connections: \fault_check[10].u_top.mem_10.row [1] = \fault_check[10].u_top.mem_10.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[10].u_top.\mem_7.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$2597:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[10].u_top.mem_7.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[10].u_top.mem_7.row [0]
+      New connections: \fault_check[10].u_top.mem_7.row [1] = \fault_check[10].u_top.mem_7.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[11].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1598$ternary$2420:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[11].u_top.mem_11.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[11].u_top.mem_11.row [0]
+      New connections: \fault_check[11].u_top.mem_11.row [1] = \fault_check[11].u_top.mem_11.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[12].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1606$ternary$2424:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[12].u_top.mem_12.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[12].u_top.mem_12.row [0]
+      New connections: \fault_check[12].u_top.mem_12.row [1] = \fault_check[12].u_top.mem_12.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[13].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1649$ternary$2455:
+      Old ports: A=2'00, B=2'11, Y=\fault_check[13].u_top.mem_13.row
+      New ports: A=1'0, B=1'1, Y=\fault_check[13].u_top.mem_13.row [0]
+      New connections: \fault_check[13].u_top.mem_13.row [1] = \fault_check[13].u_top.mem_13.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[13].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1674$ternary$2478:
+      Old ports: A=2'11, B=2'00, Y={ \fault_check[11].u_top.mem_2.row [1] \fault_check[10].u_top.mem_2.row [0] }
+      New ports: A=1'1, B=1'0, Y=\fault_check[10].u_top.mem_2.row [0]
+      New connections: \fault_check[11].u_top.mem_2.row [1] = \fault_check[10].u_top.mem_2.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[13].u_top.\mem_4.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$2597:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[13].u_top.mem_4.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[13].u_top.mem_4.row [0]
+      New connections: \fault_check[13].u_top.mem_4.row [1] = \fault_check[13].u_top.mem_4.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[14].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1580$ternary$2407:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[14].u_top.mem_14.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[14].u_top.mem_14.row [0]
+      New connections: \fault_check[14].u_top.mem_14.row [1] = \fault_check[14].u_top.mem_14.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[15].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1580$ternary$2407:
+      Old ports: A=2'00, B=2'11, Y={ \fault_check[6].u_top.mem_14.row [1] \fault_check[0].u_top.mem_14.row [0] }
+      New ports: A=1'0, B=1'1, Y=\fault_check[0].u_top.mem_14.row [0]
+      New connections: \fault_check[6].u_top.mem_14.row [1] = \fault_check[0].u_top.mem_14.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[15].u_top.\mem_15.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$22502:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[15].u_top.mem_15.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[15].u_top.mem_15.row [0]
+      New connections: \fault_check[15].u_top.mem_15.row [1] = \fault_check[15].u_top.mem_15.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[1].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1629$ternary$2440:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[1].u_top.mem_10.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[1].u_top.mem_10.row [0]
+      New connections: \fault_check[1].u_top.mem_10.row [1] = \fault_check[1].u_top.mem_10.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[1].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1642$ternary$2450:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[1].u_top.mem_4.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[1].u_top.mem_4.row [0]
+      New connections: \fault_check[1].u_top.mem_4.row [1] = \fault_check[1].u_top.mem_4.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[1].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1649$ternary$2455:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[1].u_top.mem_13.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[1].u_top.mem_13.row [0]
+      New connections: \fault_check[1].u_top.mem_13.row [1] = \fault_check[1].u_top.mem_13.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[1].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1674$ternary$2478:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[1].u_top.mem_2.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[1].u_top.mem_2.row [0]
+      New connections: \fault_check[1].u_top.mem_2.row [1] = \fault_check[1].u_top.mem_2.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[1].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:685$ternary$1622:
+      Old ports: A=2'00, B=2'11, Y=\fault_check[1].u_top.mem_1.row
+      New ports: A=1'0, B=1'1, Y=\fault_check[1].u_top.mem_1.row [0]
+      New connections: \fault_check[1].u_top.mem_1.row [1] = \fault_check[1].u_top.mem_1.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[1].u_top.\mem_7.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$2597:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[1].u_top.mem_7.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[1].u_top.mem_7.row [0]
+      New connections: \fault_check[1].u_top.mem_7.row [1] = \fault_check[1].u_top.mem_7.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[2].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1674$ternary$2478:
+      Old ports: A=2'00, B=2'11, Y=\fault_check[2].u_top.mem_2.row
+      New ports: A=1'0, B=1'1, Y=\fault_check[2].u_top.mem_2.row [0]
+      New connections: \fault_check[2].u_top.mem_2.row [1] = \fault_check[2].u_top.mem_2.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[3].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1620$ternary$2433:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[3].u_top.mem_3.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[3].u_top.mem_3.row [0]
+      New connections: \fault_check[3].u_top.mem_3.row [1] = \fault_check[3].u_top.mem_3.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[3].u_top.\mem_10.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$2597:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[3].u_top.mem_10.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[3].u_top.mem_10.row [0]
+      New connections: \fault_check[3].u_top.mem_10.row [1] = \fault_check[3].u_top.mem_10.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[4].u_top.\mem_4.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$22502:
+      Old ports: A=2'00, B=2'11, Y=\fault_check[4].u_top.mem_4.row
+      New ports: A=1'0, B=1'1, Y=\fault_check[4].u_top.mem_4.row [0]
+      New connections: \fault_check[4].u_top.mem_4.row [1] = \fault_check[4].u_top.mem_4.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[5].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1603$ternary$2423:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[5].u_top.mem_5.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[5].u_top.mem_5.row [0]
+      New connections: \fault_check[5].u_top.mem_5.row [1] = \fault_check[5].u_top.mem_5.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[6].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1591$ternary$2415:
+      Old ports: A=2'00, B=2'11, Y=\fault_check[0].u_top.mem_15.row
+      New ports: A=1'0, B=1'1, Y=\fault_check[0].u_top.mem_15.row [0]
+      New connections: \fault_check[0].u_top.mem_15.row [1] = \fault_check[0].u_top.mem_15.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[6].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1598$ternary$2420:
+      Old ports: A=2'00, B=2'11, Y=\fault_check[0].u_top.mem_11.row
+      New ports: A=1'0, B=1'1, Y=\fault_check[0].u_top.mem_11.row [0]
+      New connections: \fault_check[0].u_top.mem_11.row [1] = \fault_check[0].u_top.mem_11.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[6].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1603$ternary$2423:
+      Old ports: A=2'00, B=2'11, Y=\fault_check[0].u_top.mem_5.row
+      New ports: A=1'0, B=1'1, Y=\fault_check[0].u_top.mem_5.row [0]
+      New connections: \fault_check[0].u_top.mem_5.row [1] = \fault_check[0].u_top.mem_5.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[6].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1606$ternary$2424:
+      Old ports: A=2'00, B=2'11, Y=\fault_check[0].u_top.mem_12.row
+      New ports: A=1'0, B=1'1, Y=\fault_check[0].u_top.mem_12.row [0]
+      New connections: \fault_check[0].u_top.mem_12.row [1] = \fault_check[0].u_top.mem_12.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[6].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1617$ternary$2432:
+      Old ports: A=2'00, B=2'11, Y=\fault_check[0].u_top.mem_9.row
+      New ports: A=1'0, B=1'1, Y=\fault_check[0].u_top.mem_9.row [0]
+      New connections: \fault_check[0].u_top.mem_9.row [1] = \fault_check[0].u_top.mem_9.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[6].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:1620$ternary$2433:
+      Old ports: A=2'00, B=2'11, Y=\fault_check[0].u_top.mem_3.row
+      New ports: A=1'0, B=1'1, Y=\fault_check[0].u_top.mem_3.row [0]
+      New connections: \fault_check[0].u_top.mem_3.row [1] = \fault_check[0].u_top.mem_3.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[6].u_fix.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c1908/g16/c1908_g16_activity_fixture.sv:685$ternary$1622:
+      Old ports: A=2'11, B=2'00, Y={ \fault_check[6].u_top.mem_1.row [1] \fault_check[0].u_top.mem_1.row [0] }
+      New ports: A=1'1, B=1'0, Y=\fault_check[0].u_top.mem_1.row [0]
+      New connections: \fault_check[6].u_top.mem_1.row [1] = \fault_check[0].u_top.mem_1.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[6].u_top.\mem_0.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$2597:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[6].u_top.mem_0.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[6].u_top.mem_0.row [0]
+      New connections: \fault_check[6].u_top.mem_0.row [1] = \fault_check[6].u_top.mem_0.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[6].u_top.\mem_13.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$2597:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[6].u_top.mem_13.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[6].u_top.mem_13.row [0]
+      New connections: \fault_check[6].u_top.mem_13.row [1] = \fault_check[6].u_top.mem_13.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[6].u_top.\mem_6.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$22502:
+      Old ports: A=2'00, B=2'11, Y=\fault_check[6].u_top.mem_6.row
+      New ports: A=1'0, B=1'1, Y=\fault_check[6].u_top.mem_6.row [0]
+      New connections: \fault_check[6].u_top.mem_6.row [1] = \fault_check[6].u_top.mem_6.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[7].u_top.\mem_7.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$22502:
+      Old ports: A=2'00, B=2'11, Y=\fault_check[7].u_top.mem_7.row
+      New ports: A=1'0, B=1'1, Y=\fault_check[7].u_top.mem_7.row [0]
+      New connections: \fault_check[7].u_top.mem_7.row [1] = \fault_check[7].u_top.mem_7.row [0]
+    Consolidated identical input bits for $mux cell $flatten\fault_check[9].u_top.\mem_9.$S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$22502:
+      Old ports: A=2'11, B=2'00, Y=\fault_check[9].u_top.mem_9.row
+      New ports: A=1'1, B=1'0, Y=\fault_check[9].u_top.mem_9.row [0]
+      New connections: \fault_check[9].u_top.mem_9.row [1] = \fault_check[9].u_top.mem_9.row [0]
+  Optimizing cells in module \miter.
+Performed a total of 40 changes.
+
+13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 2614 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+13.6. Executing OPT_SHARE pass.
+
+13.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 1814 unused cells and 27073 unused wires.
+<suppressed ~27943 debug messages>
+
+13.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~40 debug messages>
+
+13.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+13.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+13.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 800 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+13.14. Executing OPT_SHARE pass.
+
+13.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+13.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+13.18. Finished fast OPT passes. (There is nothing left to do.)
+
+14. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 800 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \data_i
+Import show expression: \mismatch
+
+Solving problem with 35 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 49ac0727f0
+Yosys 0.71+140 (git sha1 0aea618d4, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 3% 12x read_verilog (0 sec), 3% 9x opt_expr (0 sec), ...

@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "xsim",
+    "tb_c17_gatelock",
+    "-tclbatch",
+    "waves.tcl",
+    "-wdb",
+    "sample.wdb"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xsim.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\corrected-xsim\\tb_c17_gatelock",
+  "started_utc": "2026-11-27T09:51:24.441556+00:00",
+  "seconds": 8.266,
+  "timeout_s": 1200,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "0a3b54eb0617259d4ec38465301602bfb43995db23b81fd0e2b7c9dc6aee2eaa"
+}

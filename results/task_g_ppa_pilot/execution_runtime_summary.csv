@@ -1,0 +1,4 @@
+top,variant,gates,part,tool_version,saif_sim_elapsed_s,vivado_synthesis_route_elapsed_s,total_runtime_s,synth_complete,route_complete,status,log_artifact
+c432_orig,original,0,xc7a35tcpg236-1,Vivado v2023.2 (64-bit),12.001,168.172,180.173,True,True,PASS,results/vivado/task_g_pilot/c432_orig/console.log
+c432_g8_open,open,8,xc7a35tcpg236-1,Vivado v2023.2 (64-bit),19.031,84.5,103.531,True,True,PASS,results/vivado/task_g_pilot/c432_g8_open/console.log
+c432_g8_top,activated,8,xc7a35tcpg236-1,Vivado v2023.2 (64-bit),16.874,130.672,147.546,True,True,PASS,results/vivado/task_g_pilot/c432_g8_top/console.log

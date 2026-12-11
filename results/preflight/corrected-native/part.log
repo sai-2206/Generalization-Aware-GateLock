@@ -1,0 +1,18 @@
+['vivado', '-mode', 'batch', '-source', 'part.tcl']
+executable=C:\Users\thali\Vivado\2023.2\bin\vivado.bat initialization=C:\Users\thali\Vivado\2023.2\settings64.bat cwd=C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\results\preflight\corrected-native
+ECHO is off.
+ECHO is off.
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source part.tcl
+# if {[llength [get_parts -quiet xc7a35tcpg236-1]] != 1} {exit 1}
+# puts "PART PRESENT xc7a35tcpg236-1"
+PART PRESENT xc7a35tcpg236-1
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Fri Nov 27 15:20:34 2026...

@@ -1,0 +1,23 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Fri Nov 27 17:55:42 2026
+# Process ID: 9292
+# Current directory: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_d_c432_g8/build_xsim
+# Command line: xsim.exe -mode tcl -source {xsim.dir/tb_c432_g8_snap/xsim_script.tcl}
+# Log file: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_d_c432_g8/build_xsim/xsim.log
+# Journal file: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_d_c432_g8/build_xsim\xsim.jou
+# Running On: ANU, OS: Windows, CPU Frequency: 2496 MHz, CPU Physical cores: 10, Host memory: 16832 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_c432_g8_snap/xsim_script.tcl
+# xsim {tb_c432_g8_snap} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+WARNING: File generated/c432/vectors.mem referenced from process on C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c432/g08/tb_c432_g8.sv at line 37 cannot be opened for reading. Please ensure that this file is available in the current working directory or parent directory of xsim.dir location specified via -xsimdir switch.
+Fatal: Missing or invalid vector 0
+Time: 0 ps  Iteration: 0  Process: /tb_c432_g8/Initial37_1  Scope: tb_c432_g8.Block47_3  File: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c432/g08/tb_c432_g8.sv Line: 49
+$finish called at time : 0 fs
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Nov 27 17:55:44 2026...

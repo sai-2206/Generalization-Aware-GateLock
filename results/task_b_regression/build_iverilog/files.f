@@ -1,0 +1,13 @@
+C:\HST\GateLock_Antigravity\GateLock_Base_Paper\rtl\gates\locked_and.sv
+C:\HST\GateLock_Antigravity\GateLock_Base_Paper\rtl\gates\locked_nand.sv
+C:\HST\GateLock_Antigravity\GateLock_Base_Paper\rtl\gates\locked_nor.sv
+C:\HST\GateLock_Antigravity\GateLock_Base_Paper\rtl\gates\locked_or.sv
+C:\HST\GateLock_Antigravity\GateLock_Base_Paper\rtl\gates\locked_xnor.sv
+C:\HST\GateLock_Antigravity\GateLock_Base_Paper\rtl\gates\locked_xor.sv
+C:\HST\GateLock_Antigravity\GateLock_Base_Paper\rtl\idkll_example\idkll_key_memory.sv
+C:\HST\GateLock_Antigravity\GateLock_Base_Paper\rtl\idkll_example\idkll_locked.sv
+C:\HST\GateLock_Antigravity\GateLock_Base_Paper\rtl\idkll_example\idkll_original.sv
+C:\HST\GateLock_Antigravity\GateLock_Base_Paper\rtl\idkll_example\idkll_top.sv
+C:\HST\GateLock_Antigravity\GateLock_Base_Paper\rtl\memory\gl_key2.sv
+C:\HST\GateLock_Antigravity\GateLock_Base_Paper\rtl\memory\key_mem.sv
+C:\HST\GateLock_Antigravity\GateLock_Base_Paper\verification\tb\tb_small.sv

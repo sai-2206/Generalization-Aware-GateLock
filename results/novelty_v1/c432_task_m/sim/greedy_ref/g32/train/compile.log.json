@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "iverilog",
+    "-g2012",
+    "-o",
+    "sim.vvp",
+    "c432_orig_lifted.sv",
+    "c432_g32_lifted.sv",
+    "tb_packed.sv"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\novelty_v1\\c432_task_m\\sim\\greedy_ref\\g32\\train",
+  "started_utc": "2026-11-29T13:48:38.004576+00:00",
+  "seconds": 0.188,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "c068b5485e96963727b3183aaf137b6bd7597a7533f840846be2afb8b310715e"
+}

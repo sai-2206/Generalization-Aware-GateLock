@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "vivado",
+    "-mode",
+    "batch",
+    "-source",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/vivado/tcl/run_core.tcl",
+    "-tclargs",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado/task_h_vivado/c1908_g8_open/input.txt",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado/task_h_vivado/c1908_g8_open"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\vivado.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\vivado\\task_h_vivado\\c1908_g8_open",
+  "started_utc": "2026-11-28T18:44:11.607046+00:00",
+  "seconds": 133.984,
+  "timeout_s": 1800,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "60ffa9a1f1ac91630ea134f462783d8727efc2842d5b8dee3c175f807403b1a6"
+}

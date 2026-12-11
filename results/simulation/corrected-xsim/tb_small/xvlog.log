@@ -1,0 +1,26 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_and.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_and
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_nand.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_nand
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_or.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_or
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_nor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_nor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_xor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_xor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_xnor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_xnor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/results/simulation/corrected-xsim/tb_small/timescale-6-idkll_key_memory.sv" into library work
+INFO: [VRFC 10-311] analyzing module idkll_key_memory
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/results/simulation/corrected-xsim/tb_small/timescale-7-idkll_locked.sv" into library work
+INFO: [VRFC 10-311] analyzing module idkll_locked
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/results/simulation/corrected-xsim/tb_small/timescale-8-idkll_original.sv" into library work
+INFO: [VRFC 10-311] analyzing module idkll_original
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/results/simulation/corrected-xsim/tb_small/timescale-9-idkll_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module idkll_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/memory/gl_key2.sv" into library work
+INFO: [VRFC 10-311] analyzing module gl_key2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/memory/key_mem.sv" into library work
+INFO: [VRFC 10-311] analyzing module key_mem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/verification/tb/tb_small.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_small

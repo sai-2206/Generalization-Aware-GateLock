@@ -1,0 +1,7 @@
+stage,comparison,design_test,design_baseline,test_luts,base_luts,delta_luts,overhead_luts_pct,test_slices,base_slices,delta_slices,overhead_slices_pct,test_data_delay_ns,base_data_delay_ns,delta_delay_ns,overhead_delay_pct,test_logic_delay_ns,base_logic_delay_ns,test_route_delay_ns,base_route_delay_ns,test_power_w,base_power_w,delta_power_w,overhead_power_pct,test_dynamic_w,base_dynamic_w,delta_dynamic_w,overhead_dynamic_pct
+synth,Open Locked vs Original Baseline,c432_g8_open,c432_orig,54.0,44.0,10.0,22.7273,,,,,9.061,9.1,-0.039,-0.4286,1.142,1.142,7.919,7.958,0.069,0.069,0.0,0.0,0.001,0.001,0.0,0.0
+synth,Activated GateLock vs Original Baseline,c432_g8_top,c432_orig,46.0,44.0,2.0,4.5455,,,,,9.101,9.1,0.001,0.011,1.142,1.142,7.959,7.958,0.069,0.069,0.0,0.0,0.001,0.001,0.0,0.0
+synth,Activated GateLock vs Open Locked,c432_g8_top,c432_g8_open,46.0,54.0,-8.0,-14.8148,,,,,9.101,9.061,0.04,0.4415,1.142,1.142,7.959,7.919,0.069,0.069,0.0,0.0,0.001,0.001,0.0,0.0
+route,Open Locked vs Original Baseline,c432_g8_open,c432_orig,68.0,56.0,12.0,21.4286,26.0,18.0,8.0,44.4444,8.099,8.057,0.042,0.5213,1.116,1.116,6.983,6.941,0.069,0.069,0.0,0.0,0.001,0.001,0.0,0.0
+route,Activated GateLock vs Original Baseline,c432_g8_top,c432_orig,59.0,56.0,3.0,5.3571,21.0,18.0,3.0,16.6667,7.841,8.057,-0.216,-2.6809,1.116,1.116,6.725,6.941,0.069,0.069,0.0,0.0,0.001,0.001,0.0,0.0
+route,Activated GateLock vs Open Locked,c432_g8_top,c432_g8_open,59.0,68.0,-9.0,-13.2353,21.0,26.0,-5.0,-19.2308,7.841,8.099,-0.258,-3.1856,1.116,1.116,6.725,6.983,0.069,0.069,0.0,0.0,0.001,0.001,0.0,0.0

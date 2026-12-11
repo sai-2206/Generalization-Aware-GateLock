@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "iverilog",
+    "-g2012",
+    "-o",
+    "sim.vvp",
+    "c880_orig_lifted.sv",
+    "c880_g16_lifted.sv",
+    "tb_packed.sv"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\novelty_v1\\task_n_c880\\sim\\random_seed5\\g16\\test",
+  "started_utc": "2026-11-29T14:12:06.577166+00:00",
+  "seconds": 0.204,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "d73cc26847bc19ba1cd5c48bee12cb4dda2697a6f6b65a705d104c7504527b93"
+}

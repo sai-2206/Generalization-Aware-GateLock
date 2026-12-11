@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "sim.vvp"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\vvp.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\novelty_v1\\task_n_c880\\sim\\random_frozen_seed1\\g64\\test",
+  "started_utc": "2026-11-29T14:06:34.537810+00:00",
+  "seconds": 13.718,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "4c9795a1b6a0340f79ed8238cb828e23a93b2d552fcc2526cb6b986603f82119"
+}

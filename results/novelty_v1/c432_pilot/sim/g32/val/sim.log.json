@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "sim.vvp"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\vvp.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\novelty_v1\\c432_pilot\\sim\\g32\\val",
+  "started_utc": "2026-11-29T13:39:50.121055+00:00",
+  "seconds": 4.266,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "c58655cfc04b059008d51b8f533a684e9ed58fd19e17e189e0940c8446204bea"
+}

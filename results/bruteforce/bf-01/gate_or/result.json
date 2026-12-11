@@ -1,0 +1,45 @@
+{
+  "label": "locked_or",
+  "npi": 2,
+  "npo": 1,
+  "nkey": 2,
+  "total_keys": 4,
+  "details": [
+    {
+      "key": 0,
+      "k1": 0,
+      "k2": 0,
+      "matching_inputs": 2,
+      "total": 4,
+      "valid": false
+    },
+    {
+      "key": 1,
+      "k1": 1,
+      "k2": 0,
+      "matching_inputs": 1,
+      "total": 4,
+      "valid": false
+    },
+    {
+      "key": 2,
+      "k1": 0,
+      "k2": 1,
+      "matching_inputs": 3,
+      "total": 4,
+      "valid": false
+    },
+    {
+      "key": 3,
+      "k1": 1,
+      "k2": 1,
+      "matching_inputs": 2,
+      "total": 4,
+      "valid": false
+    }
+  ],
+  "proven_equivalent": 0,
+  "rejected": 4,
+  "status": "COMPLETE",
+  "wall_seconds": 0
+}

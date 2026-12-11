@@ -1,0 +1,118 @@
+============================================================================================================
+TASK K REVIEW BUNDLE: NOVELTY PREPARATION AND EXISTING IMPLEMENTATION AUDIT
+============================================================================================================
+Project: GateLock Base-Paper Reproduction & Generalization-Aware Gate Selection Novelty
+Date: 2026-11-29 | Academic Evaluation: December 4, 2026
+Comparative Arms: (1) Random Selection, (2) Fault-Impact Greedy Selection, (3) Generalization-Aware Selection
+Initial Pilot Benchmark: C432 (followed by C880 and C1908)
+Status: READ-ONLY INSPECTION COMPLETE (Awaiting Methodology Decisions Before Implementation)
+
+------------------------------------------------------------------------------------------------------------
+SECTION 1: EXISTING COMPONENT INVENTORY
+------------------------------------------------------------------------------------------------------------
+  COMP-01 | scripts/bench.py                       | EXISTS       | FROZEN_REUSABLE    | DIRECT_IMPORT
+          Strict combinational BENCH parser, topological sort, 2-input gate candidate pool -- Supports AND/NAND/OR/NOR/XOR/XNOR/NOT/BUF; rejects cycles/duplicates/reserved key names
+  COMP-02 | scripts/generate.py                    | EXISTS       | FROZEN_BASELINE    | ADAPT_PATTERN
+          Random selector (seed=1, nested G=8/16/32/64), RTL/BENCH/TB/manifest generator -- Random selection at line 157; writes directly to generated/ and manifests/ (must adapt to output to novelty dir)
+  COMP-03 | scripts/toolchain.py                   | EXISTS       | ACTIVE_REUSABLE    | DIRECT_IMPORT
+          Subprocess launcher for Yosys, Icarus Verilog, VVP with environment.bat setup -- Fixed in Task I (S:\VLSI_Tools\oss-cad-suite + closed stdin=PIPE)
+  COMP-04 | scripts/preflight.py                   | EXISTS       | ACTIVE_REUSABLE    | DIRECT_IMPORT
+          Software-only preflight validation (Vivado/XSim SKIPPED) -- Validates Python deps, Yosys, Icarus, VVP, formal controls, benchmark hashes
+  COMP-05 | scripts/verify.py                      | EXISTS       | FROZEN_REUSABLE    | ADAPT_IN_NOVELTY
+          Yosys miter builder/runner and scalar Icarus/XSim simulation runner -- Contains reusable miter builders (primitives, pair, original_miter) and metric parser; hardcodes manifests/vivado.json
+  COMP-06 | scripts/sim_packed.py                  | EXISTS       | FROZEN_REUSABLE    | ADAPT_IN_NOVELTY
+          256..2048-lane SystemVerilog bit-parallel T1-T4 simulator in Icarus -- Reads gate expressions from rtl/gates/ and lifts circuit; 35x-83x faster than scalar vvp
+  COMP-07 | scripts/check_activation.py            | EXISTS       | FROZEN_REUSABLE    | ADAPT_IN_NOVELTY
+          Four-state T1 equivalence bench runner across matrix -- Uses verification/tb/activation.sv.in
+  COMP-08 | scripts/model_corruption.py            | EXISTS       | FROZEN_REUSABLE    | ADAPT_IN_NOVELTY
+          Independent Python big-int bit-parallel evaluator (Table IV truth table) -- Evaluates 20,000 vectors across T1-T4 in 0.016-0.25s; ideal core for fault-impact scoring
+  COMP-09 | scripts/execute_task_f.py              | EXISTS       | FROZEN_REUSABLE    | ADAPT_IN_NOVELTY
+          43-check Yosys SAT formal proof orchestrator with controls -- Reusable pattern for formal verification of novelty circuits
+  COMP-10 | scripts/sim_verilator.py               | EXISTS       | OPTIONAL_UNVALIDATED | REFERENCE_ONLY
+          Optional Verilator C++ simulation runner (not used in baseline Tasks A-J) -- verilator_bin.exe exists in OSS CAD Suite, requires C++ compiler setup
+  COMP-11 | scripts/reproducibility.py             | EXISTS       | FROZEN_BASELINE    | REFERENCE_ONLY
+          Parser negative tests + byte-identical regeneration verifier -- Targets frozen generated/ and manifests/
+  COMP-12 | scripts/validate_imports.py            | EXISTS       | FROZEN_BASELINE    | ADAPT_PATTERN
+          Yosys elaboration check across manifests/vivado_import.json -- Demonstrates Yosys hierarchy/check/flatten elaboration flow
+  COMP-13 | security/sat/gl_sat_attack.py          | EXISTS       | FROZEN_REUSABLE    | DIRECT_IMPORT_OR_WRAP
+          Conventional fixed-key DIP SAT attack using PySAT minisat22 -- sat_attack() accepts arbitrary original & locked BENCH paths!
+  COMP-14 | security/bruteforce/gl_bruteforce.py   | EXISTS       | FROZEN_REUSABLE    | ADAPT_IN_NOVELTY
+          Bounded 16-bit fixed-key exhaustive search + PySAT formal survivor check -- exhaustive_brute_force() and evaluate_circuit() reusable; run_benchmark_brute_force() hardcodes generated/ paths
+  COMP-15 | security/theory/calculate.py           | EXISTS       | FROZEN_BASELINE    | REFERENCE_ONLY
+          Decimal Eq. 3/4 and Table VI combinatorial calculations -- Independent theoretical reference
+  COMP-16 | rtl/gates/locked_*.sv                  | ARCHIVE_ONLY_OR_ABSENT | FROZEN_CANONICAL   | DIRECT_REUSE_READONLY
+          6 synthesizable locked gate modules (AND/NAND/OR/NOR/XOR/XNOR) -- Must remain unmodified; compile directly into novelty designs
+  COMP-17 | rtl/memory/gl_key2.sv                  | EXISTS       | FROZEN_CANONICAL   | DIRECT_REUSE_READONLY
+          4-bit parameterized distributed LUT key memory (GOOD_INIT=4'b1100) -- Must remain unmodified; compile directly into novelty designs
+  COMP-18 | benchmarks/original/*.bench            | ARCHIVE_ONLY_OR_ABSENT | FROZEN_CANONICAL   | DIRECT_REUSE_READONLY
+          c432.bench, c880.bench, c1908.bench -- Must remain unmodified
+  COMP-19 | generated/<bench>/vectors.mem          | ARCHIVE_ONLY_OR_ABSENT | FROZEN_CANONICAL   | HELD_OUT_OR_BASE_REF
+          Single shared 20,000-vector stimulus file per benchmark (seed=1) -- Only 1 dataset exists per benchmark; no train/val/test split yet
+  COMP-20 | verification/tb/*.sv.in                | ARCHIVE_ONLY_OR_ABSENT | FROZEN_CANONICAL   | DIRECT_REUSE_READONLY
+          benchmark.sv.in, packed.sv.in, activation.sv.in -- Parameterized SV templates reusable for novelty verification
+  COMP-21 | verification/formal/smoke.sv           | EXISTS       | FROZEN_CANONICAL   | DIRECT_REUSE_READONLY
+          Known-equal and known-unequal formal miter controls -- Used by preflight and formal verification
+  COMP-22 | results/task_j_baseline_closure/       | ARCHIVE_ONLY_OR_ABSENT | FROZEN_REFERENCE   | BASELINE_COMPARISON
+          Frozen baseline metrics, stage statuses, and 68-file reference manifest -- Primary comparator for novelty study
+  COMP-23 | Gate_LOCK_HST/.../c880_greedy_select.py | ARCHIVE_ONLY | ARCHIVE_ONLY       | NOT_IN_WORKSPACE
+          Historical C880 greedy selection script recorded in docs/reuse_manifest.csv -- Marked ARCHIVE ONLY in reuse_manifest.csv; not present in GateLock_Base_Paper
+
+------------------------------------------------------------------------------------------------------------
+SECTION 2: REUSABLE MODULE INTERFACES FOR NOVELTY
+------------------------------------------------------------------------------------------------------------
+  * scripts/bench.py [DIRECT_IMPORT]
+    Symbols: parse(), candidates(), sha(), LOGIC, Gate, Circuit
+    Usage  : Parse C432/C880/C1908 and enumerate eligible candidate gates (Note: Read-only import; do not modify scripts/bench.py)
+  * scripts/generate.py [DIRECT_IMPORT_HELPERS]
+    Symbols: rtl(), active_rtl(), locked_bench(), TERMS, GATE_SOURCES, MEMORY
+    Usage  : Generate SV/BENCH variants for random, greedy, and generalization-aware selectors (Note: main() hardcodes generated/ and manifests/; call helper functions from novelty scripts instead)
+  * scripts/model_corruption.py [DIRECT_IMPORT_OR_ADAPT]
+    Symbols: pack(), evaluate(), locked_table(), PAPER_IV_K_AB
+    Usage  : Core engine for fault-impact scoring across train/val/test vector batches (<0.25s per 20k vectors) (Note: main() hardcodes c432/c880/c1908 paths; pack()/evaluate() are pure functions)
+  * scripts/sim_packed.py [ADAPT_IN_NOVELTY_DIR]
+    Symbols: expressions(), lifted(), transpose(), bench()
+    Usage  : Fast RTL functional verification (T1-T4) of novelty-selected designs (Note: run()/main() hardcode generated/ and manifests/vivado.json)
+  * scripts/verify.py [DIRECT_IMPORT_HELPERS]
+    Symbols: primitives(), pair(), original_miter(), ports(), right(), simulation()
+    Usage  : Formal equivalence proofs (open vs BENCH, activated vs orig, fixture vs top) for novelty designs (Note: formal_cases()/sim_cases() read manifests/vivado.json; use miter helpers directly)
+  * scripts/toolchain.py [DIRECT_IMPORT]
+    Symbols: command(), resolve()
+    Usage  : All novelty Yosys synthesis, formal SAT, and Icarus simulations (Note: Uses closed stdin=PIPE; keep --jobs 1 for Windows Icarus)
+  * security/sat/gl_sat_attack.py [DIRECT_IMPORT]
+    Symbols: sat_attack(benchmark_name, g, original_bench_path, locked_bench_path, ...)
+    Usage  : Evaluate fixed-key SAT resilience across random vs greedy vs generalization-aware (Note: Ensure novelty code handles dips=iterations-1 distinction; run_matrix() hardcodes generated/)
+  * security/bruteforce/gl_bruteforce.py [DIRECT_IMPORT_HELPERS]
+    Symbols: exhaustive_brute_force(), evaluate_circuit(), formal_verify_candidate()
+    Usage  : Evaluate G=8 brute-force rejection for each selector (Note: run_benchmark_brute_force() hardcodes generated/; call exhaustive_brute_force() directly)
+  * rtl/gates/locked_*.sv & rtl/memory/gl_key2.sv [FROZEN_UNMODIFIED]
+    Symbols: locked_{and,nand,or,nor,xor,xnor}, gl_key2
+    Usage  : Shared hardware building blocks across all 3 selectors (Note: Compile read-only into novelty RTL and Yosys synthesis)
+  * verification/tb/*.sv.in [READ_ONLY_TEMPLATE]
+    Symbols: benchmark.sv.in, packed.sv.in, activation.sv.in
+    Usage  : Standardized RTL corruption and X/Z verification (Note: Instantiate via novelty generator into novelty output directories)
+  * results/task_j_baseline_closure/baseline_results_summary.csv [BASELINE_REFERENCE]
+    Symbols: 12-config baseline table
+    Usage  : Baseline comparator for random vs greedy vs generalization-aware (Note: Use as baseline anchor; supplement with split-specific eval if new test vectors are used)
+
+------------------------------------------------------------------------------------------------------------
+SECTION 3: KEY GAPS, DATASET FINDING, AND COMPUTE ESTIMATE
+------------------------------------------------------------------------------------------------------------
+  1. Greedy Selection: Historical c880_greedy_select.py is ARCHIVE ONLY (not in GateLock_Base_Paper).
+  2. Generalization-Aware Selection: Not yet implemented (proposed novelty).
+  3. Datasets: NO train/validation/held-out split exists; only 1 shared 20k-vector vectors.mem per benchmark.
+  4. Workspace Isolation: Proposed novelty_v1/ + results/novelty_v1/ keeps all 68 Task J baseline files frozen.
+  5. Compute Estimate (Software-Only): C432 pilot ~5-8 min; full 3-selector x 3-benchmark matrix ~25-35 min.
+
+------------------------------------------------------------------------------------------------------------
+SECTION 4: PENDING METHODOLOGY DECISIONS (6 ITEMS)
+------------------------------------------------------------------------------------------------------------
+  D1. Train / validation / held-out vector split sizes, PRNG seeds, and disjointness policy.
+  D2. Baseline greedy fault-impact objective (incremental T2 BC/VC vs static T3 vs archive alignment).
+  D3. Generalization-aware objective formulation and validation hyperparameter tuning protocol.
+  D4. Nested prefix (G=8 subset 16 subset 32 subset 64) vs independent per-G selection.
+  D5. Single seed=1 vs multi-seed random baseline variance comparison.
+  D6. Consistent Yosys synthesis settings (generic synth vs synth_xilinx; both excluding $scopeinfo).
+
+============================================================================================================
+END OF TASK K REVIEW BUNDLE
+============================================================================================================

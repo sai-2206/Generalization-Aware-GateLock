@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "xelab",
+    "-mt",
+    "2",
+    "-debug",
+    "typical",
+    "power_tb",
+    "-s",
+    "power_snapshot"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xelab.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\vivado_activity\\task_h_activity\\c1908_orig",
+  "started_utc": "2026-11-28T18:12:28.607199+00:00",
+  "seconds": 13.078,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "4d50c6c5d2dfbfb8303d455be28ca707c81d4c3425a5f6ef3cc3162841c5bb12"
+}

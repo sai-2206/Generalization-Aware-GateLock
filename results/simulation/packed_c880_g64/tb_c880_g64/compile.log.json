@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "iverilog",
+    "-g2012",
+    "-s",
+    "tb_c880_g64",
+    "-o",
+    "sim.vvp",
+    "packed.sv"
+  ],
+  "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+  "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\packed_c880_g64\\tb_c880_g64",
+  "started_utc": "2026-11-28T12:26:31.684933+00:00",
+  "seconds": 0.313,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "bf8d500a51309f8f4f1ec9fbe3cb28a0d6298c7d1cc17076315c0b6b9ab0bbcc"
+}

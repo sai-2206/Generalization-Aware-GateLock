@@ -1,0 +1,18 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_and
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_nand
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_or
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_nor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_xor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_xnor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv" into library work
+INFO: [VRFC 10-311] analyzing module gl_key2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado_activity/task_h_activity/c1908_g32_top/timescale-7-c1908_g32_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module c1908_g32_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/vivado/activity/c1908_g32_top/power_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module power_tb

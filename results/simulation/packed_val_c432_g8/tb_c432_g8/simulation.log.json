@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "sim.vvp"
+  ],
+  "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\vvp.exe",
+  "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\packed_val_c432_g8\\tb_c432_g8",
+  "started_utc": "2026-11-28T12:12:39.165720+00:00",
+  "seconds": 3.39,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "d4f77fdd60398397e186bf7a7f8cd25392a4ff1afacd0814aed512be6b7ae224"
+}

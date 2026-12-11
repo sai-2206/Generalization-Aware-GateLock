@@ -1,0 +1,8 @@
+{
+  "tuning_wall_seconds": 51.703,
+  "greedy_val_obj": 45.229502,
+  "chosen_gen_aware_lambda": 5.0,
+  "chosen_gen_aware_alpha": 1.0,
+  "chosen_gen_aware_val_obj": 47.952029,
+  "test_set_accessed": false
+}

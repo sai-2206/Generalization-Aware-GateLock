@@ -1,0 +1,8 @@
+case,benchmark,config,locked_gates,purpose,vectors_evaluated,compile_exit_code,compile_time_s,simulation_exit_code,simulation_time_s,total_time_s,status,scalar_baseline_sim_s,speedup_vs_scalar,metric_rows_matched,metric_agreement_pct
+tb_c432_g8,c432,g8,8,Cross-Benchmark Validation (Task E.1),20000,0,0.219,0,3.39,3.609,PASS,38.313,11.3x,14/14,100.0000%
+tb_c432_g16,c432,g16,16,Cross-Benchmark Validation (Task E.1),20000,0,0.203,0,5.922,6.125,PASS,176.907,29.9x,22/22,100.0000%
+tb_c880_g8,c880,g8,8,Cross-Benchmark Validation (Task E.2 Checkpoint),20000,0,0.266,0,6.453,6.719,PASS,39.547,6.1x,14/14,100.0000%
+tb_c1908_g8,c1908,g8,8,Cross-Benchmark Validation (Task E.2 Checkpoint),20000,0,0.328,0,11.766,12.094,PASS,54.0,4.6x,14/14,100.0000%
+tb_c432_g64,c432,g64,64,G64 Final Secondary Closure (Task E.2),20000,0,0.266,0,43.141,43.407,PASS,3601.125,>83.5x (vs timeout),70/70,100.0000%
+tb_c880_g64,c880,g64,64,G64 Final Secondary Closure (Task E.2),20000,0,0.313,0,59.062,59.375,PASS,3601.828,>61.0x (vs timeout),70/70,100.0000%
+tb_c1908_g64,c1908,g64,64,G64 Final Secondary Closure (Task E.2),20000,0,0.391,0,102.141,102.532,PASS,3601.594,>35.3x (vs timeout),70/70,100.0000%

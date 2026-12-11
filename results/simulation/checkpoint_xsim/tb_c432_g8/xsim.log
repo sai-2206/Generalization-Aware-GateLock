@@ -1,0 +1,42 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Sat Nov 28 14:24:18 2026
+# Process ID: 44380
+# Current directory: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/checkpoint_xsim/tb_c432_g8
+# Command line: xsim.exe -mode tcl -source {xsim.dir/tb_c432_g8/xsim_script.tcl}
+# Log file: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/checkpoint_xsim/tb_c432_g8/xsim.log
+# Journal file: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/checkpoint_xsim/tb_c432_g8\xsim.jou
+# Running On: ANU, OS: Windows, CPU Frequency: 2496 MHz, CPU Physical cores: 10, Host memory: 16832 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_c432_g8/xsim_script.tcl
+# xsim {tb_c432_g8} -testplusarg vectors=C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c432/vectors.mem -wdb {sample.wdb} -autoloadwcfg -tclbatch {waves.tcl}
+Time resolution is 1 ps
+source waves.tcl
+## open_vcd sample.vcd
+## log_vcd [get_objects {/tb_c432_g8/x /tb_c432_g8/golden /tb_c432_g8/good /tb_c432_g8/bad}]
+## run 16 ns
+## close_vcd
+## run all
+METRIC,T1,good,0,0,20000,140000
+METRIC,T2,all_bad,11493,36358,20000,140000
+METRIC,T3,0,3607,10583,20000,140000
+METRIC,T3,1,4049,15080,20000,140000
+METRIC,T3,2,2788,8309,20000,140000
+METRIC,T3,3,8366,26177,20000,140000
+METRIC,T3,4,2241,5310,20000,140000
+METRIC,T3,5,4180,14383,20000,140000
+METRIC,T3,6,8354,26048,20000,140000
+METRIC,T3,7,1661,1661,20000,140000
+METRIC,T4,0000000000000000,8119,22119,20000,140000
+METRIC,T4,1111111111111111,9122,31112,20000,140000
+METRIC,T4,0101010101010101,10255,33207,20000,140000
+METRIC,T4,1001110100000011,9382,32983,20000,140000
+PASS tb_c432_g8
+$finish called at time : 260 us : File "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c432/g08/tb_c432_g8.sv" Line 74
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:17 . Memory (MB): peak = 205.863 ; gain = 0.000
+## quit
+INFO: xsimkernel Simulation Memory Usage: 13800 KB (Peak: 13800 KB), Simulation CPU Usage: 15328 ms
+INFO: [Common 17-206] Exiting xsim at Sat Nov 28 14:24:41 2026...

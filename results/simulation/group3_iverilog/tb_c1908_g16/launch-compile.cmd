@@ -1,0 +1,5 @@
+@echo off
+call "C:\VLSI_Tools\oss-cad-suite\environment.bat"
+if errorlevel 1 exit /b 125
+call "C:\VLSI_Tools\oss-cad-suite\bin\iverilog.exe" "-g2012" "-s" "tb_c1908_g16" "-o" "sim.vvp" "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv" "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv" "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv" "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv" "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv" "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv" "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv" "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/c1908_orig.sv" "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g16/c1908_g16_open.sv" "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g16/c1908_g16_top.sv" "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g16/c1908_g16_activity_fixture.sv" "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g16/tb_c1908_g16.sv"
+exit /b %errorlevel%

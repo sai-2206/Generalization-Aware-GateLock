@@ -1,0 +1,150 @@
+{
+  "generated_utc": "2026-12-11T14:30:28.627401+00:00",
+  "benchmark": "c880",
+  "npi": 60,
+  "all_checks_passed": true,
+  "datasets": [
+    {
+      "benchmark": "c880",
+      "split": "train",
+      "relative_path": "novelty_v1/datasets/c880/train_vectors.mem",
+      "vector_count": 10000,
+      "unique_count": 10000,
+      "bit_width": 60,
+      "rng_seed": "gatelock:novelty_v1:c880:train:v1",
+      "collisions_skipped": 0,
+      "size_bytes": 620000,
+      "sha256": "c5ce8be764cf84ec186e35875698996d646e651f2ef9b769031da57b15cb633b",
+      "usage_policy": "selector scoring and cross-fold tuning"
+    },
+    {
+      "benchmark": "c880",
+      "split": "val",
+      "relative_path": "novelty_v1/datasets/c880/val_vectors.mem",
+      "vector_count": 5000,
+      "unique_count": 5000,
+      "bit_width": 60,
+      "rng_seed": "gatelock:novelty_v1:c880:val:v1",
+      "collisions_skipped": 0,
+      "size_bytes": 310000,
+      "sha256": "c9b3c54ae3d924f4593f92cd5e06aabddf37da0c50c452a2b0e3ea02c86fbb6a",
+      "usage_policy": "hyperparameter selection and validation checks"
+    },
+    {
+      "benchmark": "c880",
+      "split": "test",
+      "relative_path": "novelty_v1/datasets/c880/test_vectors.mem",
+      "vector_count": 5000,
+      "unique_count": 5000,
+      "bit_width": 60,
+      "rng_seed": "gatelock:novelty_v1:c880:test:v1",
+      "collisions_skipped": 0,
+      "size_bytes": 310000,
+      "sha256": "c8f2684010cab6ec4cace46b515180db8e082d423ca9a4191f9807b8b9d79a72",
+      "usage_policy": "held-out final reporting only (locked from selection/tuning)"
+    },
+    {
+      "benchmark": "c880",
+      "split": "historical_baseline",
+      "relative_path": "generated/c880/vectors.mem",
+      "vector_count": 20000,
+      "unique_count": 20000,
+      "bit_width": 60,
+      "rng_seed": "gatelock:bench:c432:1 (plus all-0 and all-1 boundary vectors)",
+      "collisions_skipped": 0,
+      "size_bytes": 1220000,
+      "sha256": "87958a6c2790592fb65ef3be89433471bed000e8e810ed1217c62cfdbd90a76f",
+      "usage_policy": "frozen Task A-J reference set (read-only cross-check)"
+    }
+  ],
+  "integrity_checks": [
+    {
+      "check_id": "DS-CNT-01",
+      "scope": "train",
+      "description": "Train vector count == 10000 and width == 60",
+      "expected": "10000",
+      "observed": "10000",
+      "status": "PASS"
+    },
+    {
+      "check_id": "DS-CNT-02",
+      "scope": "val",
+      "description": "Validation vector count == 5000 and width == 60",
+      "expected": "5000",
+      "observed": "5000",
+      "status": "PASS"
+    },
+    {
+      "check_id": "DS-CNT-03",
+      "scope": "test",
+      "description": "Held-out test vector count == 5000 and width == 60",
+      "expected": "5000",
+      "observed": "5000",
+      "status": "PASS"
+    },
+    {
+      "check_id": "DS-UNQ-01",
+      "scope": "train",
+      "description": "Train internal uniqueness (unique == total)",
+      "expected": "10000",
+      "observed": "10000",
+      "status": "PASS"
+    },
+    {
+      "check_id": "DS-UNQ-02",
+      "scope": "val",
+      "description": "Validation internal uniqueness (unique == total)",
+      "expected": "5000",
+      "observed": "5000",
+      "status": "PASS"
+    },
+    {
+      "check_id": "DS-UNQ-03",
+      "scope": "test",
+      "description": "Held-out test internal uniqueness (unique == total)",
+      "expected": "5000",
+      "observed": "5000",
+      "status": "PASS"
+    },
+    {
+      "check_id": "DS-UNQ-04",
+      "scope": "combined_new",
+      "description": "Combined new dataset uniqueness (train U val U test == 20000)",
+      "expected": "20000",
+      "observed": "20000",
+      "status": "PASS"
+    },
+    {
+      "check_id": "DS-DISJ-01",
+      "scope": "train_vs_val",
+      "description": "Pairwise disjointness: |train intersect val| == 0",
+      "expected": "0",
+      "observed": "0",
+      "status": "PASS"
+    },
+    {
+      "check_id": "DS-DISJ-02",
+      "scope": "train_vs_test",
+      "description": "Pairwise disjointness: |train intersect test| == 0",
+      "expected": "0",
+      "observed": "0",
+      "status": "PASS"
+    },
+    {
+      "check_id": "DS-DISJ-03",
+      "scope": "val_vs_test",
+      "description": "Pairwise disjointness: |val intersect test| == 0",
+      "expected": "0",
+      "observed": "0",
+      "status": "PASS"
+    },
+    {
+      "check_id": "DS-DISJ-04",
+      "scope": "new_vs_historical",
+      "description": "Disjointness from frozen historical vectors.mem: |(train U val U test) intersect historical| == 0",
+      "expected": "0",
+      "observed": "0",
+      "status": "PASS"
+    }
+  ]
+}

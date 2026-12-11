@@ -1,0 +1,75 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "packages": {
+    "python-sat": "1.9.dev25",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "tools": {
+    "vivado": {
+      "exit": 0,
+      "banner": "Vivado v2023.2 (64-bit)"
+    },
+    "xvlog": {
+      "exit": 0,
+      "banner": ""
+    },
+    "xelab": {
+      "exit": 0,
+      "banner": ""
+    },
+    "xsim": {
+      "exit": 0,
+      "banner": "Vivado Simulator v2023.2"
+    },
+    "yosys": {
+      "exit": 0,
+      "banner": "Yosys 0.71+128 (git sha1 8759daead, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)"
+    },
+    "iverilog": {
+      "exit": 0,
+      "banner": "Icarus Verilog version 14.0 (devel) (s20260301-1293-g24acba16b-dirty)"
+    },
+    "vvp": {
+      "exit": 0,
+      "banner": "Icarus Verilog runtime version 14.0 (devel) (s20260301-1293-g24acba16b-dirty)"
+    },
+    "formal_equal": true,
+    "formal_unequal": true,
+    "icarus_smoke": {
+      "compile_exit": 3221225477,
+      "simulation_exit": null,
+      "pass": false
+    },
+    "xsim_smoke": {
+      "compile_exit": 0,
+      "elaborate_exit": 0,
+      "simulation_exit": 0,
+      "pass": false
+    },
+    "target_part": true
+  },
+  "benchmarks": {
+    "c1908": {
+      "inputs": 33,
+      "outputs": 25,
+      "assignments": 880,
+      "eligible": 378,
+      "sha256": "f6c7486ae9a5395da829bceb13ef92c7c40648fde42ed8b0cb040944b44f3266"
+    },
+    "c432": {
+      "inputs": 36,
+      "outputs": 7,
+      "assignments": 160,
+      "eligible": 101,
+      "sha256": "4da2c4c5bdba581ca26aa235d8748359526e75802b9dc75dff902ef592aaf941"
+    },
+    "c880": {
+      "inputs": 60,
+      "outputs": 26,
+      "assignments": 383,
+      "eligible": 255,
+      "sha256": "976ed283e32eb30e634cb88cea00e91461f3629bf89f17ef2c42a2c479fdfaa1"
+    }
+  }
+}

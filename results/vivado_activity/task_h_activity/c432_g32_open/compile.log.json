@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "xvlog",
+    "-sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado_activity/task_h_activity/c432_g32_open/timescale-6-c432_g32_open.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/vivado/activity/c432_g32_open/power_tb.sv"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xvlog.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\vivado_activity\\task_h_activity\\c432_g32_open",
+  "started_utc": "2026-11-28T18:10:02.710137+00:00",
+  "seconds": 3.875,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "0a2e8583c1a5531abe09acf4c8e88022ebab4ce7ece33cf444b6d9c93ee9763d"
+}

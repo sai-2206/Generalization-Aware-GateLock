@@ -1,0 +1,7 @@
+read_verilog -sv "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/reference/rtl/c432_orig.sv"
+rename c432_orig c432_archive
+read_verilog -sv miter.sv
+hierarchy -check -top miter
+prep -top miter -flatten
+opt -full
+sat -verify -prove mismatch 0 -show-inputs -show-outputs -show a -show b

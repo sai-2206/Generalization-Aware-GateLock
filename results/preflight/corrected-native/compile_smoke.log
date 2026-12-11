@@ -1,0 +1,2 @@
+['iverilog', '-g2012', '-s', 'tb_smoke', '-o', 'smoke.vvp', 'C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\verification\\formal\\smoke.sv', 'C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\verification\\tb\\tb_smoke.sv']
+executable=C:\VLSI_Tools\oss-cad-suite\bin\iverilog.exe initialization=C:\VLSI_Tools\oss-cad-suite\environment.bat cwd=C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\results\preflight\corrected-native

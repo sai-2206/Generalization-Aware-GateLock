@@ -1,0 +1,19 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Sat Nov 28 21:50:45 2026
+# Process ID: 22056
+# Current directory: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado_activity/test_pilot_act/c432_orig
+# Command line: xsim.exe -mode tcl -source {xsim.dir/power_snapshot/xsim_script.tcl}
+# Log file: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado_activity/test_pilot_act/c432_orig/xsim.log
+# Journal file: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado_activity/test_pilot_act/c432_orig\xsim.jou
+# Running On: ANU, OS: Windows, CPU Frequency: 2496 MHz, CPU Physical cores: 10, Host memory: 16832 MB
+#-----------------------------------------------------------
+source xsim.dir/power_snapshot/xsim_script.tcl
+# xsim {power_snapshot} -testplusarg vectors=C:\HST\GateLock_Antigravity\GateLock_Base_Paper\generated\c432\vectors.mem -autoloadwcfg -tclbatch {C:\HST\GateLock_Antigravity\GateLock_Base_Paper\vivado\tcl\xsim_activity.tcl}
+Time resolution is 1 ps
+source {C:HSTGateLock_AntigravityGateLock_Base_Paperivado	clxsim_activity.tcl}
+couldn't read file "C:HSTGateLock_AntigravityGateLock_Base_Paperivado	clxsim_activity.tcl": no such file or directory
+xsim% INFO: [Common 17-206] Exiting xsim at Sat Nov 28 21:50:52 2026...

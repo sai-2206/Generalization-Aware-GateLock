@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "yosys",
+    "-s",
+    "prove.ys"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\yosys.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\novelty_v1\\c432_task_m\\formal\\gen_aware\\c432_g8_activated",
+  "started_utc": "2026-11-29T13:52:31.248525+00:00",
+  "seconds": 0.282,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "a861e7ced72ef6cc08d8e00fa160bd8bceb2ed8136188c7a6f1b9ea0ef2b4b8f"
+}

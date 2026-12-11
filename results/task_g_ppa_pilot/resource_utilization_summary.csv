@@ -1,0 +1,7 @@
+top,variant,stage,slice_luts,lut_logic,lut_memory,slices,flip_flops,bram_tiles,dsp_blocks,lut6,lut5,lut4,lut3,lut2,lut1
+c432_orig,original,synth,44.0,44.0,0.0,,0.0,0.0,0.0,11,10,24,6,8,0
+c432_orig,original,route,56.0,56.0,0.0,18.0,0.0,0.0,0.0,11,10,24,6,8,0
+c432_g8_open,open,synth,54.0,54.0,0.0,,0.0,0.0,0.0,18,14,21,7,9,0
+c432_g8_open,open,route,68.0,68.0,0.0,26.0,0.0,0.0,0.0,18,14,21,7,9,0
+c432_g8_top,activated,synth,46.0,46.0,0.0,,0.0,0.0,0.0,11,11,22,8,9,0
+c432_g8_top,activated,route,59.0,59.0,0.0,21.0,0.0,0.0,0.0,11,11,22,8,9,0

@@ -1,0 +1,9 @@
+['xvlog', '-sv', 'C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\preflight\\corrected-native\\timescale-0-smoke.sv', 'C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\verification\\tb\\tb_smoke.sv']
+executable=C:\Users\thali\Vivado\2023.2\bin\xvlog.bat initialization=C:\Users\thali\Vivado\2023.2\settings64.bat cwd=C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\results\preflight\corrected-native
+ECHO is off.
+ECHO is off.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/results/preflight/corrected-native/timescale-0-smoke.sv" into library work
+INFO: [VRFC 10-311] analyzing module equal
+INFO: [VRFC 10-311] analyzing module unequal
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/verification/tb/tb_smoke.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_smoke

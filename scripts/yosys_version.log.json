@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "yosys",
+    "-V"
+  ],
+  "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\yosys.exe",
+  "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\scripts",
+  "started_utc": "2026-11-28T15:25:47.623671+00:00",
+  "seconds": 5.078,
+  "timeout_s": 30,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "e942bf34343fc19b4a5d1bee1ce46983eeb4db045b6f876dfd337fe395e46878"
+}

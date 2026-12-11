@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "xsim",
+    "power_snapshot",
+    "-tclbatch",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/vivado/tcl/xsim_activity.tcl",
+    "-testplusarg",
+    "vectors=C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c432/vectors.mem",
+    "-testplusarg",
+    "keys=C:/HST/GateLock_Antigravity/GateLock_Base_Paper/vivado/activity/c432_g8_open/keys.mem"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xsim.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\vivado_activity\\pilot_activity\\c432_g8_open",
+  "started_utc": "2026-11-28T16:22:47.318711+00:00",
+  "seconds": 6.828,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "512f7767ebfaa720bc11011cc0a4d626b0c7752f212d595b2dc1e37c71a06b2b"
+}

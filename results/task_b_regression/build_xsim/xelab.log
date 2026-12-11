@@ -1,0 +1,40 @@
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Users/thali/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -debug typical -relax -L xil_defaultlib xil_defaultlib.tb_small -snapshot tb_small_snap -timescale 1ns/1ps -log xelab.log 
+Multi-threading is on. Using 10 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.locked_and
+Compiling module xil_defaultlib.locked_nand
+Compiling module xil_defaultlib.locked_or
+Compiling module xil_defaultlib.locked_nor
+Compiling module xil_defaultlib.locked_xor
+Compiling module xil_defaultlib.locked_xnor
+Compiling module xil_defaultlib.idkll_original
+Compiling module xil_defaultlib.idkll_locked
+Compiling module xil_defaultlib.idkll_key_memory
+Compiling module xil_defaultlib.idkll_top
+Compiling module xil_defaultlib.key_mem
+Compiling module xil_defaultlib.gl_key2(INIT=4'b0)
+Compiling module xil_defaultlib.gl_key2(INIT=4'b01)
+Compiling module xil_defaultlib.gl_key2(INIT=4'b010)
+Compiling module xil_defaultlib.gl_key2(INIT=4'b011)
+Compiling module xil_defaultlib.gl_key2(INIT=4'b0100)
+Compiling module xil_defaultlib.gl_key2(INIT=4'b0101)
+Compiling module xil_defaultlib.gl_key2(INIT=4'b0110)
+Compiling module xil_defaultlib.gl_key2(INIT=4'b0111)
+Compiling module xil_defaultlib.gl_key2(INIT=4'b1000)
+Compiling module xil_defaultlib.gl_key2(INIT=4'b1001)
+Compiling module xil_defaultlib.gl_key2(INIT=4'b1010)
+Compiling module xil_defaultlib.gl_key2(INIT=4'b1011)
+Compiling module xil_defaultlib.gl_key2
+Compiling module xil_defaultlib.gl_key2(INIT=4'b1101)
+Compiling module xil_defaultlib.gl_key2(INIT=4'b1110)
+Compiling module xil_defaultlib.gl_key2(INIT=4'b1111)
+Compiling module xil_defaultlib.tb_small
+Built simulation snapshot tb_small_snap

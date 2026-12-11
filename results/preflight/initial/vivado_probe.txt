@@ -1,0 +1,12 @@
+Version identification from historical host log (2026-11-11), not a fresh GateLock run:
+Vivado v2023.2 (64-bit), SW Build 4029153, IP Build 4028589.
+
+Discovered candidate: C:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/vivado.exe
+Normal bin/vivado.bat and xvlog, xelab, xsim launchers did not resolve.
+Direct invocation (-version): Windows loader exit 0xC0000135 (3221225781).
+With matching Vitis HLS DLL directory added to PATH: RDI_DATADIR environment variable not set.
+With RDI_DATADIR pointed to the expected Vivado data location:
+application-specific initialization failed: Can't find a usable init.tcl
+Vivado/2023.2/data and Vivado/2023.2/scripts absent at the probed path.
+An out-of-sandbox launcher probe also found bin, fonts, lib and tps with no normal launcher or XSim commands.
+

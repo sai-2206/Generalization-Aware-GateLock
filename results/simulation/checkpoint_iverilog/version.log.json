@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "iverilog",
+    "-V"
+  ],
+  "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+  "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\checkpoint_iverilog",
+  "started_utc": "2026-11-28T08:55:21.885502+00:00",
+  "seconds": 3.062,
+  "timeout_s": 30,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "6c36a265378f66c1c6b0ca14525d372e268799133ff139e6cc87920c7941e474"
+}

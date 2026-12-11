@@ -1,0 +1,8 @@
+C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper
+c880_orig
+xc7a35tcpg236-1
+10
+vivado/constraints/core.xdc
+-
+power_tb/dut
+generated/c880/c880_orig.sv

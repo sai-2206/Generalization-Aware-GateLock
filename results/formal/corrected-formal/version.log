@@ -1,0 +1,4 @@
+['yosys', '-V']
+executable=C:\VLSI_Tools\oss-cad-suite\bin\yosys.exe initialization=C:\VLSI_Tools\oss-cad-suite\environment.bat cwd=C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\results\formal\corrected-formal
+Failed to create file “C:\VLSI_Tools\oss-cad-suite\lib\gdk-pixbuf-2.0\2.10.0\loaders.cache.6VIHZ3”: Permission denied
+Yosys 0.71+128 (git sha1 8759daead, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)

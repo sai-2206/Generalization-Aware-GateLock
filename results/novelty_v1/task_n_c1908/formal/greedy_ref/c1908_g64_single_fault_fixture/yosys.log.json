@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "yosys",
+    "-s",
+    "prove.ys"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\yosys.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\novelty_v1\\task_n_c1908\\formal\\greedy_ref\\c1908_g64_single_fault_fixture",
+  "started_utc": "2026-11-29T14:25:02.021604+00:00",
+  "seconds": 14.453,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "507afeaa8a8e4957f09459856f3c76057043542e6d82d750d57cd106b3f0bd5d"
+}

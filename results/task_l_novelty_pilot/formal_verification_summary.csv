@@ -1,0 +1,15 @@
+config,check_type,case,status,exit_code,seconds,sat_variables,sat_clauses,log_path
+c432_orig,original_reference,c432_original_reference,PASS_EQUIVALENT,0,0.21899999998277053,,,results/novelty_v1/c432_pilot/formal/c432_original_reference/yosys.log
+c432_orig,original_generated,c432_original_generated,PASS_EQUIVALENT,0,0.17199999999138527,,,results/novelty_v1/c432_pilot/formal/c432_original_generated/yosys.log
+c432_g8,open_bench,c432_g8_open_bench,PASS_EQUIVALENT,0,0.1870000000053551,,,results/novelty_v1/c432_pilot/formal/c432_g8_open_bench/yosys.log
+c432_g8,activated,c432_g8_activated,PASS_EQUIVALENT,0,0.21899999998277053,,,results/novelty_v1/c432_pilot/formal/c432_g8_activated/yosys.log
+c432_g8,single_fault_fixture,c432_g8_single_fault_fixture,PASS_EQUIVALENT,0,0.5469999999913853,,,results/novelty_v1/c432_pilot/formal/c432_g8_single_fault_fixture/yosys.log
+c432_g16,open_bench,c432_g16_open_bench,PASS_EQUIVALENT,0,0.20300000000861473,,,results/novelty_v1/c432_pilot/formal/c432_g16_open_bench/yosys.log
+c432_g16,activated,c432_g16_activated,PASS_EQUIVALENT,0,0.23399999999674037,,,results/novelty_v1/c432_pilot/formal/c432_g16_activated/yosys.log
+c432_g16,single_fault_fixture,c432_g16_single_fault_fixture,PASS_EQUIVALENT,0,1.0929999999934807,,,results/novelty_v1/c432_pilot/formal/c432_g16_single_fault_fixture/yosys.log
+c432_g32,open_bench,c432_g32_open_bench,PASS_EQUIVALENT,0,0.23399999999674037,,,results/novelty_v1/c432_pilot/formal/c432_g32_open_bench/yosys.log
+c432_g32,activated,c432_g32_activated,PASS_EQUIVALENT,0,0.25,,,results/novelty_v1/c432_pilot/formal/c432_g32_activated/yosys.log
+c432_g32,single_fault_fixture,c432_g32_single_fault_fixture,PASS_EQUIVALENT,0,2.7339999999967404,,,results/novelty_v1/c432_pilot/formal/c432_g32_single_fault_fixture/yosys.log
+c432_g64,open_bench,c432_g64_open_bench,PASS_EQUIVALENT,0,0.2970000000204891,,,results/novelty_v1/c432_pilot/formal/c432_g64_open_bench/yosys.log
+c432_g64,activated,c432_g64_activated,PASS_EQUIVALENT,0,0.3120000000053551,,,results/novelty_v1/c432_pilot/formal/c432_g64_activated/yosys.log
+c432_g64,single_fault_fixture,c432_g64_single_fault_fixture,PASS_EQUIVALENT,0,8.297000000020489,,,results/novelty_v1/c432_pilot/formal/c432_g64_single_fault_fixture/yosys.log

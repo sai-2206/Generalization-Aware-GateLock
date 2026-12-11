@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "iverilog",
+    "-g2012",
+    "-s",
+    "tb_small",
+    "-o",
+    "sim.vvp",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/idkll_example/idkll_key_memory.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/idkll_example/idkll_locked.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/idkll_example/idkll_original.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/idkll_example/idkll_top.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/key_mem.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/verification/tb/tb_small.sv"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\task-i-units-smoke\\tb_small",
+  "started_utc": "2026-11-29T13:02:51.571592+00:00",
+  "seconds": 0.11,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "ef469952da2a1751691d2100ef997295a9bbe855e59bcf9e0d1efa61b501f0bd"
+}

@@ -1,0 +1,18 @@
+{
+  "total_prep_seconds": 137.735,
+  "dataset_checks": "33/33",
+  "selection_timings": {
+    "c880": {
+      "greedy_select_s": 7.359,
+      "gen_aware_select_s": 23.922
+    },
+    "c1908": {
+      "greedy_select_s": 18.61,
+      "gen_aware_select_s": 61.015
+    }
+  },
+  "c1908_g64_test_rtl_probe": {
+    "status": "PASS",
+    "seconds": 25.922
+  }
+}

@@ -1,0 +1,5 @@
+['vvp', 'sim.vvp', '+vectors=C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c432/vectors.mem', '+wave=sample.vcd']
+executable=C:\VLSI_Tools\oss-cad-suite\bin\vvp.exe initialization=C:\VLSI_Tools\oss-cad-suite\environment.bat cwd=C:\HST\GateLock_Antigravity\GateLock_Base_Paper\results\simulation\group1_iverilog_g64_retry\tb_c432_g64
+SUCCESS: The process with PID 29416 (child process of PID 48880) has been terminated.
+SUCCESS: The process with PID 48880 (child process of PID 44244) has been terminated.
+TIMEOUT after 3600 seconds

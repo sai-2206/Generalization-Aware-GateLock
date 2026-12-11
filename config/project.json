@@ -1,0 +1,17 @@
+{
+  "benchmarks": {"c432": [36, 7], "c880": [60, 26], "c1908": [33, 25]},
+  "replacements": [8, 16, 32, 64],
+  "seed": 1,
+  "vectors": 20000,
+  "part": "xc7a35tcpg236-1",
+  "period_ns": 10,
+  "formal_timeout_s": 300,
+  "paper_sat_timeout_s": 300,
+  "evaluation_mode": "software_only",
+  "software_only": true,
+  "skip_tools": ["vivado", "xvlog", "xelab", "xsim"],
+  "environment": {
+    "python_executable": "S:\\HST\\gatelock_env312\\Scripts\\python.exe",
+    "oss_cad_suite_root": "S:\\VLSI_Tools\\oss-cad-suite"
+  }
+}

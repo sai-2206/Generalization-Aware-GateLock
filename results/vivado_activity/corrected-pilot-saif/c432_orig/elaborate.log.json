@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "xelab",
+    "-mt",
+    "2",
+    "-debug",
+    "typical",
+    "power_tb",
+    "-s",
+    "power_snapshot"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xelab.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\vivado_activity\\corrected-pilot-saif\\c432_orig",
+  "started_utc": "2026-11-27T09:51:54.922430+00:00",
+  "seconds": 7.407,
+  "timeout_s": 600,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "43b8e2ed848a77d576984348c6817a3c271927e67500c2056441117d49ca3aeb"
+}

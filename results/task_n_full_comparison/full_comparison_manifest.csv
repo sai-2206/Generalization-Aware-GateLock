@@ -1,0 +1,37 @@
+config_id,benchmark,method,g,parameters,splits_python_evaluated,rtl_sim_py_match,formal_equiv_pass,yosys_synth_pass,overall_status,evidence_source
+c432_random_frozen_seed1_g8,c432,random_frozen_seed1,8,seed=1,4,12/12,3/3,3/3,VERIFIED_COMPLETE,reused_from_task_l_m
+c432_random_frozen_seed1_g16,c432,random_frozen_seed1,16,seed=1,4,12/12,3/3,3/3,VERIFIED_COMPLETE,reused_from_task_l_m
+c432_random_frozen_seed1_g32,c432,random_frozen_seed1,32,seed=1,4,12/12,3/3,3/3,VERIFIED_COMPLETE,reused_from_task_l_m
+c432_random_frozen_seed1_g64,c432,random_frozen_seed1,64,seed=1,4,12/12,3/3,3/3,VERIFIED_COMPLETE,reused_from_task_l_m
+c432_greedy_ref_g8,c432,greedy_ref,8,lambda=0.0; alpha=0.0,4,12/12,3/3,3/3,VERIFIED_COMPLETE,reused_from_task_l_m
+c432_greedy_ref_g16,c432,greedy_ref,16,lambda=0.0; alpha=0.0,4,12/12,3/3,3/3,VERIFIED_COMPLETE,reused_from_task_l_m
+c432_greedy_ref_g32,c432,greedy_ref,32,lambda=0.0; alpha=0.0,4,12/12,3/3,3/3,VERIFIED_COMPLETE,reused_from_task_l_m
+c432_greedy_ref_g64,c432,greedy_ref,64,lambda=0.0; alpha=0.0,4,12/12,3/3,3/3,VERIFIED_COMPLETE,reused_from_task_l_m
+c432_gen_aware_g8,c432,gen_aware,8,lambda=5.0; alpha=1.0; folds=5,4,12/12,3/3,3/3,VERIFIED_COMPLETE,reused_from_task_l_m
+c432_gen_aware_g16,c432,gen_aware,16,lambda=5.0; alpha=1.0; folds=5,4,12/12,3/3,3/3,VERIFIED_COMPLETE,reused_from_task_l_m
+c432_gen_aware_g32,c432,gen_aware,32,lambda=5.0; alpha=1.0; folds=5,4,12/12,3/3,3/3,VERIFIED_COMPLETE,reused_from_task_l_m
+c432_gen_aware_g64,c432,gen_aware,64,lambda=5.0; alpha=1.0; folds=5,4,12/12,3/3,3/3,VERIFIED_COMPLETE,reused_from_task_l_m
+c880_random_frozen_seed1_g8,c880,random_frozen_seed1,8,seed=1,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c880_random_frozen_seed1_g16,c880,random_frozen_seed1,16,seed=1,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c880_random_frozen_seed1_g32,c880,random_frozen_seed1,32,seed=1,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c880_random_frozen_seed1_g64,c880,random_frozen_seed1,64,seed=1,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c880_greedy_ref_g8,c880,greedy_ref,8,lambda=0.0; alpha=0.0,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c880_greedy_ref_g16,c880,greedy_ref,16,lambda=0.0; alpha=0.0,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c880_greedy_ref_g32,c880,greedy_ref,32,lambda=0.0; alpha=0.0,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c880_greedy_ref_g64,c880,greedy_ref,64,lambda=0.0; alpha=0.0,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c880_gen_aware_g8,c880,gen_aware,8,lambda=5.0; alpha=1.0; folds=5,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c880_gen_aware_g16,c880,gen_aware,16,lambda=5.0; alpha=1.0; folds=5,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c880_gen_aware_g32,c880,gen_aware,32,lambda=5.0; alpha=1.0; folds=5,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c880_gen_aware_g64,c880,gen_aware,64,lambda=5.0; alpha=1.0; folds=5,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c1908_random_frozen_seed1_g8,c1908,random_frozen_seed1,8,seed=1,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c1908_random_frozen_seed1_g16,c1908,random_frozen_seed1,16,seed=1,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c1908_random_frozen_seed1_g32,c1908,random_frozen_seed1,32,seed=1,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c1908_random_frozen_seed1_g64,c1908,random_frozen_seed1,64,seed=1,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c1908_greedy_ref_g8,c1908,greedy_ref,8,lambda=0.0; alpha=0.0,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c1908_greedy_ref_g16,c1908,greedy_ref,16,lambda=0.0; alpha=0.0,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c1908_greedy_ref_g32,c1908,greedy_ref,32,lambda=0.0; alpha=0.0,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c1908_greedy_ref_g64,c1908,greedy_ref,64,lambda=0.0; alpha=0.0,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c1908_gen_aware_g8,c1908,gen_aware,8,lambda=5.0; alpha=1.0; folds=5,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c1908_gen_aware_g16,c1908,gen_aware,16,lambda=5.0; alpha=1.0; folds=5,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c1908_gen_aware_g32,c1908,gen_aware,32,lambda=5.0; alpha=1.0; folds=5,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n
+c1908_gen_aware_g64,c1908,gen_aware,64,lambda=5.0; alpha=1.0; folds=5,4,12/12,3/3,3/3,VERIFIED_COMPLETE,new_task_n

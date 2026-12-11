@@ -1,0 +1,12 @@
+check_id,scope,description,expected,observed,status
+DS-CNT-01,train,Train vector count == 10000 and width == 36,10000,10000,PASS
+DS-CNT-02,val,Validation vector count == 5000 and width == 36,5000,5000,PASS
+DS-CNT-03,test,Held-out test vector count == 5000 and width == 36,5000,5000,PASS
+DS-UNQ-01,train,Train internal uniqueness (unique == total),10000,10000,PASS
+DS-UNQ-02,val,Validation internal uniqueness (unique == total),5000,5000,PASS
+DS-UNQ-03,test,Held-out test internal uniqueness (unique == total),5000,5000,PASS
+DS-UNQ-04,combined_new,Combined new dataset uniqueness (train U val U test == 20000),20000,20000,PASS
+DS-DISJ-01,train_vs_val,Pairwise disjointness: |train intersect val| == 0,0,0,PASS
+DS-DISJ-02,train_vs_test,Pairwise disjointness: |train intersect test| == 0,0,0,PASS
+DS-DISJ-03,val_vs_test,Pairwise disjointness: |val intersect test| == 0,0,0,PASS
+DS-DISJ-04,new_vs_historical,Disjointness from frozen historical vectors.mem: |(train U val U test) intersect historical| == 0,0,0,PASS

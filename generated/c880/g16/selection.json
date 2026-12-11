@@ -1,0 +1,188 @@
+{
+  "benchmark": "c880",
+  "seed": 1,
+  "python": "3.12.10",
+  "rng_seed": "gatelock:select:c880:1",
+  "source_sha256": "976ed283e32eb30e634cb88cea00e91461f3629bf89f17ef2c42a2c479fdfaa1",
+  "gates": 16,
+  "external_key_bits": 32,
+  "logical_memory_bits": 64,
+  "selected": [
+    {
+      "index": 0,
+      "source_line": 128,
+      "source_gate_index": 33,
+      "output": "322",
+      "op": "NOR",
+      "a": "17",
+      "b": "42",
+      "k1": 0,
+      "k2": 1
+    },
+    {
+      "index": 1,
+      "source_line": 137,
+      "source_gate_index": 42,
+      "output": "331",
+      "op": "OR",
+      "a": "195",
+      "b": "201",
+      "k1": 2,
+      "k2": 3
+    },
+    {
+      "index": 2,
+      "source_line": 362,
+      "source_gate_index": 267,
+      "output": "746",
+      "op": "AND",
+      "a": "237",
+      "b": "687",
+      "k1": 4,
+      "k2": 5
+    },
+    {
+      "index": 3,
+      "source_line": 288,
+      "source_gate_index": 193,
+      "output": "565",
+      "op": "NAND",
+      "a": "539",
+      "b": "509",
+      "k1": 6,
+      "k2": 7
+    },
+    {
+      "index": 4,
+      "source_line": 416,
+      "source_gate_index": 321,
+      "output": "812",
+      "op": "NAND",
+      "a": "619",
+      "b": "796",
+      "k1": 8,
+      "k2": 9
+    },
+    {
+      "index": 5,
+      "source_line": 263,
+      "source_gate_index": 168,
+      "output": "523",
+      "op": "AND",
+      "a": "451",
+      "b": "165",
+      "k1": 10,
+      "k2": 11
+    },
+    {
+      "index": 6,
+      "source_line": 313,
+      "source_gate_index": 218,
+      "output": "632",
+      "op": "NAND",
+      "a": "573",
+      "b": "189",
+      "k1": 12,
+      "k2": 13
+    },
+    {
+      "index": 7,
+      "source_line": 322,
+      "source_gate_index": 227,
+      "output": "660",
+      "op": "NOR",
+      "a": "552",
+      "b": "588",
+      "k1": 14,
+      "k2": 15
+    },
+    {
+      "index": 8,
+      "source_line": 429,
+      "source_gate_index": 334,
+      "output": "832",
+      "op": "NOR",
+      "a": "673",
+      "b": "819",
+      "k1": 16,
+      "k2": 17
+    },
+    {
+      "index": 9,
+      "source_line": 255,
+      "source_gate_index": 160,
+      "output": "515",
+      "op": "AND",
+      "a": "121",
+      "b": "466",
+      "k1": 18,
+      "k2": 19
+    },
+    {
+      "index": 10,
+      "source_line": 329,
+      "source_gate_index": 234,
+      "output": "677",
+      "op": "NOR",
+      "a": "605",
+      "b": "523",
+      "k1": 20,
+      "k2": 21
+    },
+    {
+      "index": 11,
+      "source_line": 380,
+      "source_gate_index": 285,
+      "output": "764",
+      "op": "NAND",
+      "a": "609",
+      "b": "687",
+      "k1": 22,
+      "k2": 23
+    },
+    {
+      "index": 12,
+      "source_line": 238,
+      "source_gate_index": 143,
+      "output": "498",
+      "op": "NAND",
+      "a": "130",
+      "b": "460",
+      "k1": 24,
+      "k2": 25
+    },
+    {
+      "index": 13,
+      "source_line": 171,
+      "source_gate_index": 76,
+      "output": "382",
+      "op": "NAND",
+      "a": "328",
+      "b": "329",
+      "k1": 26,
+      "k2": 27
+    },
+    {
+      "index": 14,
+      "source_line": 145,
+      "source_gate_index": 50,
+      "output": "339",
+      "op": "AND",
+      "a": "255",
+      "b": "260",
+      "k1": 28,
+      "k2": 29
+    },
+    {
+      "index": 15,
+      "source_line": 448,
+      "source_gate_index": 353,
+      "output": "851",
+      "op": "AND",
+      "a": "219",
+      "b": "842",
+      "k1": 30,
+      "k2": 31
+    }
+  ]
+}

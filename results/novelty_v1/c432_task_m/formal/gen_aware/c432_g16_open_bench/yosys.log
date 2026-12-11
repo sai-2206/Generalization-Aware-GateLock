@@ -1,0 +1,488 @@
+['yosys', '-s', 'prove.ys']
+executable=S:\VLSI_Tools\oss-cad-suite\bin\yosys.exe initialization=S:\VLSI_Tools\oss-cad-suite\environment.bat cwd=S:\HST\GateLock_Antigravity\GateLock_Base_Paper\results\novelty_v1\c432_task_m\formal\gen_aware\c432_g16_open_bench
+Failed to create file “S:\VLSI_Tools\oss-cad-suite\lib\gdk-pixbuf-2.0\2.10.0\loaders.cache.EDQNZ3”: Permission denied
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+140 (git sha1 0aea618d4, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `prove.ys' --
+
+1. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv' to AST representation.
+Generating RTLIL representation for module `\locked_and'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv' to AST representation.
+Generating RTLIL representation for module `\locked_nand'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv' to AST representation.
+Generating RTLIL representation for module `\locked_or'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv' to AST representation.
+Generating RTLIL representation for module `\locked_nor'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv' to AST representation.
+Generating RTLIL representation for module `\locked_xor'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv' to AST representation.
+Generating RTLIL representation for module `\locked_xnor'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c432/g16/c432_g16_open.sv
+Parsing SystemVerilog input from `S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/gen_aware/c432/g16/c432_g16_open.sv' to AST representation.
+Generating RTLIL representation for module `\c432_g16_open'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: miter.sv
+Parsing SystemVerilog input from `miter.sv' to AST representation.
+Generating RTLIL representation for module `\bench_ref'.
+Generating RTLIL representation for module `\miter'.
+Successfully finished Verilog frontend.
+
+9. Executing HIERARCHY pass (managing design hierarchy).
+
+9.1. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \c432_g16_open
+Used module:         \locked_nor
+Used module:         \locked_nand
+Used module:         \locked_xor
+Used module:     \bench_ref
+
+9.2. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \c432_g16_open
+Used module:         \locked_nor
+Used module:         \locked_nand
+Used module:         \locked_xor
+Used module:     \bench_ref
+Removing unused module `\locked_xnor'.
+Removing unused module `\locked_or'.
+Removing unused module `\locked_and'.
+Removed 3 unused modules.
+
+10. Executing PREP pass.
+
+10.1. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1.1. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \c432_g16_open
+Used module:         \locked_nor
+Used module:         \locked_nand
+Used module:         \locked_xor
+Used module:     \bench_ref
+
+10.1.2. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \c432_g16_open
+Used module:         \locked_nor
+Used module:         \locked_nand
+Used module:         \locked_xor
+Used module:     \bench_ref
+Removed 0 unused modules.
+
+10.2. Executing PROC pass (convert processes to netlists).
+
+10.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+10.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+10.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+10.2.4. Executing PROC_INIT pass (extract init attributes).
+
+10.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+10.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+10.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+10.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+10.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+10.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+10.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+10.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+Optimizing module locked_xor.
+Optimizing module locked_nor.
+Optimizing module bench_ref.
+<suppressed ~27 debug messages>
+Optimizing module locked_nand.
+Optimizing module c432_g16_open.
+<suppressed ~12 debug messages>
+
+10.3. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Checking module locked_xor...
+Checking module locked_nor...
+Checking module bench_ref...
+Checking module locked_nand...
+Checking module c432_g16_open...
+Found and reported 0 problems.
+
+10.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module locked_xor.
+Deleting now unused module locked_nor.
+Deleting now unused module bench_ref.
+Deleting now unused module locked_nand.
+Deleting now unused module c432_g16_open.
+<suppressed ~18 debug messages>
+
+10.5. Executing FUTURE pass.
+
+10.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~15 debug messages>
+
+10.7. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Found and reported 0 problems.
+
+10.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 16 unused cells and 492 unused wires.
+<suppressed ~33 debug messages>
+
+10.9. Executing OPT pass (performing simple optimizations).
+
+10.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+10.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 836 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 739 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 696 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 663 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 653 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 652 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 651 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 650 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 649 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 648 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 647 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 646 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 643 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 623 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 593 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 576 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 573 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 570 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 565 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 563 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 561 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 560 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 559 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 558 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 557 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 556 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 552 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 532 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 514 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 496 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 493 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 492 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 491 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 490 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 489 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 488 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 487 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 486 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 485 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 484 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 475 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 466 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 457 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 447 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 436 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 431 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 426 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 421 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 416 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 412 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 408 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 405 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 403 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 402 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 401 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 400 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+<suppressed ~1308 debug messages>
+Removed a total of 436 cells.
+
+10.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+10.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+10.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 400 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+10.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 259 unused wires.
+<suppressed ~1 debug messages>
+
+10.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+10.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+10.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+10.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 400 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+10.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+10.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+10.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+10.10. Executing WREDUCE pass (reducing word size of cells).
+
+10.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+10.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+10.13. Executing OPT pass (performing simple optimizations).
+
+10.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+10.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 400 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+10.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+10.13.4. Finished fast OPT passes.
+
+10.14. Executing SORT pass.
+
+10.15. Printing statistics.
+
+=== miter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      660 wires
+      888 wire bits
+      507 public wires
+      729 public wire bits
+        3 ports
+       69 port bits
+      400 cells
+      191   $and
+      127   $not
+       45   $or
+        1   $reduce_or
+       18   $scopeinfo
+       18   $xor
+
+10.16. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Found and reported 0 problems.
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~5 debug messages>
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 398 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 398 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+11.6. Executing OPT_SHARE pass.
+
+11.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+11.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+11.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+11.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 398 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+11.14. Executing OPT_SHARE pass.
+
+11.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+11.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+11.18. Finished fast OPT passes. (There is nothing left to do.)
+
+12. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 398 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \data_i
+Import show expression: \key_i
+Import show expression: \mismatch
+
+Solving problem with 1877 variables and 4665 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 365bbe0965
+Yosys 0.71+140 (git sha1 0aea618d4, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 3% 10x read_verilog (0 sec), 3% 9x opt_expr (0 sec), ...

@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado_activity/task_h_activity/c1908_orig/timescale-0-c1908_orig.sv" into library work
+INFO: [VRFC 10-311] analyzing module c1908_orig
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/vivado/activity/c1908_orig/power_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module power_tb

@@ -1,0 +1,100 @@
+{
+  "benchmark": "c432",
+  "seed": 1,
+  "python": "3.12.10",
+  "rng_seed": "gatelock:select:c432:1",
+  "source_sha256": "4da2c4c5bdba581ca26aa235d8748359526e75802b9dc75dff902ef592aaf941",
+  "gates": 8,
+  "external_key_bits": 16,
+  "logical_memory_bits": 32,
+  "selected": [
+    {
+      "index": 0,
+      "source_line": 133,
+      "source_gate_index": 81,
+      "output": "292",
+      "op": "NAND",
+      "a": "239",
+      "b": "192",
+      "k1": 0,
+      "k2": 1
+    },
+    {
+      "index": 1,
+      "source_line": 79,
+      "source_gate_index": 27,
+      "output": "177",
+      "op": "NAND",
+      "a": "146",
+      "b": "95",
+      "k1": 2,
+      "k2": 3
+    },
+    {
+      "index": 2,
+      "source_line": 81,
+      "source_gate_index": 29,
+      "output": "183",
+      "op": "NOR",
+      "a": "21",
+      "b": "123",
+      "k1": 4,
+      "k2": 5
+    },
+    {
+      "index": 3,
+      "source_line": 173,
+      "source_gate_index": 121,
+      "output": "353",
+      "op": "NAND",
+      "a": "337",
+      "b": "305",
+      "k1": 6,
+      "k2": 7
+    },
+    {
+      "index": 4,
+      "source_line": 88,
+      "source_gate_index": 36,
+      "output": "190",
+      "op": "NOR",
+      "a": "66",
+      "b": "135",
+      "k1": 8,
+      "k2": 9
+    },
+    {
+      "index": 5,
+      "source_line": 75,
+      "source_gate_index": 23,
+      "output": "165",
+      "op": "NAND",
+      "a": "130",
+      "b": "43",
+      "k1": 10,
+      "k2": 11
+    },
+    {
+      "index": 6,
+      "source_line": 172,
+      "source_gate_index": 120,
+      "output": "352",
+      "op": "NAND",
+      "a": "335",
+      "b": "304",
+      "k1": 12,
+      "k2": 13
+    },
+    {
+      "index": 7,
+      "source_line": 118,
+      "source_gate_index": 66,
+      "output": "259",
+      "op": "NAND",
+      "a": "213",
+      "b": "102",
+      "k1": 14,
+      "k2": 15
+    }
+  ]
+}

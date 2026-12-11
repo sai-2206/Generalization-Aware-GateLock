@@ -1,0 +1,5 @@
+@echo off
+call "C:\Users\thali\Vivado\2023.2\settings64.bat"
+if errorlevel 1 exit /b 125
+call "C:\Users\thali\Vivado\2023.2\bin\xvlog.bat" "-sv" "C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\rtl\gates\locked_and.sv" "C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\rtl\gates\locked_nand.sv" "C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\rtl\gates\locked_or.sv" "C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\rtl\gates\locked_nor.sv" "C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\rtl\gates\locked_xor.sv" "C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\rtl\gates\locked_xnor.sv" "C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\results\vivado_activity\corrected-pilot-saif\c432_g8_open\timescale-6-c432_g8_open.sv" "C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\vivado\activity\c432_g8_open\power_tb.sv"
+exit /b %errorlevel%

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "iverilog",
+    "-V"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\preflight\\task-i-software-preflight",
+  "started_utc": "2026-11-29T13:02:25.162345+00:00",
+  "seconds": 0.125,
+  "timeout_s": 180,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "ea45b6af2b5b245f58f571d48e9dfa0addf719b09fcf321f634705589b90f9f7"
+}

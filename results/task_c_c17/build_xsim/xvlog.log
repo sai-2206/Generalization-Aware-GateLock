@@ -1,0 +1,12 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module locked_nand
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/key_mem.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module key_mem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/c17/c17_orig.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module c17_orig
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/c17/c17_locked.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module c17_locked
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/c17/c17_gatelock_top.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module c17_gatelock_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/verification/tb/tb_c17_gatelock.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_c17_gatelock

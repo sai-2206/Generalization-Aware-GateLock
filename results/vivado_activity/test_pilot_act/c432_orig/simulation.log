@@ -1,0 +1,18 @@
+['xsim', 'power_snapshot', '-tclbatch', 'C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\vivado\\tcl\\xsim_activity.tcl', '-testplusarg', 'vectors=C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\generated\\c432\\vectors.mem']
+executable=C:\Users\thali\Vivado\2023.2\bin\xsim.bat initialization=C:\Users\thali\Vivado\2023.2\settings64.bat cwd=C:\HST\GateLock_Antigravity\GateLock_Base_Paper\results\vivado_activity\test_pilot_act\c432_orig
+ECHO is off.
+ECHO is off.
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/power_snapshot/xsim_script.tcl
+# xsim {power_snapshot} -testplusarg vectors=C:\HST\GateLock_Antigravity\GateLock_Base_Paper\generated\c432\vectors.mem -autoloadwcfg -tclbatch {C:\HST\GateLock_Antigravity\GateLock_Base_Paper\vivado\tcl\xsim_activity.tcl}
+Time resolution is 1 ps
+source {C:HSTGateLock_AntigravityGateLock_Base_Paperivado	clxsim_activity.tcl}
+couldn't read file "C:HSTGateLock_AntigravityGateLock_Base_Paperivado	clxsim_activity.tcl": no such file or directory
+xsim% INFO: [Common 17-206] Exiting xsim at Sat Nov 28 21:50:52 2026...

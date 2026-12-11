@@ -1,0 +1,16 @@
+C:/HST/GateLock_Antigravity/GateLock_Base_Paper
+c1908_g8_top
+xc7a35tcpg236-1
+10
+vivado/constraints/core.xdc
+C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado_activity/task_h_activity/c1908_g8_top.saif
+power_tb/dut
+core
+rtl/gates/locked_and.sv
+rtl/gates/locked_nand.sv
+rtl/gates/locked_or.sv
+rtl/gates/locked_nor.sv
+rtl/gates/locked_xor.sv
+rtl/gates/locked_xnor.sv
+rtl/memory/gl_key2.sv
+generated/c1908/g08/c1908_g8_top.sv

@@ -1,0 +1,21 @@
+C:/VLSI_Tools/oss-cad-suite/share/verilator/include/verilated.cpp:79:10: warning: 'STDOUT_FILENO' redefined
+   79 | # define STDOUT_FILENO _fileno(stdout)
+      |          ^~~~~~~~~~~~~
+In file included from C:/msys64/ucrt64/include/locale.h:12,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/clocale:47,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/c++locale.h:41,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/bits/localefwd.h:42,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/string:48,
+                 from C:/VLSI_Tools/oss-cad-suite/share/verilator/include/verilatedos.h:697,
+                 from C:/VLSI_Tools/oss-cad-suite/share/verilator/include/verilated.cpp:51:
+C:/msys64/ucrt64/include/stdio.h:56:9: note: this is the location of the previous definition
+   56 | #define STDOUT_FILENO   1
+      |         ^~~~~~~~~~~~~
+C:/VLSI_Tools/oss-cad-suite/share/verilator/include/verilated.cpp:80:10: warning: 'STDERR_FILENO' redefined
+   80 | # define STDERR_FILENO _fileno(stderr)
+      |          ^~~~~~~~~~~~~
+C:/msys64/ucrt64/include/stdio.h:57:9: note: this is the location of the previous definition
+   57 | #define STDERR_FILENO   2
+      |         ^~~~~~~~~~~~~
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\thali\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{8250db35-6bea-47a6-9811-a3e52521ef4e}\Temp\ccJkIoiy.o:Sim___024root__0.cpp:(.text$_Z15vl_time_stamp64v[_Z15vl_time_stamp64v]+0x15): undefined reference to `sc_time_stamp()'
+collect2.exe: error: ld returned 1 exit status

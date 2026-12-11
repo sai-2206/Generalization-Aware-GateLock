@@ -1,0 +1,12 @@
+label,npi,npo,nkey,total_keys,total_enumerated,rejected,sampled_survivors,formally_rejected,proven_equivalent,timed_out,status,wall_seconds
+IDKLL_example,2,1,2,4,,4,,,0,,COMPLETE,0
+locked_and,2,1,2,4,,4,,,0,,COMPLETE,0
+locked_nand,2,1,2,4,,4,,,0,,COMPLETE,0
+locked_or,2,1,2,4,,4,,,0,,COMPLETE,0
+locked_nor,2,1,2,4,,4,,,0,,COMPLETE,0
+locked_xor,2,1,2,4,,4,,,0,,COMPLETE,0
+locked_xnor,2,1,2,4,,4,,,0,,COMPLETE,0
+c17,5,2,4,16,,,,,,,PASS,0
+c432_g8,36,7,16,65536,65536,65536,0,0,0,0,COMPLETE,9.719
+c880_g8,60,26,16,65536,65536,65536,0,0,0,0,COMPLETE,21.187
+c1908_g8,33,25,16,65536,65536,65536,0,0,0,0,COMPLETE,38.265

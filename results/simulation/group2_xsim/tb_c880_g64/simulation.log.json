@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "xsim",
+    "tb_c880_g64",
+    "-tclbatch",
+    "waves.tcl",
+    "-wdb",
+    "sample.wdb",
+    "-testplusarg",
+    "vectors=C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c880/vectors.mem"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xsim.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\group2_xsim\\tb_c880_g64",
+  "started_utc": "2026-11-28T09:34:13.749861+00:00",
+  "seconds": 300.719,
+  "timeout_s": 300,
+  "exit_code": null,
+  "failure": "TIMEOUT",
+  "log_sha256": "e968f520f627a840419f1a20b6411cb24a167e3f71a7df32bafb546960c9a8b5"
+}

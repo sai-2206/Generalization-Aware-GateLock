@@ -1,0 +1,9 @@
+version=2023.2
+top=c432_g8_open_registered
+part=xc7a35tcpg236-1
+period_ns=10
+constraint=C:/HST/GateLock_Antigravity/GateLock_Base_Paper/vivado/constraints/registered.xdc
+mode=out_of_context
+measurement=registered
+voltage_temperature=Vivado defaults
+activity=vectorless; no SAIF was imported

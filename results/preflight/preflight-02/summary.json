@@ -1,0 +1,69 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "minisat22_sat_control": true,
+  "minisat22_unsat_control": true,
+  "tools": {
+    "yosys": {
+      "path": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\yosys.EXE",
+      "exit": 0,
+      "seconds": 0.453
+    },
+    "iverilog": {
+      "path": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.EXE",
+      "exit": 0,
+      "seconds": 2.313
+    },
+    "vvp": {
+      "path": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\vvp.EXE",
+      "exit": 0,
+      "seconds": 0.343
+    },
+    "vivado": {
+      "path": "C:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o\\vivado.exe",
+      "exit": 3221225781,
+      "seconds": 0.204
+    },
+    "xvlog": {
+      "path": null,
+      "exit": -1,
+      "seconds": 0.063
+    },
+    "xelab": {
+      "path": null,
+      "exit": -1,
+      "seconds": 0.047
+    },
+    "xsim": {
+      "path": null,
+      "exit": -1,
+      "seconds": 0.063
+    },
+    "formal_equal": true,
+    "formal_unequal": true,
+    "icarus_smoke": {
+      "compile_exit": 3221225477,
+      "simulation_exit": 0,
+      "pass": true
+    }
+  },
+  "benchmarks": {
+    "c1908": {
+      "inputs": 33,
+      "outputs": 25,
+      "eligible": 378,
+      "sha256": "f6c7486ae9a5395da829bceb13ef92c7c40648fde42ed8b0cb040944b44f3266"
+    },
+    "c432": {
+      "inputs": 36,
+      "outputs": 7,
+      "eligible": 101,
+      "sha256": "4da2c4c5bdba581ca26aa235d8748359526e75802b9dc75dff902ef592aaf941"
+    },
+    "c880": {
+      "inputs": 60,
+      "outputs": 26,
+      "eligible": 255,
+      "sha256": "976ed283e32eb30e634cb88cea00e91461f3629bf89f17ef2c42a2c479fdfaa1"
+    }
+  }
+}

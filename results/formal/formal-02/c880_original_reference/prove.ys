@@ -1,0 +1,7 @@
+read_verilog -sv "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/reference/rtl/c880_orig.sv"
+rename c880_orig c880_archive
+read_verilog -sv miter.sv
+hierarchy -check -top miter
+prep -top miter -flatten
+opt -full
+sat -verify -prove mismatch 0 -show-inputs -show-outputs -show a -show b

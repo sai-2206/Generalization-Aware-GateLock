@@ -1,0 +1,4 @@
+['yosys', '-V']
+executable=S:\VLSI_Tools\oss-cad-suite\bin\yosys.exe initialization=S:\VLSI_Tools\oss-cad-suite\environment.bat cwd=S:\HST\GateLock_Antigravity\GateLock_Base_Paper\results\preflight\task-i-software-preflight
+Failed to create file “S:\VLSI_Tools\oss-cad-suite\lib\gdk-pixbuf-2.0\2.10.0\loaders.cache.T07LZ3”: Permission denied
+Yosys 0.71+140 (git sha1 0aea618d4, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)

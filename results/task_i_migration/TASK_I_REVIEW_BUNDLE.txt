@@ -1,0 +1,420 @@
+====================================================================================================
+TASK I REVIEW BUNDLE: SOFTWARE-ONLY ENVIRONMENT MIGRATION AND VALIDATION
+====================================================================================================
+Project: GateLock Base-Paper Reproduction (Hardware Security and Trust)
+Date: 2026-11-29 | Final Evaluation: December 4, 2026
+Project Root: S:\HST\GateLock_Antigravity\GateLock_Base_Paper
+Evaluation Mode: software_only (Vivado & XSim intentionally SKIPPED; historical results preserved)
+
+----------------------------------------------------------------------------------------------------
+SECTION 1: ENVIRONMENT & DEPENDENCY SUMMARY
+----------------------------------------------------------------------------------------------------
+  [PASS   ] Project Root           | S:\HST\GateLock_Antigravity\GateLock_Base_Paper (Active workspace root verified)
+  [PASS   ] Python Executable      | S:\HST\gatelock_env312\Scripts\python.exe (First python on PATH via setup_environment.bat)
+  [PASS   ] Python Version         | 3.12.10 (3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)])
+  [PASS   ] Python pip check       | No broken requirements found. (Verified against requirements.txt)
+  [PASS   ] python-sat             | 1.9.dev25 (Minisat22 SAT/UNSAT controls passed)
+  [PASS   ] numpy                  | 2.5.5 (Imported cleanly)
+  [PASS   ] matplotlib             | 3.11.2 (Imported cleanly)
+  [PASS   ] OSS CAD Suite Root     | S:\VLSI_Tools\oss-cad-suite (Initialized via setup_environment.bat and toolchain.py)
+  [PASS   ] Yosys                  | Yosys 0.71+140 (git sha1 0aea618d4, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1) (exit=0)
+  [PASS   ] Icarus Verilog         | Icarus Verilog version 14.0 (devel) (s20260301-1296-ga2f4a3ac1-dirty) (exit=0)
+  [PASS   ] VVP Runtime            | Icarus Verilog runtime version 14.0 (devel) (s20260301-1296-ga2f4a3ac1-dirty) (exit=0)
+  [SKIPPED] AMD Vivado             | N/A (Intentionally skipped (software-only evaluation scope))
+  [SKIPPED] Vivado xvlog           | N/A (Intentionally skipped (software-only evaluation scope))
+  [SKIPPED] Vivado xelab           | N/A (Intentionally skipped (software-only evaluation scope))
+  [SKIPPED] Vivado xsim            | N/A (Intentionally skipped (software-only evaluation scope))
+
+----------------------------------------------------------------------------------------------------
+SECTION 2: PREFLIGHT & SMOKE TEST SUMMARY (PASS / FAIL / SKIPPED)
+----------------------------------------------------------------------------------------------------
+  [PASS   ] ENV-01                       | exit=0              | results/task_i_migration/logs/env_and_deps.log
+            Notes: venv python312 first on PATH; Minisat22 SAT=True, UNSAT=True
+  [PASS   ] PRE-01                       | exit=0              | results/preflight/task-i-software-preflight/summary.json
+            Notes: Yosys, Icarus, VVP, formal controls, and 3 benchmarks PASS; Vivado/XSim/target_part SKIPPED
+  [PASS   ] FORMAL-CTRL-POS              | exit=0              | results/preflight/task-i-software-preflight/equal.log
+            Notes: sat -verify -prove mismatch 0 -> no model found: SUCCESS!
+  [PASS   ] FORMAL-CTRL-NEG              | exit=0              | results/preflight/task-i-software-preflight/unequal.log
+            Notes: sat -falsify -prove mismatch 0 -> model found: FAIL! (a=1, b=1)
+  [PASS   ] FORMAL-C17                   | exit=0              | results/task_i_migration/smoke/formal_c17/yosys.log
+            Notes: 265 vars, 674 clauses -> no model found: SUCCESS! (0.140s)
+  [PASS   ] SIM-SMOKE                    | exit=0/0            | results/preflight/task-i-software-preflight/simulation_smoke.log
+            Notes: ICARUS PASS; compile_exit=0, sim_exit=0
+  [PASS   ] SIM-UNIT-TB_SMALL            | exit=0/0            | results/simulation/task-i-units-smoke-seq/tb_small/simulation.log
+            Notes: elapsed=0.203s; PASS tb_small
+  [PASS   ] SIM-UNIT-TB_C17_GATELOCK     | exit=0/0            | results/simulation/task-i-units-smoke-seq/tb_c17_gatelock/simulation.log
+            Notes: elapsed=0.187s; PASS tb_c17_gatelock
+  [FAIL   ] SIM-UNIT-TB_C17_GATELOCK-PAR | exit=3221225477/N/A | results/simulation/task-i-units-smoke/tb_c17_gatelock/compile.log
+            Notes: Intermittent Windows iverilog 14.0-devel driver 0xC0000005 on exit after writing sim.vvp (39,094 B); resolved under --jobs 1
+  [PASS   ] SYNTH-C432_ORIG              | exit=0              | results/task_i_migration/smoke/yosys_synth/c432_orig/yosys.log
+            Notes: elapsed=3.344s; final cells=122; 0 problems
+  [PASS   ] SYNTH-C432_G8_TOP            | exit=0              | results/task_i_migration/smoke/yosys_synth/c432_g8_top/yosys.log
+            Notes: elapsed=0.266s; final cells=138; 0 problems
+  [SKIPPED] XSIM-SMOKE                   | exit=N/A            | results/preflight/task-i-software-preflight/summary.json
+            Notes: Intentionally skipped (software-only evaluation scope)
+  [SKIPPED] VIVADO-PART                  | exit=N/A            | results/preflight/task-i-software-preflight/summary.json
+            Notes: Intentionally skipped (software-only evaluation scope)
+
+----------------------------------------------------------------------------------------------------
+SECTION 3: SOURCE INTEGRITY SUMMARY (PRE vs POST MIGRATION)
+----------------------------------------------------------------------------------------------------
+  Total audited files : 263
+  MATCH (unchanged)   : 251
+  MODIFIED_AUTHORIZED : 11
+  NEW_AUTHORIZED      : 1
+  UNEXPECTED_CHANGE   : 0
+    * [MODIFIED_AUTHORIZED] README.md : 9da3f96cc4c64f0c -> 9de52426574674b3
+    * [MODIFIED_AUTHORIZED] config/project.json : b039601702639e90 -> c04c38eb59aab5ab
+    * [MODIFIED_AUTHORIZED] scripts/build_review_bundle.py : 99d8fa079694f5d3 -> 561dc7ef8e5365bc
+    * [MODIFIED_AUTHORIZED] scripts/build_task_e3_reconciliation.py : 91e290410df017db -> c7e42750f0504120
+    * [MODIFIED_AUTHORIZED] scripts/generate_task_e2_final_reports.py : 167a69b879334e8c -> cca4e22327421169
+    * [MODIFIED_AUTHORIZED] scripts/generate_task_g_package.py : f2451e2e9e6c8792 -> 57485f558c1f022b
+    * [MODIFIED_AUTHORIZED] scripts/generate_task_h_package.py : 53d498744cbfffdf -> def448a61ff4cce2
+    * [MODIFIED_AUTHORIZED] scripts/inspect_27_matrix.py : a9324e0f0b50e5f4 -> 386786e732bae442
+    * [MODIFIED_AUTHORIZED] scripts/preflight.py : e4651cf4e5a0a583 -> 54624ca0f0cf02bd
+    * [MODIFIED_AUTHORIZED] scripts/reconcile_check.py : 57f06958bd5225a7 -> 31dd53d7f9a6a195
+    * [MODIFIED_AUTHORIZED] scripts/toolchain.py : b5937a4fb5065f27 -> 10b70ee6cfd7a7fb
+    * [NEW_AUTHORIZED] setup_environment.bat : ABSENT -> 00f4f78f849b6673
+
+----------------------------------------------------------------------------------------------------
+SECTION 4: HISTORICAL TASK A-H EVIDENCE INVENTORY (PRESERVED UNCHANGED)
+----------------------------------------------------------------------------------------------------
+  [PRESENT] Generation (generation-02)   | PASS (27 configs, 11 parser rejections) | results/generation/generation-02/checks.json
+  [PRESENT] Task B Regression            | PASS (XSim & Icarus tb_small) | results/task_b_regression/TASK_B_REPORT.md
+  [PRESENT] Task C C17                   | PASS (32 inputs, 16 keys) | results/task_c_c17/TASK_C_REPORT.md
+  [PRESENT] Task D C432 G8 Pilot         | PASS (T1-T4, 20k vectors) | results/task_d_c432_g8/TASK_D_REPORT.md
+  [PRESENT] Task E / E.1-E.3 Sim Matrix  | PASS (12/12 XSim, 9/12 scalar + 3/3 packed Icarus, 432/432 match) | results/task_e3_reconciliation/TASK_E3_RECONCILIATION.md
+  [PRESENT] Task F Formal Equivalence    | PASS (43/43 PASS_EQUIVALENT) | results/task_f_formal_verification/TASK_F_REPORT.md
+  [PRESENT] SAT Attack (sat-01)          | COMPLETE (12/12 UNSAT_FIXED_KEY) | results/sat/sat-01/summary.csv
+  [PRESENT] Brute Force (bf-01)          | COMPLETE (G=8 65536/65536 rejected) | results/bruteforce/bf-01/summary.csv
+  [PRESENT] Theory (theory-02)           | PASS (Eq.4 published vs corrected) | results/theory/theory-02/table_vi.csv
+  [PRESENT] Task G Vivado Pilot          | PASS (historical Vivado 2023.2) | results/task_g_ppa_pilot/TASK_G_REPORT.md
+  [PRESENT] Task H Vivado 27-Matrix      | PASS (27/27 routed, historical Vivado 2023.2) | results/task_h_ppa_matrix/TASK_H_REPORT.md
+
+----------------------------------------------------------------------------------------------------
+SECTION 5: AUTOMATION CHANGES UNIFIED DIFF (EXCERPT / FULL)
+----------------------------------------------------------------------------------------------------
+--- /dev/null
++++ b/setup_environment.bat
+@@ -0,0 +1,31 @@
++@echo off
++rem GateLock software-only Windows environment initialization
++rem Initializes Python 3.12.10 venv and OSS CAD Suite, keeping venv first on PATH.
++
++set "GATELOCK_ROOT=%~dp0"
++if "%GATELOCK_ROOT:~-1%"=="\" set "GATELOCK_ROOT=%GATELOCK_ROOT:~0,-1%"
++cd /d "%GATELOCK_ROOT%"
++
++if not defined GATELOCK_VENV set "GATELOCK_VENV=S:\HST\gatelock_env312"
++if not defined GATELOCK_OSS_ROOT set "GATELOCK_OSS_ROOT=S:\VLSI_Tools\oss-cad-suite"
++
++if not exist "%GATELOCK_VENV%\Scripts\activate.bat" (
++    echo [ERROR] Python venv activation script not found: "%GATELOCK_VENV%\Scripts\activate.bat" 1>&2
++    exit /b 1
++)
++if not exist "%GATELOCK_OSS_ROOT%\environment.bat" (
++    echo [ERROR] OSS CAD Suite environment script not found: "%GATELOCK_OSS_ROOT%\environment.bat" 1>&2
++    exit /b 1
++)
++
++call "%GATELOCK_VENV%\Scripts\activate.bat"
++if errorlevel 1 exit /b 1
++
++call "%GATELOCK_OSS_ROOT%\environment.bat"
++if errorlevel 1 exit /b 1
++
++rem Re-prepend venv Scripts so Python 3.12.10 remains first on PATH ahead of OSS CAD Suite Python
++set "PATH=%GATELOCK_VENV%\Scripts;%PATH%"
++set "PYTHON_EXECUTABLE=%GATELOCK_VENV%\Scripts\python.exe"
++
++exit /b 0
+
+--- a/config/project.json
++++ b/config/project.json
+@@ -6,5 +6,12 @@
+   "part": "xc7a35tcpg236-1",
+   "period_ns": 10,
+   "formal_timeout_s": 300,
+-  "paper_sat_timeout_s": 300
++  "paper_sat_timeout_s": 300,
++  "evaluation_mode": "software_only",
++  "software_only": true,
++  "skip_tools": ["vivado", "xvlog", "xelab", "xsim"],
++  "environment": {
++    "python_executable": "S:\\HST\\gatelock_env312\\Scripts\\python.exe",
++    "oss_cad_suite_root": "S:\\VLSI_Tools\\oss-cad-suite"
++  }
+ }
+
+--- a/scripts/toolchain.py
++++ b/scripts/toolchain.py
+@@ -12,6 +12,19 @@
+ 
+ AMD = {"vivado", "xvlog", "xelab", "xsim"}
+ OSS = {"yosys", "iverilog", "vvp"}
++_ROOT = Path(__file__).resolve().parents[1]
++
++def _default_oss_root():
++    cfg_path = _ROOT / "config/project.json"
++    if cfg_path.is_file():
++        try:
++            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
++            env_cfg = cfg.get("environment", {})
++            if env_cfg.get("oss_cad_suite_root"):
++                return env_cfg["oss_cad_suite_root"]
++        except (OSError, json.JSONDecodeError):
++            pass
++    return r"S:\VLSI_Tools\oss-cad-suite"
+ 
+ def resolve(name):
+     candidate = Path(name)
+@@ -23,7 +36,7 @@
+         return Path(exe), None
+     amd = stem in AMD
+     root = Path(os.environ.get("GATELOCK_VIVADO_ROOT" if amd else "GATELOCK_OSS_ROOT",
+-              str(Path.home() / "Vivado/2023.2") if amd else r"C:\VLSI_Tools\oss-cad-suite"))
++              str(Path.home() / "Vivado/2023.2") if amd else _default_oss_root()))
+     setup = root / ("settings64.bat" if amd else "environment.bat")
+     exe = candidate.resolve() if candidate.is_absolute() else root / "bin" / (stem + (".bat" if amd else ".exe"))
+     for path in (setup, exe):
+@@ -65,8 +78,10 @@
+             cmd, env = child_command(exe, setup, args[1:], cwd, log)
+             print(f"executable={exe} initialization={setup} cwd={cwd}", file=out, flush=True)
+             options = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
+-            with subprocess.Popen(cmd, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
++            with subprocess.Popen(cmd, cwd=cwd, env=env, stdin=subprocess.PIPE,
+                                   stdout=out, stderr=subprocess.STDOUT, **options) as process:
++                if process.stdin is not None:
++                    process.stdin.close()
+                 try:
+                     code = process.wait(timeout)
+                 except subprocess.TimeoutExpired:
+
+--- a/scripts/preflight.py
++++ b/scripts/preflight.py
+@@ -8,10 +8,19 @@
+ from bench import candidates, parse, sha
+ from verify import ROOT, command, xsim_sources
+ 
++SKIP_REASON = "Intentionally skipped (software-only evaluation scope)"
++
+ def main():
++    cfg_path = ROOT / "config/project.json"
++    cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.is_file() else {}
++    default_sw_only = bool(cfg.get("software_only", cfg.get("evaluation_mode") == "software_only"))
++
+     p = argparse.ArgumentParser()
+     p.add_argument("--run-id", required=True)
+     p.add_argument("--timeout", type=int, default=180)
++    mode_group = p.add_mutually_exclusive_group()
++    mode_group.add_argument("--software-only", dest="software_only", action="store_true", default=default_sw_only)
++    mode_group.add_argument("--include-vivado", dest="software_only", action="store_false")
+     args = p.parse_args()
+     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.run_id):
+         p.error("Invalid run ID")
+@@ -21,44 +30,65 @@
+         path = out / f"{tag}.log"
+         code, _ = command(argv, path, out, args.timeout)
+         return code, path.read_text(errors="replace")
++    skip_set = set(cfg.get("skip_tools", ["vivado", "xvlog", "xelab", "xsim"])) if args.software_only else set()
+     tools = {}
+-    for exe in ("vivado","xvlog","xelab","xsim","yosys","iverilog","vvp"):
+-        code, log = run(exe, exe, "-V" if exe in ("yosys","iverilog","vvp") else "-version")
+-        tools[exe] = {"exit": code, "banner": next((line for line in log.splitlines()[2:]
++    for exe in ("vivado", "xvlog", "xelab", "xsim", "yosys", "iverilog", "vvp"):
++        if exe in skip_set:
++            tools[exe] = {"status": "SKIPPED", "exit": None, "banner": "", "reason": SKIP_REASON}
++            continue
++        code, log = run(exe, exe, "-V" if exe in ("yosys", "iverilog", "vvp") else "-version")
++        tools[exe] = {"status": "PASS" if code == 0 else "FAIL", "exit": code,
++                      "banner": next((line for line in log.splitlines()[2:]
+                       if re.search(r"vivado|yosys|icarus|xelab|xvlog|xsim", line, re.I)), "")}
+     equal = "verification/formal/smoke.sv"
+     test = "verification/tb/tb_smoke.sv"
+-    for top, check, marker in [("equal","verify","no model found: SUCCESS!"),
+-                               ("unequal","falsify","model found: FAIL!")]:
++    for top, check, marker, expected_code in [("equal", "verify", "no model found: SUCCESS!", 0),
++                                              ("unequal", "falsify", "model found: FAIL!", 0)]:
+         script = f"{top}.ys"
+         (out / script).write_text(f'read_verilog "{(ROOT/equal).as_posix()}"\nprep -top {top}\n'
+                                   f'sat -{check} -prove mismatch 0 -show-inputs\n', encoding="utf-8")
+         code, log = run(top, "yosys", "-s", script)
+-        tools[f"formal_{top}"] = code == 0 and marker in log
++        passed = (code == expected_code if expected_code == 0 else code != 0) and marker in log
++        tools[f"formal_{top}"] = {"status": "PASS" if passed else "FAIL", "exit": code, "pass": passed}
+     code, _ = run("compile_smoke", "iverilog", "-g2012", "-s", "tb_smoke", "-o",
+                    "smoke.vvp", str(ROOT / equal), str(ROOT / test))
+     scode, log = run("simulation_smoke", "vvp", "smoke.vvp") if code == 0 and (out/"smoke.vvp").is_file() else (None, "")
+-    tools["icarus_smoke"] = {"compile_exit": code, "simulation_exit": scode,
+-                            "pass": code == scode == 0 and "ICARUS PASS" in log}
+-    code, _ = run("xsim_compile", "xvlog", "-sv", *xsim_sources([equal,test],out))
+-    elab, _ = run("xsim_elaborate", "xelab", "tb_smoke", "-s", "smoke") if code == 0 else (None,"")
+-    scode, log = run("xsim_control", "xsim", "smoke", "-runall") if elab == 0 else (None,"")
+-    tools["xsim_smoke"] = {"compile_exit":code,"elaborate_exit":elab,"simulation_exit":scode,
+-                          "pass": code == elab == scode == 0 and "ICARUS PASS" in log}
+-    (out/"part.tcl").write_text('if {[llength [get_parts -quiet xc7a35tcpg236-1]] != 1} {exit 1}\n'
+-                                'puts "PART PRESENT xc7a35tcpg236-1"\nexit 0\n',encoding="utf-8")
+-    code, log = run("part", "vivado", "-mode", "batch", "-source", "part.tcl")
+-    tools["target_part"] = code == 0 and "PART PRESENT xc7a35tcpg236-1" in log
++    ipass = code == scode == 0 and "ICARUS PASS" in log
++    tools["icarus_smoke"] = {"status": "PASS" if ipass else "FAIL", "compile_exit": code,
++                             "simulation_exit": scode, "pass": ipass}
++    if args.software_only or "xsim" in skip_set:
++        tools["xsim_smoke"] = {"status": "SKIPPED", "compile_exit": None, "elaborate_exit": None,
++                               "simulation_exit": None, "pass": None, "reason": SKIP_REASON}
++    else:
++        code, _ = run("xsim_compile", "xvlog", "-sv", *xsim_sources([equal, test], out))
++        elab, _ = run("xsim_elaborate", "xelab", "tb_smoke", "-s", "smoke") if code == 0 else (None, "")
++        scode, log = run("xsim_control", "xsim", "smoke", "-runall") if elab == 0 else (None, "")
++        xpass = code == elab == scode == 0 and "ICARUS PASS" in log
++        tools["xsim_smoke"] = {"status": "PASS" if xpass else "FAIL", "compile_exit": code,
++                               "elaborate_exit": elab, "simulation_exit": scode, "pass": xpass}
++    if args.software_only or "vivado" in skip_set:
++        tools["target_part"] = {"status": "SKIPPED", "pass": None, "reason": SKIP_REASON}
++    else:
++        (out/"part.tcl").write_text('if {[llength [get_parts -quiet xc7a35tcpg236-1]] != 1} {exit 1}\n'
++                                    'puts "PART PRESENT xc7a35tcpg236-1"\nexit 0\n', encoding="utf-8")
++        code, log = run("part", "vivado", "-mode", "batch", "-source", "part.tcl")
++        tpass = code == 0 and "PART PRESENT xc7a35tcpg236-1" in log
++        tools["target_part"] = {"status": "PASS" if tpass else "FAIL", "pass": tpass}
+     benches = {}
+     for path in sorted((ROOT / "benchmarks/original").glob("*.bench")):
+         circ = parse(path)
+         benches[path.stem] = {"inputs": len(circ.inputs), "outputs": len(circ.outputs), "assignments": len(circ.gates),
+                               "eligible": len(candidates(circ)), "sha256": sha(path)}
+-    summary = {"python":sys.version,"packages":{k:version(k) for k in ("python-sat","numpy","matplotlib")},
+-               "tools":tools,"benchmarks":benches}
+-    (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
+-    print(json.dumps(summary,indent=2))
++    overall_pass = all(entry["status"] in ("PASS", "SKIPPED") for entry in tools.values())
++    summary = {"evaluation_mode": "software_only" if args.software_only else "full",
++               "overall_status": "PASS" if overall_pass else "FAIL",
++               "python": sys.version, "python_executable": sys.executable,
++               "packages": {k: version(k) for k in ("python-sat", "numpy", "matplotlib")},
++               "tools": tools, "benchmarks": benches}
++    (out/"summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
++    print(json.dumps(summary, indent=2))
++    return 0 if overall_pass else 1
+ 
+ if __name__ == "__main__":
+-    main()
++    sys.exit(main())
+ 
+
+--- a/scripts/build_review_bundle.py
++++ b/scripts/build_review_bundle.py
+@@ -4,7 +4,7 @@
+ from pathlib import Path
+ import re
+ 
+-ROOT = Path("C:/HST/GateLock_Antigravity/GateLock_Base_Paper")
++ROOT = Path(__file__).resolve().parents[1]
+ OUT = ROOT / "results/task_h_ppa_matrix"
+ VIV = ROOT / "results/vivado/task_h_vivado"
+ 
+
+--- a/scripts/build_task_e3_reconciliation.py
++++ b/scripts/build_task_e3_reconciliation.py
+@@ -7,7 +7,7 @@
+ import shutil
+ from pathlib import Path
+ 
+-ROOT = Path(r"C:\HST\GateLock_Antigravity\GateLock_Base_Paper")
++ROOT = Path(__file__).resolve().parents[1]
+ SIM = ROOT / "results/simulation"
+ OUT = ROOT / "results/task_e3_reconciliation"
+ 
+
+--- a/scripts/generate_task_e2_final_reports.py
++++ b/scripts/generate_task_e2_final_reports.py
+@@ -6,7 +6,7 @@
+ import hashlib
+ from pathlib import Path
+ 
+-ROOT = Path(r"C:\HST\GateLock_Antigravity\GateLock_Base_Paper")
++ROOT = Path(__file__).resolve().parents[1]
+ OUT_DIR = ROOT / "results/task_e2_final_closure"
+ SIM_DIR = ROOT / "results/simulation"
+ 
+
+--- a/scripts/generate_task_g_package.py
++++ b/scripts/generate_task_g_package.py
+@@ -7,7 +7,7 @@
+ import re
+ import shutil
+ 
+-ROOT = Path("C:/HST/GateLock_Antigravity/GateLock_Base_Paper")
++ROOT = Path(__file__).resolve().parents[1]
+ OUT = ROOT / "results/task_g_ppa_pilot"
+ OUT.mkdir(parents=True, exist_ok=True)
+ 
+
+--- a/scripts/generate_task_h_package.py
++++ b/scripts/generate_task_h_package.py
+@@ -8,7 +8,7 @@
+ import shutil
+ import zipfile
+ 
+-ROOT = Path("C:/HST/GateLock_Antigravity/GateLock_Base_Paper")
++ROOT = Path(__file__).resolve().parents[1]
+ OUT = ROOT / "results/task_h_ppa_matrix"
+ OUT.mkdir(parents=True, exist_ok=True)
+ 
+
+--- a/scripts/inspect_27_matrix.py
++++ b/scripts/inspect_27_matrix.py
+@@ -1,7 +1,7 @@
+ import json
+ from pathlib import Path
+ 
+-ROOT = Path("C:/HST/GateLock_Antigravity/GateLock_Base_Paper")
++ROOT = Path(__file__).resolve().parents[1]
+ cfgs = json.loads((ROOT / "manifests/vivado.json").read_text(encoding="utf-8"))
+ benches = json.loads((ROOT / "manifests/benchmarks.json").read_text(encoding="utf-8"))
+ 
+
+--- a/scripts/reconcile_check.py
++++ b/scripts/reconcile_check.py
+@@ -3,7 +3,7 @@
+ import hashlib
+ from pathlib import Path
+ 
+-ROOT = Path(r"C:\HST\GateLock_Antigravity\GateLock_Base_Paper")
++ROOT = Path(__file__).resolve().parents[1]
+ SIM = ROOT / "results/simulation"
+ 
+ # All 12 benchmarks
+
+--- a/README.md
++++ b/README.md
+@@ -4,15 +4,23 @@
+ 
+ ## Windows environment
+ 
+-From the canonical `GateLock_Base_Paper` folder in PowerShell:
++From the canonical `GateLock_Base_Paper` folder in CMD (`setup_environment.bat` initializes Python 3.12.10 and OSS CAD Suite, keeping the Python venv first on `PATH`):
++
++```cmd
++cd /d S:\HST\GateLock_Antigravity\GateLock_Base_Paper
++call setup_environment.bat
++python --version
++```
++
++Or in PowerShell:
+ 
+ ```powershell
+-. 'C:\VLSI_Tools\oss-cad-suite\environment.ps1'
+-$GateLockPy = Join-Path $env:USERPROFILE 'gatelock_env\Scripts\python.exe'
++$GateLockPy = 'S:\HST\gatelock_env312\Scripts\python.exe'
++$env:GATELOCK_OSS_ROOT = 'S:\VLSI_Tools\oss-cad-suite'
+ & $GateLockPy --version
+ ```
+ 
+-If script execution is restricted, use the existing OSS CAD Suite Command Prompt and the Python executable above. Linux uses the same relative Python commands after placing `yosys`, `iverilog` and `vvp` on PATH. The pinned Python dependencies record the tested environment. Existing installations can be reused.
++The current evaluation scope is **software-only** (`config/project.json`: `"evaluation_mode": "software_only"`). Vivado and XSim are intentionally skipped during software-only preflight validation; historical Vivado PPA results are preserved under `results/vivado/` and `results/task_h_ppa_matrix/`. Linux uses the same relative Python commands after placing `yosys`, `iverilog` and `vvp` on PATH. The pinned Python dependencies record the tested environment. Existing installations can be reused.
+ 
+ Run IDs name new directories and must be unique per run. Generation rewrites generated artifacts deterministically for the given configuration. Save the current generated source and its manifests before changing seed if you need to reproduce an older run workspace.
+
+====================================================================================================
+END OF TASK I REVIEW BUNDLE
+====================================================================================================

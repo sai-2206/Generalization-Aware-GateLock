@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "xelab",
+    "-mt",
+    "2",
+    "-debug",
+    "typical",
+    "tb_c17_gatelock",
+    "-s",
+    "tb_c17_gatelock"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xelab.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\corrected-xsim\\tb_c17_gatelock",
+  "started_utc": "2026-11-27T09:51:10.531920+00:00",
+  "seconds": 13.875,
+  "timeout_s": 1200,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "70d2f53a8cea201f4a2cfa6ee1c8bc02b2ff7d93f23bdeaf781c171b9b58836d"
+}

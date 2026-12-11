@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "xvlog",
+    "-sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/group1_xsim/tb_c432_g32/timescale-7-c432_orig.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/group1_xsim/tb_c432_g32/timescale-8-c432_g32_open.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/group1_xsim/tb_c432_g32/timescale-9-c432_g32_top.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/group1_xsim/tb_c432_g32/timescale-10-c432_g32_activity_fixture.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c432/g32/tb_c432_g32.sv"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xvlog.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\group1_xsim\\tb_c432_g32",
+  "started_utc": "2026-11-28T08:56:42.644194+00:00",
+  "seconds": 2.157,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "2b6e84a44a9d93275c5112ac8c77766898ff79e0134ad68ed63015ae66ecb789"
+}

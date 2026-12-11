@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "xsim",
+    "tb_small",
+    "-tclbatch",
+    "waves.tcl",
+    "-wdb",
+    "sample.wdb"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xsim.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\corrected-xsim\\tb_small",
+  "started_utc": "2026-11-27T09:51:25.976137+00:00",
+  "seconds": 8.594,
+  "timeout_s": 1200,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "59be66c8f27abf086c65b948469d6bd05981d0abac674fb6bbf5f0957888473d"
+}

@@ -1,0 +1,6 @@
+read_verilog -sv "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv" "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv" "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv" "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv" "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv" "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv" "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/generated/greedy_ref/c432/g64/c432_g64_open.sv"
+read_verilog -sv miter.sv
+hierarchy -check -top miter
+prep -top miter -flatten
+opt -full
+sat -verify -prove mismatch 0 -show-inputs -show-outputs

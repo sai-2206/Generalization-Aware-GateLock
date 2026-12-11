@@ -1,0 +1,7 @@
+read_verilog -sv "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c432/c432_orig.sv"
+hierarchy -check -top c432_orig
+proc
+flatten
+opt -full
+synth -top c432_orig
+stat

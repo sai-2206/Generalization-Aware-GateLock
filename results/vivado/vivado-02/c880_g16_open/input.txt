@@ -1,0 +1,14 @@
+C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper
+c880_g16_open
+xc7a35tcpg236-1
+10
+vivado/constraints/core.xdc
+-
+power_tb/dut
+rtl/gates/locked_and.sv
+rtl/gates/locked_nand.sv
+rtl/gates/locked_or.sv
+rtl/gates/locked_nor.sv
+rtl/gates/locked_xor.sv
+rtl/gates/locked_xnor.sv
+generated/c880/g16/c880_g16_open.sv

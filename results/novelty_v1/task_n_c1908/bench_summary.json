@@ -1,0 +1,13 @@
+{
+  "benchmark": "c1908",
+  "completed_utc": "2026-11-29T14:26:02.357404+00:00",
+  "total_wall_seconds": 716.907,
+  "functional_checks_total": 208,
+  "functional_rtl_pass": 208,
+  "functional_py_rtl_match": 208,
+  "compile_retry_count": 6,
+  "formal_checks_total": 38,
+  "formal_pass": 38,
+  "yosys_synth_total": 37,
+  "yosys_synth_pass": 37
+}

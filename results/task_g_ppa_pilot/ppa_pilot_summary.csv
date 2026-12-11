@@ -1,0 +1,7 @@
+top,variant,stage,slice_luts,lut_logic,lut_memory,slices,flip_flops,bram_tiles,dsp_blocks,data_delay_ns,data_logic_delay_ns,data_route_delay_ns,data_logic_levels,data_slack_ns,saif_total_power_w,saif_dynamic_power_w,saif_static_power_w,saif_confidence,saif_nets_matched_pct,vec_total_power_w,vec_dynamic_power_w,vec_static_power_w,vec_confidence
+c432_orig,original,synth,44.0,44.0,0.0,,0.0,0.0,0.0,9.1,1.142,7.958,9,-1.125,0.069,0.001,0.068,High,69.0,0.069,0.0,0.068,Medium
+c432_orig,original,route,56.0,56.0,0.0,18.0,0.0,0.0,0.0,8.057,1.116,6.941,9,-0.082,0.069,0.001,0.068,High,69.0,0.069,0.0,0.068,Medium
+c432_g8_open,open,synth,54.0,54.0,0.0,,0.0,0.0,0.0,9.061,1.142,7.919,9,-1.086,0.069,0.001,0.068,High,75.0,0.069,0.0,0.068,Medium
+c432_g8_open,open,route,68.0,68.0,0.0,26.0,0.0,0.0,0.0,8.099,1.116,6.983,9,-0.124,0.069,0.001,0.068,High,75.0,0.069,0.0,0.068,Medium
+c432_g8_top,activated,synth,46.0,46.0,0.0,,0.0,0.0,0.0,9.101,1.142,7.959,9,-1.126,0.069,0.001,0.068,High,69.0,0.069,0.0,0.068,Medium
+c432_g8_top,activated,route,59.0,59.0,0.0,21.0,0.0,0.0,0.0,7.841,1.116,6.725,9,0.134,0.069,0.001,0.068,High,69.0,0.069,0.0,0.068,Medium

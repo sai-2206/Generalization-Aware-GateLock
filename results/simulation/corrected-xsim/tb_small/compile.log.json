@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "xvlog",
+    "-sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_and.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_nand.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_or.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_nor.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_xor.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_xnor.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\corrected-xsim\\tb_small\\timescale-6-idkll_key_memory.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\corrected-xsim\\tb_small\\timescale-7-idkll_locked.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\corrected-xsim\\tb_small\\timescale-8-idkll_original.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\corrected-xsim\\tb_small\\timescale-9-idkll_top.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\memory\\gl_key2.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\memory\\key_mem.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\verification\\tb\\tb_small.sv"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xvlog.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\corrected-xsim\\tb_small",
+  "started_utc": "2026-11-27T09:50:58.590307+00:00",
+  "seconds": 12.656,
+  "timeout_s": 1200,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "a449bc2091b6cda8da0f799450934ef82a70950ce936eaa69c6268ab4042ad4e"
+}

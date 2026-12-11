@@ -1,0 +1,1125 @@
+IEEE TRANSACTIONS ON VERY LARGE SCALE INTEGRATION (VLSI) SYSTEMS, VOL. 32, NO. 2, FEBRUARY 2024 361
+GateLock: Input-Dependent Key-Based Locked
+Gates for SAT Resistant Logic Locking
+Vijaypal Singh Rathor
+ , Member, IEEE, Munesh Singh
+ , Senior Member, IEEE,
+Kshira Sagar Sahoo
+ , Senior Member, IEEE, and Saraju P. Mohanty
+ , Senior Member, IEEE
+Abstract— Logic locking has become a robust method for
+reducing the risk of intellectual property (IP) piracy, overbuild-
+ing, and hardware Trojan threats throughout the lifespan of
+integrated circuits (ICs). Nevertheless, the majority of reported
+logic locking approaches are susceptible to satisfiability (SAT)-
+based attacks. The existing SAT-resistant logic locking methods
+provide a tradeoff between security and effectiveness and
+require a significant design overhead. In this article, a novel
+gate replacement-based input-dependent key-based logic locking
+(IDKLL) technique is proposed. We first introduce the con-
+cept of IDKLL, and how the IDKLL can mitigate the SAT
+attacks completely. Unlike conventional logic locking, the IDKLL
+approach uses multiple key sequences (KSs) (instead of a single
+KS) as the correct key to lock/unlock the design functionality
+for all inputs. Based on this IDKLL concept, we developed
+several locked gates. Further, we propose a lightweight gate
+replacement-based IDKLL called GateLock that locks the design
+by replacing exciting gates with their respective IDKLL-based
+locked gates. The security analysis of the proposed method shows
+that it prevents the SAT attack completely and forces the attacker
+to apply a significantly large number of brute-force attempts to
+decipher the key. The experimental evaluation on International
+Symposium on Circuits and Systems (ISCAS) and International
+Test Conference (ITC) benchmarks shows that the proposed
+GateLock method completely prevents the SAT-based attacks and
+requires an average of 56.7%, 72.7%, and 87.8% reduced area,
+power, and delay compared to cascaded locking (CAS-Lock) and
+strong Anti-SAT (SAS) approaches.
+Index Terms — Anti-satisfiability (SAT), hardware Trojan,
+intellectual property (IP), IP piracy, IP protection, logic locking,
+SAT-attack.
+I. I NTRODUCTION
+D
+UE to globalization, intellectual property (IP) piracy,
+overbuilding, reverse engineering, hardware Trojan inser-
+tion, etc., are the major threats that arise during the integrated
+circuit (IC) life cycle [1], [2], [3]. The IC industries lose
+Manuscript received 22 June 2023; revised 4 October 2023 and
+29 November 2023; accepted 2 December 2023. Date of publication
+28 December 2023; date of current version 23 January 2024. This work was
+supported by the Data Security Council of India (DSCI) under the project titled
+“A Lightweight Hardware Logic Locking Based Data Encryption Model for
+Securing IoT Services From Hardware and Cyber Attacks.” (Corresponding
+author: Kshira Sagar Sahoo.)
+Vijaypal Singh Rathor and Munesh Singh are with the Department
+of CSE, PDPM Indian Institute of Information Technology, Design
+and Manufacturing, Jabalpur 482005, India (e-mail: vrathor@iiitdmj.ac.in;
+munesh.singh@iiitdmj.ac.in).
+Kshira Sagar Sahoo is with the Department of Computing Science, Umeå
+University, 901 87 Umeå, Sweden (e-mail: ksahoo@cs.umu.se).
+Saraju P. Mohanty is with the Department of Computer Science and
+Engineering, University of North Texas, Denton, TX 76207 USA (e-mail:
+saraju.mohanty@unt.edu).
+Color versions of one or more figures in this article are available at
+https://doi.org/10.1109/TVLSI.2023.3340350.
+Digital Object Identifier 10.1109/TVLSI.2023.3340350
+from U.S. $384 to U.S. $856 billion each year as a result
+of supply chain assaults [4], [5]. Nevertheless, various design
+techniques have been reported in the literature to address these
+threats, including the removal of rare-triggered nets [6], [7],
+logic locking [8], [9], [10], [11], and logic camouflaging [12],
+[13]. Over the last decade, logic locking has become the
+prominent approach to counter these attacks. It locks the
+design functionality by inserting the additional locked cir-
+cuitry in the design [14], [15] or replaces the existing logic
+with the corresponding locked circuitry [7], [16], [17], [18],
+[19]. The design operates correctly only when the secret key
+sequence (KS) is applied. This KS is kept in on-chip tamper-
+evident memory, which is beyond the reach of the attacker.
+The security of logic locking relies on the key’s confi-
+dentiality. Within the past five years, Boolean satisfiability
+(SAT) [20], [21] has become the most effective attack that
+compromises the security of most logic locking techniques,
+even when utilizing a large key size, within a few minutes.
+This attack progressively eliminates incorrect keys by applying
+distinguishing input patterns (DIPs) and identifying the correct
+key [20], [21]. To counter this attack, various SAT-resistant
+logic locking methods have been proposed in the literature,
+which integrate SAT-resistant circuits such as AES [10], SAR-
+Lock [22], and Anti-SAT block (ASB) [23], [24] in the locked
+design. However, these methods need substantial overhead and
+are also susceptible to other SAT attack variants, such as
+removal [25], [26], App-SAT [27], and Bypass [28].
+However, the tenacious and traceless (TTLock) [29],
+stripped functionality (SFLL) [30], cascaded locking
+(CAS-Lock) [31], and strong Anti-SAT (SAS) [32] based
+logic locking methods have been reported to mitigate the SAT
+and its variants attacks. The TTLock and SFLL are vulnerable
+to functional analysis (FALL) [33], whereas the CAS-Lock is
+vulnerable to identify flip signal (IFS) attack [34]. Further,
+the TTLock and SFLL provide a tradeoff between security
+and effectiveness, whereas the CAS-Lock provides a tradeoff
+between removal and SAT attacks. Though SAS provides
+high security over other SAT-resistant methods, it may be
+vulnerable to IFS and removal attacks. This article proposes a
+novel gate replacement-based input-dependent key-based logic
+locking (IDKLL) method called GateLock that effectively
+mitigates the SAT attacks with low overhead.
+The rest of this article is organized as follows. Section II
+provides the contributions of this article. Section III presents
+a review of logic locking techniques. Section IV introduces
+a concept of IDKLL, the proposed GateLock method, and its
+quantitative security analysis. The experimental evaluation and
+1063-8210 © 2023 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: Amrita School of Engineering. Downloaded on August 14,2026 at 08:26:09 UTC from IEEE Xplore.  Restrictions apply. 
+362 IEEE TRANSACTIONS ON VERY LARGE SCALE INTEGRATION (VLSI) SYSTEMS, VOL. 32, NO. 2, FEBRUARY 2024
+comparative analysis of the proposed logic locking technique
+are presented in Section V. Section VI concludes this article.
+II. C ONTRIBUTIONS OF THIS ARTICLE
+This section outlines the problem addressed, the proposed
+solution, and the novelty and significance of the solution.
+A. Problem Addressed
+The SAT and its variants attacks have been proven to be the
+most effective as they break most of the logic locking methods
+in a very limited time. The existing SAT-resistant techniques
+are either vulnerable to SAT or its variants (e.g., removal,
+App-SAT, Bypass, FALL, and IFS) and require significant
+overhead. Moreover, to the best of authors’ knowledge, none of
+the existing SAT-resistant methods renders SAT-based attacks
+impossible; instead, they focus on increasing the attack time.
+This article focuses on rendering SAT attack impossible with
+low overhead and protecting IC effectively during its life cycle.
+B. Proposed Solution
+This article proposes a novel lightweight gate
+replacement-based IDKLL method called GateLock to
+prevent SAT-based attacks. The proposed GateLock method
+uses multiple KSs (instead of a single) as a valid key to
+lock/unlock the design. The IDKLL divides the input patterns
+into multiple sets and uses a different KS as a correct key for
+each input set. No single KS exists in the whole key space
+that can provide correct output for all input sets. Based on
+this concept, we develop different basic IDKLL-based locked
+gates to lock a design by replacing its original gates. The
+locked design provides correct output for all sets of inputs
+only when their corresponding valid KS is applied, making it
+highly resistant to SAT-based attacks.
+C. Novelty and Significance of the Proposed Solution
+The proposed GateLock is a novel method that uses multiple
+KSs to lock/unlock the design, unlike existing methods that
+use a single KS. The design locked using the proposed
+method provides correct output for all inputs only when
+their corresponding correct KS is applied. Unlike previous
+methods, the proposed method uses lookup table (LUT)-based
+tamper-evident memory to store and retrieve the respective
+correct KS. The proposed approach makes it impossible for
+the SAT attack to identify the correct key because no single
+KS provides the correct functionality for all input patterns. The
+GateLock method tremendously increases the security against
+SAT and brute-force attacks with reduced overhead compared
+to existing SAT-resistant methods. The security analysis and
+experimental evaluation using International Symposium on
+Circuits and Systems (ISCAS) and International Test Con-
+ference (ITC) benchmarks support the effectiveness of our
+method.
+III. SAT-R ESISTANT LOGIC LOCKING : A R EVIEW
+Several SAT-resistant logic locking techniques such as
+SARLock [22] and ASB [23] are proposed to increase the
+SAT iterations or DIPs while extracting the correct key.
+However, they are vulnerable to removal [25], [26], App-
+SAT [27], double DIP [35], Bypass [28], SAT-based Signature
+(SigAttack) [36], and Bit-flipping [37] attacks. These methods
+also provide a tradeoff between security (SAT attack time) and
+effectiveness (output corruptibility), even requiring significant
+overhead. However, obfuscation of ASB using LUT-based
+design withholding and wire entanglement approach [18]
+increases its security against removal attack at the cost of large
+overhead [24]. A lightweight ASB design and obfuscation
+technique is also reported in [38] that constructs the ASB using
+the existing circuitry to reduce the overhead.
+Further, the modified version of SARLock called
+TTlock [29] attempts to thwart removal attack, but it is
+vulnerable to App-SAT [27] and Bypass [28]. Therefore,
+an extension of TTLock called SFLL [30] is proposed that
+protects the design for multiple input patterns. The SFLL
+increases the output corruption and provides high security
+against App-SAT, double DIP, and Bypass attacks. However,
+SFLL provides a tradeoff between security and effectiveness,
+requires large overhead [31], [32], and also proven vulnerable
+to FALL [33] and structural analysis (SFLL-Unlocked) [39]
+attacks. To overcome the limitations of SFLL, CAS-Lock [31]
+and SAS [31] methods have been proposed that provide high
+security and effectiveness with reduced overhead. Since
+CAS-Lock is vulnerable to removal attacks, an extension of
+CAS called mirror CAS (M-CAS) is also proposed in [31].
+Though M-CAS increases the security over CAS, it requires
+high overhead and is susceptible to identify flip signal SAT
+(IFS-SAT) or key-bit mapping SAT (KBM-SAT) attack [34].
+On the other hand, the SAS block is designed using the
+merits of Anti-SAT and SFLL and provides high security and
+effectiveness against SAT attacks over SFLL. SAS requires
+significant overhead over the CAS-Lock, Anti-SAT, and SAR-
+Lock and may be vulnerable to structural analysis attacks such
+as removal or IFS/KBM SAT as SAS uses the properties of
+the Anti-SAT. The comparison of the efficacy of different
+SAT-resistant methods against SAT variants is presented in
+Table I. Besides these techniques, a few other methods, such
+as CORruption adaptable logic locking (CORALL) [40] and
+DisORC [41], are also reported that provide increased output
+corruptibility over the SAS [32] and SFLL [30] methods.
+Further, generalized Anti-SAT (G-Anti-SAT) [42] and SKG-
+Lock+ [43] methods are reported that also provide increased
+output corruptibility while thwarting SAT-based attacks. How-
+ever, G-Anti-SAT is vulnerable to a vulnerability assessment
+tool called Valkyrie [44], SigAttack [36], and a generalized
+attack reported in [45]. Further, all these methods focus only
+on increasing the SAT iterations and require increased design
+overhead. To the best of authors’ knowledge, none of the
+existing methods focuses on making SAT attack impossible.
+This article proposes a novel logic locking method (GateLock)
+that effectively prevents SAT attacks with low overhead.
+IV. G ATELOCK : P ROPOSED LIGHTWEIGHT GATE
+REPLACEMENT -BASED IDKLL
+This section first introduces the idea of IDKLL, followed
+by the proposed GateLock method and its security analysis.
+Authorized licensed use limited to: Amrita School of Engineering. Downloaded on August 14,2026 at 08:26:09 UTC from IEEE Xplore.  Restrictions apply. 
+RATHOR et al.: GateLock: INPUT-DEPENDENT KEY-BASED LOCKED GATES FOR SAT RESISTANT LOGIC LOCKING 363
+TABLE I
+ATTACK RESILIENCY OF DIFFERENT METHODS AGAINST
+DIFFERENT ATTACKS . “Y,” “N,” AND “Y/N” R EPRESENT
+A METHOD MITIGATES , D OES NOT MITIGATE , AND
+PARTIALLY MITIGATES THE SPECIFIED ATTACK
+A. Concept of IDKLL
+The previous logic locking methods use only a single KS
+as a valid key to lock/unlock design (achieve correct output)
+for all input patterns. Thus, SAT attack identifies the correct
+KS by iteratively eliminating incorrect KSs. The idea behind
+rendering SAT attack can be that “if we develop a method
+where no single key is individually sufficient or correct to
+provide the correct output for all inputs; then, in this case,
+SAT attack will either eliminate all the keys or return a single
+key that cannot sufficient to achieve correct output for all
+inputs. ”Therefore, this article introduces the idea of IDKLL,
+where multiple (instead of single) KSs are used as a valid
+key to lock/unlock a design. We lock the circuit such that it
+must produce correct output for all inputs only when their
+corresponding correct KSs are applied. There will not be any
+single KS that can provide correct output for all inputs, or all
+the KSs are individually incorrect. Essentially, a distinct KS
+is used to unlock the design functionality for every set of
+input patterns. Since the correctness of a KS relies primarily
+on the inputs, it is called IDKLL. It means a valid KS can
+only unlock the design for a particular set of input patterns.
+A different KS must be applied to unlock the functionality for
+a second set of inputs. The same holds for the third, fourth,
+and other input sets, which require other different KSs for
+unlocking the functionality.
+Let us consider locking a circuit that consists of n primary
+inputs with k key inputs using IDKLL. Assume that we utilize
+m KSs out of a total of 2 k possible sequences as a valid key to
+lock/unlock the design. In this scenario, the 2 n input patterns
+need to be divided into m sets, i.e., XS 1, XS 2, . . . ,XSm,
+and the KSs KS 1, KS 2, . . . ,KSm are selected, respectively,
+as valid key for these sets. The locked design produces the
+correct output for all sets (XS 1, XS 2, . . . ,XSm) only when
+the corresponding valid KS (KS 1, KS 2, . . . ,KSm) is applied.
+Any other KS would result in an incorrect output. Importantly,
+there should not any single KS that can unlock the design or
+produce the correct output for all input patterns.
+1) Locking Example Circuit Using IDKLL: Let us consider
+an example circuit as shown in Fig. 1(a) to demonstrate the
+concept of IDKLL. First, we divide the input patterns into
+m = 2 sets, i.e., XS 1 = {“00,”“01”} and XS 2 = {“10,”“11”}.
+After that, make the original output of the circuit, i.e., Y
+dependent on two key inputs K1 and K2 according to the
+truth table, as shown in Fig. 1(b). In this case, we utilize two
+Fig. 1. Locking a circuit using IDKLL. Locked circuit provides correct output
+for the input sets {“00,”“01”} and {“10,”“11”} only when the KS K1K2 = “00”
+and “11” are applied, respectively, as a correct key: (a) original circuit and
+its truth table; (b) locking using IDKLL; and (c) locked circuit obtained from
+K-Map of table in (b).
+(m = 2) KSs, i.e., KS 1 = “00” and KS2 = “11,” as the correct
+keys for the input sets XS 1 and XS2, respectively. Finally, the
+locked circuit/Boolean function ( YL), as shown in Fig. 1(c),
+can be obtained from the truth table using Karnaugh Map (K-
+Map). The locked circuit provides the correct output for the
+input sets XS 1 = {“00,”“01”} and XS 2 = {“10,”“11”} only
+when KS 1 = “00” and KS 2 = “11” are applied, respectively.
+In addition, it must be ensured that KS 1 and KS 2 provide
+incorrect output for the other set of inputs to prevent a KS
+from producing the correct output for all inputs. Therefore,
+we set YL as the complement of Y (i.e., YL =!Y ) for the
+patterns {“0010,” “0011,” “1100,” “1101”}.
+It is analyzed that locking a design requires low imple-
+mentation cost if we set output values don’t care in case
+of incorrect (remaining) KSs, i.e., “01” and “10.” However,
+in this scenario, the expression of YL obtained from the K-Map
+does not rely on all the inputs ( A and B) due to optimization.
+Therefore, we replace the “don’t care” (x) values in YL with
+“1”/“0” for specific patterns, such as “1000” and “1010.”
+Nonetheless, the designer can also choose alternative patterns
+to achieve this. If the designer is not concerned about the
+dependence, then “don’t care” values can be maintained for
+the remaining KSs. If the locked functionality already exhibits
+dependence on all input patterns while using “don’t care”
+values for the remaining KSs, those values can be retained to
+obtain an optimized locked design. Further, it is also observed
+that using incorrect output ( !Y ) instead of “don’t care” (x) for
+the remaining KSs results in higher output corruption at the
+cost of increased overhead. Thus, the designer can achieve the
+desired level of output corruption in this technique, which may
+not be possible with existing logic locking techniques.
+2) LUT-Based Tamper-Proof Memory for IDKLL: Since
+the proposed method uses multiple KSs as a valid key for
+unlocking the design, we employ LUT-based tamper-evident
+memory (instead of conventional tamper-proof memory) that
+can store all selected KSs and provide respective correct KS
+for an input set. This LUT-based memory allows fetching a
+correct KS corresponding to a specific set of input patterns.
+The implementation of this memory is based on the LUT-based
+memory as used in [17] and [18]. However, using LUT-
+based tamper-proof memory incurs more overhead compared
+to the conventional normal tamper-proof memory because it
+Authorized licensed use limited to: Amrita School of Engineering. Downloaded on August 14,2026 at 08:26:09 UTC from IEEE Xplore.  Restrictions apply. 
+364 IEEE TRANSACTIONS ON VERY LARGE SCALE INTEGRATION (VLSI) SYSTEMS, VOL. 32, NO. 2, FEBRUARY 2024
+Fig. 2. (a) LUT-based tamper-proof memory and its integration with
+IDKLL-based locked circuit. (b) Deterministic functionality of locked circuit.
+stores multiple KSs that are valid for different input sets.
+For storing m KSs, the LUT-based memory requires m×
+storage space compared to conventional tamper-proof memory.
+In conventional memory, only a single KS is stored that is
+valid for all inputs. In addition, LUT-based memory uses an
+additional multiplexer unit to extract the respective valid key
+for different input sets, which also increases the overhead.
+Further, using LUT-based tamper-proof memory may also
+introduce vulnerability or security issues. One can also use
+the wire entanglement approach to enhance security [18],
+[24]. However, overhead and security analysis of LUT-based
+temper-proof memory is out of scope in this article. Here,
+it is assumed that the LUT-based tamper-proof memory is
+implemented in a trusted facility, inaccessible to the attacker,
+and the designer activates it after fabrication [3], [9], [14], [15].
+We use LUT-based memory as one solution to store multiple
+KSs and retrieve respective KSs on applying an input. One
+can also explore other cost-effective solutions to do the same.
+Fig. 2(a) illustrates the implementation and integration of
+this LUT-based tamper-proof memory with the IDKLL-based
+locked circuit (Fig. 1).
+It can be observed from Fig. 2(a) that the correct KS
+“00” can be readily extracted from this memory by applying
+inputs {“00,” “01”} to the selection lines of the multiplexer.
+The diagram shows that the KSs “00” and “11” are stored
+multiple times in memory, potentially increasing the design
+cost. Thus, an alternative approach is to store only unique
+valid KSs, reducing the memory requirements. However, the
+designers can also intentionally introduce unused inputs or
+other internal wires to the tamper-proof memory using the
+wire entanglement technique [18] to obfuscate memory inputs
+and enhance security. Including additional elements makes
+it hard and creates a dilemma for potential attackers while
+distinguishing between genuine inputs and those added for
+obfuscation purposes.
+Furthermore, it can be observed from the locked function-
+ality mentioned in truth tables displayed in Fig. 1(b) that we
+retain some values as don’t care in the outputs ( YL). However,
+the obtained locked circuit/Boolean function always produces
+deterministic output for each key-input pattern. Therefore,
+we present Table I in Fig. 2(b), which shows a deterministic
+output for each input pattern of the locked circuit/Boolean
+function, as depicted in Fig. 1(b). The analysis of Table I
+shows that the IDKLL-based locked circuit produces a con-
+stant output of “1” for the KS “01.” While this output may be
+correct for a few inputs, it is not accurate for all input patterns.
+TABLE II
+SAT ATTACK ON IDKLL-B ASED LOCKED CIRCUIT SHOWN IN FIG. 2
+Hence, the designer may also utilize the KS “01” along with
+other KS to obtain the correct output for all inputs. However,
+in this case, no single KS can provide the correct output for
+all inputs, rendering SAT attacks impractical for the attacker.
+This is because our approach ensures that applying a DIP
+generates different outputs with two KSs even belonging to the
+valid set. This causes the SAT solver to eliminate one correct
+KS if it produces an incorrect output for that DIP. The same
+elimination process occurs with subsequent DIPs. Ultimately,
+the SAT solver either eliminates all the KSs without finding
+the correct key or ends up with a single KS that is insufficient
+to produce the correct output for all inputs.
+3) SAT Attack Prevention Using IDKLL: Table II demon-
+strates the example of SAT attack on the IDKLL-based locked
+circuit, as shown in Fig. 2. It can be observed that applying a
+DIP “01” provides correct output for the KS “00” and “01,”
+whereas it provides incorrect output for KS “10” and “11.”
+Thus, this DIP eliminates the KSs “10” and “11.” Similarly,
+in the second SAT iteration, the KS “00” provides wrong
+output for the DIP “10”; thus, it is eliminated. Similarly, the
+KS “01” is also eliminated with DIP “11” in third iteration.
+In this way, the SAT attack eliminates all the KSs, and none
+of the KS remains correct. Hence, the attacker cannot identify
+the correct key, which makes it impossible for the attacker to
+render a SAT attack on the proposed IDKLL.
+The implementation of the proposed IDKLL for a small
+circuit is presented above. However, locking a practical
+size entire design exhibiting multiple inputs and outputs,
+employing the aforementioned procedure becomes exceed-
+ingly intricate and arduous. Additionally, it may require
+substantial overhead, rendering it impractical in certain cases.
+Therefore, we introduce a cost-effective gate replacement-
+based IDKLL called GateLock for locking a design in
+Section IV-B.
+B. GateLock: Gate Replacement-Based IDKLL
+Since a digital circuit is mainly constructed with AND,
+NAND, OR, NOR, XOR, and XNOR, it can be locked by
+replacing its original gates with corresponding locked gates,
+which are locked using IDKLL. To achieve this, we first
+construct the locked circuitries of these basic gates using the
+proposed IDKLL. Further, we lock the design by replacing the
+original gates with the corresponding locked gates/circuitries.
+1) IDKLL-Based Locked Gates: The locked circuitries of
+two-input AND, NAND, OR, NOR, XOR, and XNOR gates
+are shown in Fig. 3. These locked gates are obtained by solving
+the K-Map after locking their original functionality using two
+key inputs. The truth table for obtaining the locked circuitries
+(Fig. 3) of AND, NAND, OR, NOR, XOR, and XNOR gates
+Authorized licensed use limited to: Amrita School of Engineering. Downloaded on August 14,2026 at 08:26:09 UTC from IEEE Xplore.  Restrictions apply. 
+RATHOR et al.: GateLock: INPUT-DEPENDENT KEY-BASED LOCKED GATES FOR SAT RESISTANT LOGIC LOCKING 365
+Fig. 3. Locked circuitries of two-input basic gates with two key inputs.
+These locked gates are obtained by locking the functionality of gates using
+the proposed IDKLL. The correct KSs are K1K2 = “00” and “11” for the
+inputs sets AB = {“00,” “01”} and {“10,” “11”}, respectively: (a) AND2:
+Y1 = K2 ¯A+K2 B+ ¯K 1 A ¯B; (b) NAND2: Y2 = ¯K 1 ¯A+ ¯K 1 B+K2 A ¯B; (c) OR2:
+Y3 = K2 ¯B+K2 A+ ¯K 2 ¯AB ; (d) NOR2: Y4 = ¯K 1 A+ ¯K 1 ¯B+K2 ¯AB ; (e) XOR2:
+Y5 = ¯K 1 B + K2 ¯B + ¯K 1 ¯A ¯B; and (f) XNOR2: Y6 = ¯K 1 ¯B + K2 B + ¯K 2 A ¯B.
+TABLE III
+TRUTH TABLE FOR LOCKING BASIC GATES
+using K-Map is shown in Table III. Here, Y1, Y2, Y3, Y4, Y5,
+and Y6 represent the outputs considered while locking AND,
+NAND, OR, NOR, XOR, and XNOR gates, respectively.
+We lock the functionality of these gates by dividing the
+input combinations into two sets XS 1 = {“00,” “01”} and
+XS2 = {“10,” “11”}. A gate provides correct output for
+XS1 and XS 2 by applying the KSs KS 1 = “00” and KS 2
+= “11,” respectively. Applying KS 1 and KS 2 for the other
+inputs provides incorrect output. We assume that “don’t care
+output values” for all the input combinations for the other KSs
+(“01” and “10”) to get optimized locked circuitries. However,
+it is analyzed from the K-Map solver that if we keep don’t
+care output for all inputs, the locked functions of XOR and
+XNOR gates do not depend on all inputs, i.e., K1, K2, A, and
+B. Hence, we set Y5 and Y6 as “1”/“0” and “0”/“1” for the
+key and input combinations “1000” and “1010” to ensure the
+dependence of output on all the inputs. The correct output for
+all input sets can be achieved only when their respective valid
+KSs are applied.
+Though we used KS 1 = “00” and KS 2 = “11” as valid
+KSs for the input sets XS 1 and XS 2, respectively, we also
+tried different combinations of KSs while developing the
+above IDKLL-based gates. During this study, it is observed
+that we can also use other KSs and/or other input sets to
+obtain such locked circuitries. For example, we can obtain
+TABLE IV
+TRUTH TABLE OF LOCKED BASIC GATES/CIRCUITRIES
+the similar IDKLL-based locked AND gate functionality (i.e.,
+Y1 = K2 · A + K2 · B + K1 · A · B) can also be developed
+using KS 1 = “01” and KS 2 = “10” as valid KSs for the
+input set “00,” “01” and “10,” “11,” respectively. It can be
+observed that both the expressions of locked AND gate exhibit
+the same number of literals, which shows that using different
+KSs requires approximately the same cost. Since the attacker is
+unaware of which KSs are used as a valid key, it will introduce
+nondeterminism and increase search space, which will make
+it harder for the attacker to know the correct respective locked
+circuitries or KSs. On the other hand, using uniform keys may
+introduce vulnerability, and it may help the attacker in finding
+the correct respective locked circuitries and their valid KSs.
+Since we use don’t care (x) in the outputs for the KSs
+“01” and “10,” the obtained locked gates may provide cor-
+rect output on applying a single KS for all patterns due to
+deterministic logic. Therefore, the designer has to verify it
+while designing locked gates using don’t care. We have also
+verified and ensured that these locked circuitries do not provide
+correct output with a single KS for all inputs. However,
+this verification time can be computationally expensive if it
+is required to verify entire/large circuit for all input-output
+instances. Since the proposed method locks the entire circuit
+by replacing its original gates with the IDKLL-based locked
+gates, it is required to verify only IDKLL-based gates before
+replacement. Verifying all locked gates individually for all
+input-output instances is a one-time process, and it is not
+computationally expensive for a designer. The truth table for
+all the proposed locked gates (Fig. 3) with deterministic output
+is shown in Table IV. It can be observed from Table IV that
+there is no such single KS that can provide the correct output
+for all inputs. The proposed locked gates only provide correct
+output for all inputs when their respective correct KS (KS 1 or
+KS2) is applied.
+2) Locking a Design Using IDKLL-Based Locked Gates:
+The designer can lock the design by judiciously replacing
+the existing design gates with their respective IDKLL-based
+locked gates. In this article, we randomly select different
+design gates to lock the functionality of a large design using
+the proposed IDKLL. Further, the selected gates are replaced
+with their corresponding proposed locked circuitries/gates. The
+example of locking a sample circuit by replacing an OR gate
+(G3) with a proposed IDKLL-based locked OR gate is shown
+in Fig. 4.
+Authorized licensed use limited to: Amrita School of Engineering. Downloaded on August 14,2026 at 08:26:09 UTC from IEEE Xplore.  Restrictions apply. 
+366 IEEE TRANSACTIONS ON VERY LARGE SCALE INTEGRATION (VLSI) SYSTEMS, VOL. 32, NO. 2, FEBRUARY 2024
+Fig. 4. Locking an example circuit using the proposed GateLock method:
+(a) original circuit and (b) locked circuit after replacing a gate G3 with its
+IDKLL-based locked OR gate.
+The selection of gates for locking the design can be either
+random or strategic. Random selection may introduce some
+levels of unpredictability during the locking process, but it
+may not achieve the desired output corruption. On the other
+hand, a strategic replacement of gates can lead to a higher
+degree of output corruption. For instance, selecting gates with
+the highest fault impact, as described in [15], can greatly
+enhance output corruptibility. The designer can also combine
+both approaches to achieve a higher level of security for the
+locked design.
+Further, the proposed method does not use a specific struc-
+ture of locked gates as used in exiting approaches [15], [16].
+The proposed locked gates/circuitries look like another design
+circuit. Thus, it would be very difficult to correctly identify the
+replaced/locked circuitry in the whole design. However, it may
+be possible for a motivated attacker to identify an individual
+structure of a locked gate in the design, resynthesizing a
+locked design (i.e., after replacement) as done in previous
+methods [10], [18], [24], [31], [38] will make it hard for the
+attacker to identify locked structures correctly. Further, due to
+interference of the output of the locked gates in the locked
+design, it may not be feasible for the attacker to know the
+output of a locked structure individually by applying input
+patterns [10], [13], [46]. Deciphering a locked structure in a
+locked design will be very hard for a motivated attacker. This
+article presents the locked gates for standard logic gates. One
+can also generate the locked circuitries for the other small
+logics/circuitries using IDKLL. Additionally, the designer can
+lock the design by replacing the small circuitries with their
+corresponding locked circuitries. This will make it hard for the
+attacker to distinguish which parts of the circuit are replaced
+with which locked circuits. The quantitative security analysis
+of our method is presented in Section IV-C.
+C. Security Analysis of the Proposed Method
+This section first presents the analysis of the proposed
+method against SAT and brute-force attacks followed by other
+attacks such as key-sensitization, removal, App-SAT, double
+DIP, Bypass, SAT-based Signature, and Bit-flipping.
+1) Threat Model or Information Available to Attacker: We
+consider the same threat model as considered in the previous
+logic locking methods [32], [34], where the attacker may
+reside in an untrusted foundry, or he/she may be the end
+user who has the capability and EDA tools to extract the gate
+level netlist from the fabricated chip. Therefore, the attacker
+can have access to: 1) a locked gate-level netlist and 2) an
+activated chip bought from the open market. The attacker tries
+to infer the circuit functionality or secret key to unlock the
+design using the above resources. Since the designer is the
+defender who activates the chip and only knows the secret key
+(key/input-set mapping), it is assumed that LUT-based tamper-
+proof memory is inaccessible to the attacker and the attacker
+is unaware of the number of KSs, which are their specific
+values and their mapping to internal inputs of the circuit, i.e.,
+key/input-set mapping. It means that the attacker will also be
+unaware of the number of inputs associated with each valid
+key set.
+2) Analysis Against SAT and Brute Force: Since the SAT
+attack cannot decipher the correct key from the IDKLL-based
+locked circuit, the attacker has to employ a brute-force attack
+to identify the valid key. Hence, we conduct a quantitative
+security analysis of the proposed method against the brute-
+force attack. If a design containing n primary inputs is locked
+using conventional logic locking methods with k key inputs
+(k-bit), the attacker would need to employ either exhaustive
+KSs or brute-force attempts to decipher the design function-
+ality [10], [15], [47]. If total brute-force attempts are denoted
+with b, then b can be expressed as
+b = 2k. (1)
+Using SAT-resistant methods such as Anti-SAT [23],
+[24] compels the attacker to make a minimum of λ
+attempts/iterations to extract the correct key. The value ofλ for
+a k-bit key can be represented by the following equation [3]:
+λ = 2k/2. (2)
+On the other side, if we select m KSs from the total of
+b to lock the design using the proposed GateLock method,
+then the secret key will be represented as the knowledge
+of selected m KSs and their mapping to input-sets (which
+KS corresponds to an input set). To know this secret key,
+the attacker would require two things: 1) knowledge of the
+corresponding output for each KS to get the possible correct
+KSs and 2) correct mapping of valid KSs to input sets
+(i.e., correct combinations of KS and input). The number of
+attempts required to determine the output of each KS would be
+equivalent to the number of brute-force attempts, i.e., b = 2k,
+as shown in (1). As the attacker is unaware of the number of
+KSs (value of M), which specific KSs constitute a valid key
+set, and what is their mapping with the input sets? Hence, the
+attacker must apply all possible permutations of the b KSs to
+identify the valid set of KSs and their mapping (combinations
+of sequences and inputs) to input sets. If we denote the total
+number of permuted combinations for the b KSs as PC, it can
+be represented as follows :
+PC = b P1 + b P2 + b P3 + · · · +b Pb. (3)
+Equation (3) can also be expressed as follows :
+PC = b!
+b−1∑
+r =1
+1
+(r )! . (4)
+Now, the total number of brute-force attempts required to
+determine the correct KSs and their mapping with the input
+Authorized licensed use limited to: Amrita School of Engineering. Downloaded on August 14,2026 at 08:26:09 UTC from IEEE Xplore.  Restrictions apply. 
+RATHOR et al.: GateLock: INPUT-DEPENDENT KEY-BASED LOCKED GATES FOR SAT RESISTANT LOGIC LOCKING 367
+sets will be equivalent to PC. However, the validity/correctness
+of each permuted combination [mentioned in (4)] is also
+required to know the output of each KS. Here, the validity
+denotes whether a permuted combination can provide the
+correct output for all patterns or not. In the worst case, all
+permuted combinations need to be checked. The number of
+iterations required for the knowing output of each KS is
+b = 2k. Hence, total attempts will be calculated by adding
+b and PC as follows :
+Total_Attempts = b + PC. (5)
+Substituting the values of b and PC from above, then
+Total_Attempts = 2k + (2k)!
+2k −1∑
+r =1
+1
+(r )! . (6)
+Now, it can be easily observed from (1) and (2) that our
+method significantly increases the number of attempts required
+to reveal the secret key than previous techniques. The increase
+in the number of brute-force attempts can be calculated by
+subtracting (1) from (6), as illustrated in the following :
+Increased_Attempts = (2k)!
+2k −1∑
+r =1
+1
+(r )! . (7)
+Besides the above, it is also possible that the attacker may
+reframe the problem solved by SAT-based algorithm by learn-
+ing the multiple KSs and their associated input sets. In this
+case, the algorithm would require learning all combinations
+of KSs and inputs. Further, designing SAT algorithm that
+learns these combinations will not be applicable to our method
+as the attacker is unaware of which valid KS is correct for
+which input. Hence, the attacker has to employ all permuted
+combinations as mentioned in (4) and (6). For a practical
+size circuit, b will be sufficiently large; thus, this cannot be
+removed from the analysis. In conclusion, it is evident from the
+above that our method effectively prevents SAT-based attacks
+and substantially augments the required number of brute-force
+attempts compared to previous logic locking methods.
+3) Analysis Against Other Attacks: The proposed GateLock
+method not only prevents the SAT attacks, but also effec-
+tively mitigates other attacks such as key-sensitization [10],
+removal [25], [26], App-SAT [27], double DIP [35],
+Bypass [28], Bit-flipping [37], and SAT-based Signature
+(SigAttack) [36]. The key-sensitization attack determines the
+secret key by propagating the key values one by one at output.
+However, it can be applied only when the effect of one key
+input does not interfere with another key input. In the proposed
+GateLock methods, every IDKLL-based locked gate exhibits
+two interfering key inputs. Due to this interference, the attacker
+cannot sensitize and propagate the key values at the output
+using a key-sensitization attack. In addition, there are differ-
+ent valid KSs for different inputs; therefore, sensitizing and
+propagating one key value for the applied input cannot be
+correct for the other inputs. Hence, the sensitization cannot be
+applied to the proposed GateLock method.
+Besides the sensitization, the removal and Bit-flipping
+attacks can also not be applied to the proposed method.
+The removal attack identifies and removes the inserted
+SAT-resistant block from the locked design using structural
+and signal probability skewed (SPS) analysis. In contrast, the
+Bit-flipping attacks attempt to separate the key inputs of the
+inserted point function from the key inputs of the primitive
+and conventional logic locking and then apply the conventional
+SAT attack to determine the correct key. The application of
+both these attacks is based on the specific structure of the
+inserted SAT resistance block and the conventional SAT attack.
+Since the proposed IDKLL-based gates are SAT resistant, they
+do not follow any specific structure and do not exhibit SPS
+values different from the other nets of the original circuits.
+Further, we used our gates to replace the existing original
+circuitry; therefore, it will approximately be impossible for
+the attacker to know the replaced circuitry and remove the
+proposed gates from the locked design. Hence, the removal
+and Bit-flipping attacks cannot be applied to the proposed
+GateLock.
+The proposed GateLock can also effectively mitigate the
+other variants of SAT attack, such as App-SAT, double-DIP,
+and Bypass. All these attacks exploit the properties of: 1)
+inserted point function block and 2) low output corruptibility
+or error rate of the previous SAT-resistant methods. Similar to
+these attacks, Signature-based SAT attack (SigAttack) is also
+applicable in point function-based methods like Anti-SAT [24],
+SARLock [22], and G-Anti-SAT [42]. SigAttack determines
+the key-revealing signature of the locked circuits and then uses
+them to decipher the key. The proposed method is not based
+on the point function and can easily provide desirable or high
+output corruptibility. Further, the replacement of original gates
+with IDKLL-based locked gates does not leave any signature
+for the attacker. Therefore, these attacks cannot be applied
+to the proposed method. Further, using different valid KSs for
+different input sets makes the SAT attack and its above variants
+impossible on the proposed GateLock method.
+The experimental evaluation of the proposed GateLock
+method is presented in this section.
+V. E XPERIMENTAL RESULTS AND DISCUSSION
+This section presents the simulation setup, results, and a
+comparative analysis of our GateLock method.
+A. Experimental Setup
+The proposed GateLock method is implemented by embed-
+ding the varying number of keys (i.e., 16, 32, 64, and 128)
+in the ISCAS and ITC benchmark circuits. The security of
+our GateLock is evaluated by performing SAT attack [20] on
+the locked benchmarks (i.e., Prop_16K, Prop_32K, Prop_64K,
+and Porp_128K). Further area, power, and delay of Gate-
+Lock are extracted using Cadence RTL compiler with 45-nm
+Nangate Open Cell Library [48] and compared with the
+well-known previously proposed methods, namely, ASB [23],
+TTLock [29], SFLL [30], CAS-Lock [31], and SAS [32].
+B. SAT Attack Results and Discussion
+The security of the proposed GateLock is evaluated against
+SAT attack by applying SAT attack [20] on ISCAS and ITC
+benchmarks locked using GateLock. As a result, we found that
+Authorized licensed use limited to: Amrita School of Engineering. Downloaded on August 14,2026 at 08:26:09 UTC from IEEE Xplore.  Restrictions apply. 
+368 IEEE TRANSACTIONS ON VERY LARGE SCALE INTEGRATION (VLSI) SYSTEMS, VOL. 32, NO. 2, FEBRUARY 2024
+Fig. 5. Screenshots of the demonstration of SAT attack on the benchmarks
+locked using the proposed GateLock method: (a) SAT attack results on c7552
+locked circuit with 16 keys; (b) SAT attack results on c880 locked circuit with
+16 keys; and (c) SAT attack results on c7552 locked circuit with 32 keys.
+TABLE V
+SAMPLE RESULTS OF SAT ATTACK DEMONSTRATION ON BENCHMARKS
+LOCKED USING THE PROPOSED GATELOCK METHOD
+the SAT attack cannot extract the correct key from any of the
+locked benchmark circuits. It completely failed to identify the
+correct KSs even with applying the partial-break algorithm
+along with fault analysis [15]. The SAT attack provides the
+“UNSAT Model” as output and returns the key as “xxxxx..x,”
+as shown in Fig. 5.
+It can be observed from Fig. 5 that the application of
+SAT attack on locked c880 and c7552 benchmark provides
+“UNSAT Model,” which means it fails to determine the correct
+key. Besides the above, we have also tested other locked
+benchmarks for SAT attacks; in all the cases, SAT attack
+returns the “UNSAT Model” as output. The sample SAT attack
+results of the proposed GateLock are shown in Table V. The
+fourth and seventh columns of Table V represent the output
+of SAT solver, whether the key is found or not (i.e., UNSAT
+Model). Further, it is also analyzed that the SAT attack never
+identifies the correct key in the proposed GateLock method,
+even locking with any number of keys. This is because of
+using multiple KSs as a valid key.
+On the other hand, due to the use of a single KS as a correct
+key in ASB, CAS-Lock, and other SAT-resistant methods, the
+SAT attack runs until the worst-case time and then returns
+TABLE VI
+COMPARISON OF #SAT I TERATIONS (k = 2 ∗ n KEYS AND m = 8)
+AND #BRUTE -FORCE ATTEMPTS IN EXISTING AND PROPOSED
+METHODS FOR VARYING KEY SIZE . m DENOTES
+THE SELECTED CRITICAL INPUTS
+the correct key. In most existing methods, the SAT attack
+retrieves the correct key in an average 2 k iterations if the
+design is locked with 2k keys. However, the time and #SAT
+iterations in our GateLock method are significantly low due
+to the unsuccessful termination of SAT attack. Therefore, the
+attacker has to employ a brute-force attack only to decipher
+the correct key. The comparison of brute-force attempts and
+SAT iterations required by proposed and existing methods is
+shown in Table VI.
+It can be observed from VI that the number of brute-force
+attempts is significantly high in our method compared to
+the SAT iterations required in existing methods. Suppose a
+SAT iteration and one attempt require the same time. In that
+case, the attacker needs a significantly long time to decipher
+the correct key in GateLock over all the existing techniques
+for the same number of keys. For k = 6, the SARLock
+and TTLock require 64 iterations, and the ASB, CAS, and
+SAS require only eight SAT iterations, whereas the GateLock
+requires 2.18E+89 attempts, which is significantly higher than
+the existing methods. Further, we also analyze the security
+of the proposed GateLock method against other SAT variants
+such as App-SAT, removal, and IFS. It is almost impossible
+to defeat the proposed GateLock method with these attacks
+because our method is not based on a single-point function
+and can provide the desired output corruptibility. The proposed
+GateLock method provides an effective solution to mitigate all
+such attacks with less overhead. The overhead analysis of the
+proposed GateLock method is presented in Section V-C.
+C. Overhead Results
+We analyze the implementation overhead of our GateLock
+method while embedding varying key sizes (in bits), i.e., 16,
+32, 64, and 128 in different ISCAS and ITC benchmarks. The
+original and locked benchmark circuits are synthesized using
+the Cadence RTL compiler, and different design metrics are
+extracted. It is observed from the results that the proposed
+GateLock requires a large overhead on small benchmarks
+(ISCAS-85), even locking with a small key size, whereas it
+requires significantly low area, power, and delay for locking
+large benchmarks, even with large key sizes. The results for
+locking large-size ISCAS-89 and ITC benchmarks using the
+GateLock method are shown in Table VII. It is clear from
+the last row of Table VII that the proposed GateLock method
+on average requires area and power delay as 14 458 µm2,
+889 357 nW, and 16 491 ps, respectively, while locking a
+Authorized licensed use limited to: Amrita School of Engineering. Downloaded on August 14,2026 at 08:26:09 UTC from IEEE Xplore.  Restrictions apply. 
+RATHOR et al.: GateLock: INPUT-DEPENDENT KEY-BASED LOCKED GATES FOR SAT RESISTANT LOGIC LOCKING 369
+TABLE VII
+DESIGN METRICS OF THE PROPOSED GATELOCK METHOD WHILE EMBEDDING VARYING
+NUMBER OF KEYS IN LARGE ISCAS AND ITC B ENCHMARKS
+TABLE VIII
+COMPARISON OF AVERAGE AREA , POWER , AND DELAY REQUIRED
+BY THE PROPOSED GATELOCK AND EXISTING METHODS
+design using 128-bit key. It can also be observed that the
+average of area, power, and delay values are only slightly
+increased while increasing the key size from 32 to 64 and
+then 128. Even in some cases, values are also decreased as
+mentioned with bold. It means our GateLock method will
+also not require high implementation cost, even locking a
+design with a more significant size key, i.e., K = 256 or K =
+512. The comparison of the proposed GateLock method with
+well-known existing methods is presented in Section V-D.
+D. Comparisons
+We implement the existing well-known SAT-resistant logic
+locking methods, i.e., ASB [23], CAS [31], and SAS [32].
+The design metrics of the proposed method are compared
+with these methods. The comparison of average area, power,
+and delay required by the proposed GateLock and existing
+ASB, CAS, and SAS methods while inserting varying keys in
+large ISCAS-89 and ITC benchmark circuits is presented in
+Table VIII. It can be observed from Table VIII that the ASB
+requires low average area, power, and delay compared to CAS
+and SAS methods. Though the SAS method requires high
+implementation cost, it provides high security against SAT
+attacks over the ASB and CAS insertion-based methods. The
+ASB, CAS, and SAS methods are implemented without any
+obfuscation; otherwise, the required implementation cost will
+be further increased in these methods. Further, these methods
+may be vulnerable to removal or structural analysis attacks if
+implemented without obfuscation [26], [34]. At the same time,
+our method requires very low implementation costs compared
+to all these methods for varying key sizes.
+The comparison of the required average overhead (%) of
+GateLock and ASB, CAS, and SAS methods is presented in
+Fig. 6. It is clear from Fig. 6 that the overhead for CAS and
+SAS methods is approximately the same, but it is slightly more
+than the overhead of ASB. The proposed method requires
+significantly low overhead over all the existing methods for
+Fig. 6. Comparison of average overhead (%) required by the proposed and
+existing methods for embedding K = 16, K = 32, and K = 128 keys in the
+large ISCAS-89 and ITC benchmarks.
+all the mentioned key sizes. For embedding 128 keys in the
+benchmarks, the SAS requires 3.5%, 3.75%, and 28% of area,
+power, and delay overhead, whereas GateLock requires only
+1.43%, 1.08%, and 3.6% of area, power, and delay overhead
+which is 59%, 71%, and 87% less, respectively.
+Besides the above, we also compare the implementation
+cost of the proposed GateLock method with TTLock [29]
+while embedding 32- and 64-bit keys in large ISAS-89
+benchmark circuits (s35932, s38417, and s38584). On average,
+the TTLock requires 2.5%, 3.4%, and 0.7%, whereas the
+proposed GateLock requires 0.4%, −0.9%, and 8.1% of area,
+power, and delay overhead, respectively. However, the delay
+overhead in our method is higher than the TTLock because
+of the large delay overhead in the s35932 benchmark. For
+the average of s38417 and s38584 circuits, the GateLock
+method requires a significantly lower delay than the TTLock.
+It is reported that the SFLL is the extension of TTLock
+and provides high security over TTLock but requires more
+overhead over the TTLock, CAS, and SAS [30], [31], [32].
+Since it is analyzed in the above discussion that GateLock
+Authorized licensed use limited to: Amrita School of Engineering. Downloaded on August 14,2026 at 08:26:09 UTC from IEEE Xplore.  Restrictions apply. 
+370 IEEE TRANSACTIONS ON VERY LARGE SCALE INTEGRATION (VLSI) SYSTEMS, VOL. 32, NO. 2, FEBRUARY 2024
+requires low overhead over all these methods, our method
+will also require lower overhead than the SFLL method for
+the same size key. In addition, it is also observed in the
+literature that other recently developed SAT-resistant methods,
+i.e., CORALL [40], DisORC [41], G-Anti-SAT [42], and
+SKG-Lock+ [43] provide better security compared to the
+SFLL, CAS, and SAS methods, but they also incur slightly
+increased overhead. Most of these methods incur around 10%
+area overhead in the average case with the same or less key
+size [43]. On the other hand, our method requires less than 4%
+area overhead with a 128-bit key size. Hence, the proposed
+method will also require low overhead over these methods.
+The above comparison is presented for the same key size,
+but our method achieves 2 k× higher security [see (7)] with
+the same size key over the ASB, CAS, and SAS methods.
+It means our method can provide the same security only using
+half key size compared to ASB, CAS, and SAS. In this case,
+the required overhead of GateLock will be reduced further
+compared to existing methods. For example, the CAS/SAS
+methods require 3.1%/3.5%, 4.2%/3.8%, and 31.3%/28.0% of
+area, power, and delay overhead to achieve 2 64 SAT iterations,
+whereas GateLock achieves the same security (2 64) with only
+0.64%, −1.06%, and 0.52% overhead, respectively. Hence, our
+GateLock method provides high security against SAT-based
+attacks while reducing design overhead significantly.
+VI. C ONCLUSION
+This article proposes a novel SAT-resistant logic locking
+method called GateLock that effectively prevents SAT-based
+attacks. The GateLock method is based on the concept of
+IDKLL, where multiple (instead of a single) KSs are utilized
+as the correct key to lock/unlock the design functionality for
+all inputs and mitigate the SAT attack completely. In our
+method, we proposed different IDKLL-based locked gates,
+which are used to lock the design functionality by randomly
+replacing the respective original design gates. Further, the
+security analysis shows that our GateLock prevents SAT
+attacks and tremendously increases the brute-force attempts
+over the existing techniques. The experimental evaluation of
+the proposed GateLock on ISCAS and ITC benchmark circuits
+shows that our method prevents the SAT attack completely
+while requiring only 1.43%, 1.08%, and 3.6% of area, power,
+and delay overhead for embedding 128 keys.
+This article uses LUT-based tamper-proof that requires a
+slightly higher implementation cost than the normal memory;
+thus, it may increase the implementation cost of the proposed
+GateLock method. Therefore, our future work will explore the
+cost-effective way to store correct KSs and provide an efficient
+implementation of the proposed method.
+REFERENCES
+[1] M. Rostami, F. Koushanfar, and R. Karri, “A primer on hardware
+security: Models, methods, and metrics,” Proc. IEEE, vol. 102, no. 8,
+pp. 1283–1295, Aug. 2014.
+[2] S. Bhunia, M. S. Hsiao, M. Banga, and S. Narasimhan, “Hardware trojan
+attacks: Threat analysis and countermeasures,” Proc. IEEE , vol. 102,
+no. 8, pp. 1229–1247, Aug. 2014.
+[3] K. Xiao, D. Forte, Y . Jin, R. Karri, S. Bhunia, and M. Tehranipoor,
+“Hardware trojans: Lessons learned after one decade of research,” ACM
+Trans. Design Autom. Electron. Syst., vol. 22, no. 1, pp. 1–23, Jan. 2017.
+[4] International Chamber of Commerce. (2015). Impacts of Counterfeiting
+and Piracy to Reach U.S. $1.7 Trillion by 2015 . [Online]. Available:
+https://iccwbo.org/news-publications/policies-reports/economic-impacts-
+counterfeiting-piracy-report-prepared-bascap-inta/
+[5] SEMI. (2008). Innovation is at Risk as Semiconductor Equipment
+and Materials Industry Loses up to $4 Billion Annually Due to IP
+Infringement. [Online]. Available: www.semi.org/en/Press/P043775
+[6] H. Salmani, M. Tehranipoor, and J. Plusquellic, “A novel technique
+for improving hardware trojan detection and reducing trojan activation
+time,” IEEE Trans. Very Large Scale Integr. (VLSI) Syst., vol. 20, no. 1,
+pp. 112–125, Jan. 2012.
+[7] V . S. Rathor, B. Garg, and G. K. Sharma, “A novel low complexity logic
+encryption technique for design-for-trust,” IEEE Trans. Emerg. Topics
+Comput., vol. 8, no. 3, pp. 688–699, Jul. 2020.
+[8] J. A. Roy, F. Koushanfar, and I. L. Markov, “Ending piracy of integrated
+circuits,” Computer, vol. 43, no. 10, pp. 30–38, Oct. 2010.
+[9] J. Rajendran, Y . Pino, O. Sinanoglu, and R. Karri, “Logic encryption:
+A fault analysis perspective,” in Proc. Design, Autom. Test Eur. Conf.
+Exhib. (DATE), Mar. 2012, pp. 953–958.
+[10] M. Yasin, J. J. Rajendran, O. Sinanoglu, and R. Karri, “On improving
+the security of logic locking,” IEEE Trans. Comput.-Aided Design Integr.
+Circuits Syst., vol. 35, no. 9, pp. 1411–1424, Sep. 2016.
+[11] K. Juretus and I. Savidis, “Reducing logic encryption overhead through
+gate level key insertion,” inProc. IEEE Int. Symp. Circuits Syst. (ISCAS),
+May 2016, pp. 1714–1717.
+[12] R. P. Cocchi, J. P. Baukus, L. W. Chow, and B. J. Wang, “Circuit
+camouflage integration for hardware IP protection,” in Proc. 51st
+ACM/EDAC/IEEE Design Autom. Conf. (DAC) , Jun. 2014, pp. 1–5.
+[13] V . S. Rathor, B. Garg, and G. K. Sharma, “New light weight threshold
+voltage defined camouflaged gates for trustworthy designs,” J. Electron.
+Test., vol. 33, no. 5, pp. 657–668, Oct. 2017.
+[14] S. Dupuis, P.-S. Ba, G. Di Natale, M.-L. Flottes, and B. Rouzeyre,
+“A novel hardware logic encryption technique for thwarting illegal
+overproduction and hardware trojans,” in Proc. IEEE 20th Int. On-Line
+Test. Symp. (IOLTS), Jul. 2014, pp. 49–54.
+[15] J. Rajendran et al., “Fault analysis-based logic encryption,” IEEE Trans.
+Comput., vol. 64, no. 2, pp. 410–424, Feb. 2015.
+[16] K. Juretus and I. Savidis, “Reduced overhead gate level logic encryp-
+tion,” in Proc. Int. Great Lakes Symp. VLSI (GLSVLSI) , May 2016,
+pp. 15–20.
+[17] B. Liu and B. Wang, “Embedded reconfigurable logic for ASIC design
+obfuscation against supply chain attacks,” in Proc. Design, Autom. Test
+Eur. Conf. Exhib. (DATE), Mar. 2014, pp. 1–6.
+[18] S. Khaleghi, K. Da Zhao, and W. Rao, “IC piracy prevention via design
+withholding and entanglement,” in Proc. 20th Asia South Pacific Design
+Autom. Conf., Jan. 2015, pp. 821–826.
+[19] V . S. Rathor and G. K. Sharma, “A lightweight robust logic locking
+technique to thwart sensitization and cone-based attacks,” IEEE Trans.
+Emerg. Topics Comput., vol. 9, no. 2, pp. 811–822, Apr. 2021.
+[20] P. Subramanyan, S. Ray, and S. Malik, “Evaluating the security of logic
+encryption algorithms,” in Proc. IEEE Int. Symp. Hardw. Oriented Secur.
+Trust (HOST), May 2015, pp. 137–143.
+[21] M. E. Massad, S. Garg, and M. Tripunitara, “Integrated circuit (IC)
+decamouflaging: Reverse engineering camouflaged ICs within minutes,”
+in Proc. Netw. Distrib. Syst. Secur. Symp. , 2015, pp. 1–14.
+[22] M. Yasin, B. Mazumdar, J. J. V . Rajendran, and O. Sinanoglu, “SAR-
+Lock: SAT attack resistant logic locking,” in Proc. IEEE Int. Symp.
+Hardw. Oriented Secur. Trust (HOST), May 2016, pp. 236–241.
+[23] Y . Xie and A. Srivastava, “Mitigating SAT attack on logic locking,” in
+Proc. Int. Conf. Cryptograph. Hardw. Embedded Syst. Cham, Switzer-
+land: Springer, 2016, pp. 127–146.
+[24] Y . Xie and A. Srivastava, “Anti-SAT: Mitigating SAT attack on logic
+locking,” IEEE Trans. Comput.-Aided Design Integr. Circuits Syst. ,
+vol. 38, no. 2, pp. 199–207, Feb. 2019.
+[25] M. Yasin, B. Mazumdar, O. Sinanoglu, and J. Rajendran, “Security
+analysis of anti-SAT,” in Proc. 22nd Asia South Pacific Design Autom.
+Conf. (ASP-DAC), Jan. 2017, pp. 342–347.
+[26] M. Yasin, B. Mazumdar, O. Sinanoglu, and J. Rajendran, “Removal
+attacks on logic locking and camouflaging techniques,” IEEE
+Trans. Emerg. Topics Comput. , vol. 8, no. 2, pp. 517–532,
+Apr. 2020.
+[27] K. Shamsi, M. Li, T. Meade, Z. Zhao, D. Z. Pan, and Y . Jin,
+“AppSAT: Approximately deobfuscating integrated circuits,” in Proc.
+IEEE Int. Symp. Hardw. Oriented Secur. Trust (HOST) , May 2017,
+pp. 95–100.
+Authorized licensed use limited to: Amrita School of Engineering. Downloaded on August 14,2026 at 08:26:09 UTC from IEEE Xplore.  Restrictions apply. 
+RATHOR et al.: GateLock: INPUT-DEPENDENT KEY-BASED LOCKED GATES FOR SAT RESISTANT LOGIC LOCKING 371
+[28] X. Xu, B. Shakya, M. M. Tehranipoor, and D. Forte, “Novel bypass
+attack and BDD-based tradeoff analysis against all known logic locking
+attacks,” in Proc. Int. Conf. Cryptograph. Hardw. Embedded Syst., 2017,
+pp. 189–210.
+[29] M. Yasin, A. Sengupta, B. C. Schafer, Y . Makris, O. Sinanoglu, and
+J. Rajendran, “What to lock: Functional and parametric locking,” in
+Proc. Great Lakes Symp. (VLSI) , May 2017, pp. 351–356.
+[30] M. Yasin, A. Sengupta, M. T. Nabeel, M. Ashraf, J. Rajendran, and
+O. Sinanoglu, “Provably-secure logic locking: From theory to practice,”
+in Proc. ACM SIGSAC Conf. Comput. Commun. Secur. , Oct. 2017,
+pp. 1601–1618.
+[31] B. Shakya, X. Xu, M. Tehranipoor, and D. Forte, “CAS-lock: A security-
+corruptibility trade-off resilient logic locking scheme,” IACR Trans.
+Cryptograph. Hardw. Embedded Syst. , pp. 175–202, Nov. 2019.
+[32] Y . Liu, M. Zuzak, Y . Xie, A. Chakraborty, and A. Srivastava, “Strong
+anti-SAT: Secure and effective logic locking,” in Proc. 21st Int. Symp.
+Quality Electron. Design (ISQED) , Mar. 2020, pp. 199–205.
+[33] D. Sirone and P. Subramanyan, “Functional analysis attacks on
+logic locking,” IEEE Trans. Inf. Forensics Security , vol. 15,
+pp. 2514–2527, 2020.
+[34] A. Sengupta, N. Limaye, and O. Sinanoglu, “Breaking CAS-lock and
+its variants by exploiting structural traces,” IACR Trans. Cryptograph.
+Hardw. Embedded Syst., vol. 2021, pp. 418–440, Jul. 2021.
+[35] Y . Shen and H. Zhou, “Double DIP: Re-evaluating security of logic
+encryption algorithms,” in Proc. Great Lakes Symp. (VLSI) , May 2017,
+pp. 179–184.
+[36] Y . Shen, Y . Li, S. Kong, A. Rezaei, and H. Zhou, “SigAttack: New high-
+level SAT-based attack on logic encryptions,” in Proc. Design, Autom.
+Test Eur. Conf. Exhib. (DATE), Mar. 2019, pp. 940–943.
+[37] Y . Shen, A. Rezaei, and H. Zhou, “SAT-based bit-flipping attack on logic
+encryptions,” in Proc. Design, Autom. Test Eur. Conf. Exhib. (DATE) ,
+Mar. 2018, pp. 629–632.
+[38] V . S. Rathor, B. Garg, and G. K. Sharma, “New lightweight anti-
+SAT block design and obfuscation technique to thwart removal attack,”
+Integration, vol. 75, pp. 178–188, Nov. 2020.
+[39] F. Yang, M. Tang, and O. Sinanoglu, “Stripped functionality logic lock-
+ing with Hamming distance-based restore unit (SFLL-hd)—Unlocked,”
+IEEE Trans. Inf. Forensics Security , vol. 14, no. 10, pp. 2778–2786,
+Oct. 2019.
+[40] K. Juretus and I. Savidis, “Increased output corruption and structural
+attack resilience for SAT attack secure logic locking,” IEEE Trans.
+Comput.-Aided Design Integr. Circuits Syst. , vol. 40, no. 1, pp. 38–51,
+Jan. 2021.
+[41] N. Limaye, E. Kalligeros, N. Karousos, I. G. Karybali, and O. Sinanoglu,
+“Thwarting all logic locking attacks: Dishonest Oracle with truly random
+logic locking,” IEEE Trans. Comput.-Aided Design Integr. Circuits Syst.,
+vol. 40, no. 9, pp. 1740–1753, Sep. 2021.
+[42] J. Zhou and X. Zhang, “Generalized SAT-attack-resistant logic locking,”
+IEEE Trans. Inf. Forensics Security , vol. 16, pp. 2581–2592, 2021.
+[43] Q.-L. Nguyen, S. Dupuis, M.-L. Flottes, and B. Rouzeyre, “SKG-Lock+:
+A provably secure logic locking SchemeCreating significant output
+corruption,” Electronics, vol. 11, no. 23, p. 3906, Nov. 2022.
+[44] N. Limaye, S. Patnaik, and O. Sinanoglu, “Valkyrie: Vulnerability
+assessment tool and attack for provably-secure logic locking techniques,”
+IEEE Trans. Inf. Forensics Security , vol. 17, pp. 744–759, 2022.
+[45] S. Patnaik, N. Limaye, and O. Sinanoglu, “Hide and seek: Seeking
+the (Un)-hidden key in provably-secure logic locking techniques,” IEEE
+Trans. Inf. Forensics Security, vol. 17, pp. 3290–3305, 2022.
+[46] J. Rajendran, M. Sam, O. Sinanoglu, and R. Karri, “Security analysis of
+integrated circuit camouflaging,” in Proc. ACM SIGSAC Conf. Comput.
+Commun. Secur. (CCS), 2013, pp. 709–720.
+[47] R. Karmakar, N. Prasad, S. Chattopadhyay, R. Kapur, and I. Sengupta,
+“A new logic encryption strategy ensuring key interdependency,” inProc.
+30th Int. Conf. VLSI Design 16th Int. Conf. Embedded Syst. (VLSID) ,
+Jan. 2017, pp. 429–434.
+[48] (2011). Nangate Freepdk45 Open Cell Library . Nangate Inc. [Online].
+Available: http://www.nangate.com/?pageid=2325/
+Vijaypal Singh Rathor (Member, IEEE) has been
+working as an Assistant Professor with the Depart-
+ment of CSE, PDPM Indian Institute of Information
+Technology, Design and Manufacturing (IITDM),
+Jabalpur, India, since August 2021. His research
+interests include hardware security, machine learning
+and Internet of Things (IoT), and cloud computing.
+Munesh Singh (Senior Member, IEEE) is cur-
+rently working as an Assistant Professor with the
+PDPM Indian Institute of Information Technol-
+ogy, Design and Manufacturing (IIITDM), Jabalpur,
+India. He has authored many research articles in
+IEEE, Springer, and Elsevier journals. His research
+interests include sensor networks, cooperative com-
+puting, radar surveillance, cyber security, machine
+learning, and intelligent robotics.
+Kshira Sagar Sahoo (Senior Member, IEEE) is
+currently acting as a Postdoctoral Fellow with the
+Department of Computing Science, Umeå Univer-
+sity, Umeå, Sweden. He has more than 70 research
+articles in top tier journals and conferences. His
+research interests are software-defined networking
+(SDN), edge computing, Internet of Things (IoT),
+machine learning (ML), and distributed computing.
+Dr. Sahoo is a Senior Member of IETE. He is
+recognized as top 2% scientists in the world 2023 list
+by Stanford University.
+Saraju P. Mohanty (Senior Member, IEEE)
+received the bachelor’s degree (Hons.) in electrical
+engineering from the Orissa University of Agricul-
+ture and Technology, Bhubaneswar, India, in 1995,
+the master’s degree in systems science and automa-
+tion from the Indian Institute of Science, Bengaluru,
+India, in 1999, and the Ph.D. degree in computer sci-
+ence and engineering from the University of South
+Florida, Tampa, FL, USA, in 2003.
+He is currently a Professor with the University of
+North Texas, Denton, TX, USA. He has authored
+450 research articles and five books, and holds ten granted/pending patents.
+His Google Scholar h-index is 56 and i10-index is 235 with 13 000 citations.
+His research is in “smart electronic systems” which has been funded by
+National Science Foundation (NSF), Semiconductor Research Corporation
+(SRC), U.S. Air Force, IUSSTF, and Mission Innovation.
+Dr. Mohanty was a recipient of 17 best paper awards, Fulbright Spe-
+cialist Award in 2021, IEEE Consumer Electronics Society Outstanding
+Service Award in 2020, IEEE-CS-TCVLSI Distinguished Leadership Award
+in 2018, and the PROSE Award for Best Textbook in Physical Sciences and
+Mathematics category in 2016.
+Authorized licensed use limited to: Amrita School of Engineering. Downloaded on August 14,2026 at 08:26:09 UTC from IEEE Xplore.  Restrictions apply. 

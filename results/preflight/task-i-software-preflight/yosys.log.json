@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "yosys",
+    "-V"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\yosys.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\preflight\\task-i-software-preflight",
+  "started_utc": "2026-11-29T13:02:25.073864+00:00",
+  "seconds": 0.079,
+  "timeout_s": 180,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "b4d0d50829bfd94d41a1bbf18623a788300257cbb3af7c5ce97df10a63801af1"
+}

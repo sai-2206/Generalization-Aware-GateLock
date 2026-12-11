@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "yosys",
+    "-s",
+    "synth.ys"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\yosys.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\novelty_v1\\task_n_c880\\yosys_synth\\random_frozen_seed1\\c880_g32_activity_fixture",
+  "started_utc": "2026-11-29T14:13:39.270636+00:00",
+  "seconds": 0.531,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "b5b995c98d9d3763439d42f931c53efc68f71a4f5e01d5e6a91f2d1458b32776"
+}

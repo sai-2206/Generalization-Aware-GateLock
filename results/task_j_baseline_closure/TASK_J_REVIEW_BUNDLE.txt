@@ -1,0 +1,148 @@
+============================================================================================================
+TASK J REVIEW BUNDLE: READ-ONLY EXISTING BASELINE EVIDENCE AUDIT AND CLOSURE
+============================================================================================================
+Project: GateLock Base-Paper Reproduction (Hardware Security and Trust)
+Date: 2026-11-29 | Academic Evaluation: December 4, 2026
+Scope: Software-Only Demonstration (Historical Vivado/XSim preserved, non-mandatory)
+Closure Verdict: READY TO PROCEED TO NOVELTY (with documented caveats and frozen baseline CSVs)
+
+------------------------------------------------------------------------------------------------------------
+SECTION 1: STAGE-BY-STAGE AUDIT CLASSIFICATION
+------------------------------------------------------------------------------------------------------------
+  [VERIFIED        ] Stage 1      | IDKLL Example                            | results/simulation/units-02/tb_small/truth.csv
+                     Summary: 16 (AB,key) checks, 4 activated checks, Table II sequence (01,10,11) -> (0011,0010,0000); clean 0/0 under --jobs 1.
+  [VERIFIED        ] Stage 2      | Six Locked Gates                         | results/simulation/units-02/tb_small/fixed_gate.csv
+                     Summary: 96 deterministic truth-table checks pass; no fixed key achieves 4/4; Fig. 3 caption vs diagram discrepancy documented.
+  [VERIFIED        ] Stage 3      | LUT Key Memory & Trust Boundary          | results/simulation/units-02/tb_small/distributed.csv
+                     Summary: 32 distributed gl_key2 checks + 4 C17 combined key_mem rows pass; logical LUT bits simplify under constant GOOD_INIT.
+  [VERIFIED        ] Stage 4      | Random Selection & Generation            | results/generation/generation-02/checks.json
+                     Summary: 11 parser rejections, topological sort, byte-identical nested G={8,16,32,64} (seed=1), 12/12 open_bench formal equivalence.
+  [VERIFIED        ] Stage 5      | Benchmarks & 27-Config Matrix            | manifests/benchmarks.json
+                     Summary: C17 (32 inputs, 16 keys) + C432/C880/C1908 originals (6/6 ref/gen formal proofs) + 27 hardware configurations.
+  [VERIFIED        ] Stage 6      | Functional Simulation & Formal Verification | results/task_e3_reconciliation/reconciled_simulator_comparison.csv
+                     Summary: 12/12 XSim PASS, 9/12 scalar Icarus PASS + 3/3 packed G64 PASS (432/432 bit-exact); 43/43 Yosys formal PASS_EQUIVALENT. (3 historical G64 scalar runs TIMEOUT; TASK_E_REPORT.md has C432 PI typo 27 vs 36.)
+  [VERIFIED        ] Stage 7      | Conventional Fixed-Key SAT               | results/sat/sat-01/summary.csv
+                     Summary: 12/12 UNSAT_FIXED_KEY via PySAT minisat22 (0.015-0.062s wall). Caveat: proves fixed-key inconsistency on open BENCH only; dips=solver_iterations (dip_trace_len+1); solver_seconds quantized at ~15.6 ms.
+  [VERIFIED        ] Stage 8.2a   | Brute Force (Small & G=8 16-bit)         | results/bruteforce/bf-01/summary.csv
+                     Summary: C432/C880/C1908 G=8: 65,536/65,536 keys rejected over 20k vectors (0 survivors). Caveat: small-circuit summary.csv leaves accounting cols blank and c17 delegates to tb_c17_gatelock (PROVISIONAL summary formatting).
+  [MISSING_EVIDENCE] Stage 8.2b   | Brute Force (32/64/128-bit)              | security/bruteforce/README.md
+                     Summary: Intentionally excluded as computationally infeasible (NOT_RUN).
+  [VERIFIED        ] Stage 8.3    | Theoretical Security Calculations        | results/theory/theory-02/table_vi.csv
+                     Summary: 8/8 Table VI printed totals match at 3 sig figs; Eq. 4 missing r=0 term (b!) quantified; k=16..128 Stirling bounds & 2^(4G) known-address space recorded.
+  [MISSING_EVIDENCE] Stage 8.5    | Literature Attack Matrix (9 Attacks)     | docs/attack_analysis.md
+                     Summary: All 9 comparative attacks (key sensitization, removal, App-SAT, Double-DIP, bypass, signature SAT, bit-flipping, FALL, IFS/KBM) marked NOT EXPERIMENTALLY TESTED.
+  [INCONSISTENT    ] Stage 9      | Historical FPGA PPA (Vivado 2023.2)      | results/task_h_ppa_matrix/ppa_full_matrix.csv
+                     Summary: Primary raw Vivado .rpt, ppa_full_matrix.csv, ppa_overhead_matrix.csv, and TASK_H_REVIEW_BUNDLE.txt are VERIFIED (27/27 match); however TASK_H_REPORT.md prose/tables mismatch 24/27 designs. Non-mandatory in software-only scope.
+  [INCONSISTENT    ] Stage Index  | Canonical Status Index (status.csv)      | results/status.csv
+                     Summary: Stale pre-Task-E.3/F/G/H index showing Stage 7/8 as NOT_RUN and Stage 6 XSim / Stage 9 Vivado as BLOCKED.
+  [VERIFIED        ] Stage Task I | Software-Only Migration & Readiness      | results/task_i_migration/TASK_I_REPORT.md
+                     Summary: Python 3.12.10 first on PATH, Yosys 0.71+140, Icarus/VVP 14.0 PASS; Vivado/XSim SKIPPED; --jobs 1 recommended for Windows Icarus; exclude Yosys $scopeinfo cells from logic comparisons.
+
+------------------------------------------------------------------------------------------------------------
+SECTION 2: RECONCILED 12-CASE BENCHMARK SUMMARY (PRIMARY VERIFIED DATA)
+------------------------------------------------------------------------------------------------------------
+Bench  |  G | Key | Formal | T1          |   T2_BC | T3_Mean | SAT (DIP/Iter)   | BF_16b         | Vivado LUTs O/Op/Act
+------------------------------------------------------------------------------------------------------------
+c432   |  8 |  16 | 3/3    | 20000/20000 | 25.9700% | 9.6028% | UNSAT (1/2)      | 65536/65536    | 56/68/59
+c432   | 16 |  32 | 3/3    | 20000/20000 | 29.1779% | 7.8854% | UNSAT (1/2)      | OUT_OF_SCOPE   | 56/75/56
+c432   | 32 |  64 | 3/3    | 20000/20000 | 36.2286% | 6.7654% | UNSAT (1/2)      | OUT_OF_SCOPE   | 56/70/59
+c432   | 64 | 128 | 3/3    | 20000/20000 | 37.1679% | 7.4241% | UNSAT (2/3)      | OUT_OF_SCOPE   | 56/103/61
+c880   |  8 |  16 | 3/3    | 20000/20000 | 12.0138% | 1.9236% | UNSAT (1/2)      | 65536/65536    | 62/75/66
+c880   | 16 |  32 | 3/3    | 20000/20000 | 8.9569% | 1.8598% | UNSAT (1/2)      | OUT_OF_SCOPE   | 62/83/67
+c880   | 32 |  64 | 3/3    | 20000/20000 | 15.4048% | 2.0406% | UNSAT (1/2)      | OUT_OF_SCOPE   | 62/90/67
+c880   | 64 | 128 | 3/3    | 20000/20000 | 28.6956% | 2.3247% | UNSAT (1/2)      | OUT_OF_SCOPE   | 62/116/66
+c1908  |  8 |  16 | 3/3    | 20000/20000 | 20.9184% | 3.6917% | UNSAT (1/2)      | 65536/65536    | 79/75/90
+c1908  | 16 |  32 | 3/3    | 20000/20000 | 23.0260% | 2.8813% | UNSAT (1/2)      | OUT_OF_SCOPE   | 79/91/77
+c1908  | 32 |  64 | 3/3    | 20000/20000 | 30.7184% | 3.0586% | UNSAT (2/3)      | OUT_OF_SCOPE   | 79/105/75
+c1908  | 64 | 128 | 3/3    | 20000/20000 | 38.1354% | 2.7405% | UNSAT (2/3)      | OUT_OF_SCOPE   | 79/124/75
+
+------------------------------------------------------------------------------------------------------------
+SECTION 3: EVIDENCE VALIDATION LEDGER
+------------------------------------------------------------------------------------------------------------
+  [PROVISIONAL     ] EV-01 (Stage 1-3   ) | Hash=MATCH                     | Num=YES
+                     Artifact: results/simulation/units-02/summary.csv
+                     Finding : Simulation exit=0 and PASS markers valid, but compile_exit=3221225477 (0xC0000005). Clean 0/0 verified in task_b_regression, task_c_c17, and Task I --jobs 1.
+  [VERIFIED        ] EV-02 (Stage 1-3   ) | Hash=MATCH                     | Num=YES
+                     Artifact: results/simulation/task-i-units-smoke-seq/summary.csv
+                     Finding : Clean compile_exit=0 and simulation_exit=0 on migrated Windows host.
+  [VERIFIED        ] EV-03 (Stage 4     ) | Hash=MATCH                     | Num=YES
+                     Artifact: results/generation/generation-02/checks.json
+                     Finding : 11 parser errors, topological sort, nested G={8,16,32,64} at seed=1, 20,000 vectors verified.
+  [VERIFIED        ] EV-04 (Stage 6     ) | Hash=31/31 MATCH               | Num=432/432 MATCH
+                     Artifact: results/task_e3_reconciliation/reconciled_simulator_comparison.csv
+                     Finding : 0 T1 mismatches across 240,000 vectors and 4,640,000 output bits; supersedes erroneous markdown text in TASK_E2_REPORT.md.
+  [INCONSISTENT    ] EV-05 (Stage 6     ) | Hash=N/A                       | Num=NO
+                     Artifact: results/task_e_benchmark_matrix/TASK_E_REPORT.md
+                     Finding : Line 16 states 'C432 (27 inputs, 7 outputs, 160 gates)'; actual c432.bench has 36 inputs.
+  [VERIFIED        ] EV-06 (Stage 6     ) | Hash=100/100 MATCH             | Num=43/43 MATCH
+                     Artifact: results/task_f_formal_verification/formal_check_inventory.csv
+                     Finding : 43/43 PASS_EQUIVALENT verified in raw logs. Minor metadata quirk: FORMAL-01 (c17) lists locked_gates_g=0 instead of 2.
+  [VERIFIED        ] EV-07 (Stage 7     ) | Hash=12/12 MATCH               | Num=YES (with caveat)
+                     Artifact: results/sat/sat-01/results.json
+                     Finding : All 12 hashes match disk; all 12 UNSAT_FIXED_KEY. Caveat: dips field counts solver iterations (actual DIPs = dips-1); solver_seconds quantized at ~15.6 ms.
+  [VERIFIED        ] EV-08 (Stage 8.2   ) | Hash=3/3 MATCH                 | Num=YES
+                     Artifact: results/bruteforce/bf-01/c432_g8/result.json; c880_g8; c1908_g8
+                     Finding : All 65,536 keys accounted for and rejected (0 survivors); up to 100 sample witnesses saved per benchmark.
+  [PROVISIONAL     ] EV-09 (Stage 8.2   ) | Hash=N/A                       | Num=PARTIAL
+                     Artifact: results/bruteforce/bf-01/summary.csv
+                     Finding : c17 delegates to units-02 without running inside gl_bruteforce.py; summary.csv leaves accounting columns blank for small circuits (details present in results.json and units-02).
+  [MISSING_EVIDENCE] EV-10 (Stage 8.2   ) | Hash=N/A                       | Num=N/A
+                     Artifact: security/bruteforce/README.md
+                     Finding : Explicitly out of scope due to exponential key spaces (2^32 to 2^128).
+  [VERIFIED        ] EV-11 (Stage 8.3   ) | Hash=MATCH                     | Num=YES
+                     Artifact: results/theory/theory-02/table_vi.csv; large_keys.csv
+                     Finding : 8/8 Table VI values match paper at 3 sig figs; Eq. 4 missing r=0 term quantified; k=16..128 Stirling bounds and 2^(4G) LUT space computed.
+  [MISSING_EVIDENCE] EV-12 (Stage 8.5   ) | Hash=N/A                       | Num=N/A
+                     Artifact: docs/attack_analysis.md
+                     Finding : Explicitly NOT EXPERIMENTALLY TESTED per reduced-scope specification.
+  [VERIFIED        ] EV-13 (Stage 9     ) | Hash=41/41 MATCH               | Num=27/27 MATCH
+                     Artifact: results/task_h_ppa_matrix/ppa_full_matrix.csv; results/vivado/task_h_vivado/*/route/*.rpt
+                     Finding : Raw utilization.rpt, metrics.csv, ppa_full_matrix.csv, ppa_overhead_matrix.csv, and TASK_H_REVIEW_BUNDLE.txt agree 27/27; Task G pilot matches Task H C432 orig/g8 3/3.
+  [INCONSISTENT    ] EV-14 (Stage 9     ) | Hash=N/A                       | Num=3/27 MATCH (24 MISMATCH)
+                     Artifact: results/task_h_ppa_matrix/TASK_H_REPORT.md
+                     Finding : Prose and tables in TASK_H_REPORT.md contradict ppa_full_matrix.csv and raw utilization.rpt/timing_data.rpt on 24/27 designs (e.g. c880_orig reported 209 LUTs vs actual 62; c1908_orig reported 150 LUTs vs actual 79).
+  [INCONSISTENT    ] EV-15 (Stage All   ) | Hash=N/A                       | Num=NO (stale)
+                     Artifact: results/status.csv
+                     Finding : Predates Task E.3, F, G, H, sat-01, and bf-01; lists Stage 7/8 as NOT_RUN and XSim/Vivado as BLOCKED.
+  [VERIFIED        ] EV-16 (Stage Task I) | Hash=263/263 audited (0 unexpected) | Num=YES
+                     Artifact: results/task_i_migration/source_integrity.csv; smoke_test_summary.csv
+                     Finding : Software-only readiness verified (Python 3.12.10, Yosys 0.71+140, Icarus/VVP 14.0). Parallel --jobs 2 Icarus unit run hit intermittent 0xC0000005 (PROVISIONAL); sequential --jobs 1 PASS.
+
+------------------------------------------------------------------------------------------------------------
+SECTION 4: OUTSTANDING ISSUES & METHODOLOGY GUARDRAILS
+------------------------------------------------------------------------------------------------------------
+  1. INCONSISTENT TASK_H_REPORT.md: 24/27 rows in Markdown narrative mismatch raw Vivado .rpt and ppa_full_matrix.csv.
+     Always use primary ppa_full_matrix.csv / ppa_overhead_matrix.csv / raw utilization.rpt.
+  2. INCONSISTENT results/status.csv: Stale pre-Task-E.3/F/G/H index; superseded by baseline_stage_status.csv.
+  3. sat-01 Caveats: UNSAT_FIXED_KEY proves fixed-key inconsistency on open BENCH only (not known-LUT or universal security).
+     'dips' counts solver iterations (actual DIPs = dips - 1); solver_seconds quantized at ~15.6 ms.
+  4. bf-01 Caveats: G=8 rejects 65,536/65,536 fixed keys over 20k vectors (100 witnesses saved); small summary.csv has blanks.
+  5. Software-Only Rules: Use --jobs 1 for Windows Icarus Verilog; exclude Yosys $scopeinfo cells from logic-area counts.
+
+------------------------------------------------------------------------------------------------------------
+SECTION 5: FROZEN BASELINE REFERENCE MANIFEST SUMMARY
+------------------------------------------------------------------------------------------------------------
+  Total frozen baseline artifacts in baseline_reference_manifest.csv: 68
+  * [config      ] config/project.json                      | 9de4465127fd34f5...
+  * [manifest    ] manifests/benchmarks.json                | 6f3f96519fdae5ea...
+  * [manifest    ] manifests/vivado.json                    | 71b87b024ae1883f...
+  * [benchmark   ] benchmarks/original/c432.bench           | 4da2c4c5bdba581c...
+  * [benchmark   ] benchmarks/original/c880.bench           | 976ed283e32eb30e...
+  * [benchmark   ] benchmarks/original/c1908.bench          | f6c7486ae9a5395d...
+  * [stimulus    ] generated/c432/vectors.mem               | c2fc5b1415fb7fe0...
+  * [stimulus    ] generated/c880/vectors.mem               | 87958a6c2790592f...
+  * [stimulus    ] generated/c1908/vectors.mem              | 58f8bccfbbf8d1e0...
+  * [memory      ] rtl/memory/gl_key2.sv                    | 3e6649aff7ee310c...
+  * [memory      ] rtl/memory/key_mem.sv                    | 7d79a3c0987c85f0...
+  * [rtl_gate    ] rtl/gates/locked_and.sv                  | fe53a1bb4c498f97...
+  * [rtl_gate    ] rtl/gates/locked_nand.sv                 | 082b6bc027b8ee0b...
+  * [rtl_gate    ] rtl/gates/locked_or.sv                   | fccc70f1f2a252d4...
+  * [rtl_gate    ] rtl/gates/locked_nor.sv                  | 5b4375158e0df066...
+  * [rtl_gate    ] rtl/gates/locked_xor.sv                  | 7d19a9264c91c608...
+  * [rtl_gate    ] rtl/gates/locked_xnor.sv                 | 53e87e919bd157a8...
+  * [rtl_orig    ] generated/c432/c432_orig.sv              | 770d5d5906a974b0...
+  ... (+50 per-benchmark generated RTL, selection.json, and locked BENCH entries)
+
+============================================================================================================
+END OF TASK J REVIEW BUNDLE
+============================================================================================================

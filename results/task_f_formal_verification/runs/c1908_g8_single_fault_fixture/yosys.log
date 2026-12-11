@@ -1,0 +1,1057 @@
+['yosys', '-s', 'prove.ys']
+executable=C:\VLSI_Tools\oss-cad-suite\bin\yosys.exe initialization=C:\VLSI_Tools\oss-cad-suite\environment.bat cwd=C:\HST\GateLock_Antigravity\GateLock_Base_Paper\results\task_f_formal_verification\runs\c1908_g8_single_fault_fixture
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+128 (git sha1 8759daead, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `prove.ys' --
+
+1. Executing Verilog-2005 frontend: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv
+Parsing SystemVerilog input from `C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv' to AST representation.
+Generating RTLIL representation for module `\locked_and'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv
+Parsing SystemVerilog input from `C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv' to AST representation.
+Generating RTLIL representation for module `\locked_nand'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv
+Parsing SystemVerilog input from `C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv' to AST representation.
+Generating RTLIL representation for module `\locked_or'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv
+Parsing SystemVerilog input from `C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv' to AST representation.
+Generating RTLIL representation for module `\locked_nor'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv
+Parsing SystemVerilog input from `C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv' to AST representation.
+Generating RTLIL representation for module `\locked_xor'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv
+Parsing SystemVerilog input from `C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv' to AST representation.
+Generating RTLIL representation for module `\locked_xnor'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv
+Parsing SystemVerilog input from `C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv' to AST representation.
+Generating RTLIL representation for module `\gl_key2'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g08/c1908_g8_top.sv
+Parsing SystemVerilog input from `C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g08/c1908_g8_top.sv' to AST representation.
+Generating RTLIL representation for module `\c1908_g8_top'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g08/c1908_g8_activity_fixture.sv
+Parsing SystemVerilog input from `C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g08/c1908_g8_activity_fixture.sv' to AST representation.
+Generating RTLIL representation for module `\c1908_g8_activity_fixture'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: miter.sv
+Parsing SystemVerilog input from `miter.sv' to AST representation.
+Generating RTLIL representation for module `\single_0'.
+Generating RTLIL representation for module `\single_1'.
+Generating RTLIL representation for module `\single_2'.
+Generating RTLIL representation for module `\single_3'.
+Generating RTLIL representation for module `\single_4'.
+Generating RTLIL representation for module `\single_5'.
+Generating RTLIL representation for module `\single_6'.
+Generating RTLIL representation for module `\single_7'.
+Generating RTLIL representation for module `\miter'.
+Successfully finished Verilog frontend.
+
+11. Executing HIERARCHY pass (managing design hierarchy).
+
+11.1. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \single_7
+Used module:         \c1908_g8_activity_fixture
+Used module:             \locked_nand
+Used module:         \c1908_g8_top
+Used module:             \gl_key2
+Used module:     \single_6
+Used module:     \single_5
+Used module:     \single_4
+Used module:     \single_3
+Used module:     \single_2
+Used module:     \single_1
+Used module:     \single_0
+Parameter \INIT = 4'1100
+
+11.2. Executing AST frontend in derive mode using pre-parsed AST for module `\gl_key2'.
+Parameter \INIT = 4'1100
+Generating RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INITS = 32'11001100110011001100110011000011
+
+11.3. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g8_top'.
+Parameter \INITS = 32'11001100110011001100110011000011
+Generating RTLIL representation for module `$paramod\c1908_g8_top\INITS=32'11001100110011001100110011000011'.
+Parameter \INITS = 32'11001100110011001100110000111100
+
+11.4. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g8_top'.
+Parameter \INITS = 32'11001100110011001100110000111100
+Generating RTLIL representation for module `$paramod\c1908_g8_top\INITS=32'11001100110011001100110000111100'.
+Parameter \INITS = 32'11001100110011001100001111001100
+
+11.5. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g8_top'.
+Parameter \INITS = 32'11001100110011001100001111001100
+Generating RTLIL representation for module `$paramod\c1908_g8_top\INITS=32'11001100110011001100001111001100'.
+Parameter \INITS = 32'11001100110011000011110011001100
+
+11.6. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g8_top'.
+Parameter \INITS = 32'11001100110011000011110011001100
+Generating RTLIL representation for module `$paramod\c1908_g8_top\INITS=32'11001100110011000011110011001100'.
+Parameter \INITS = 32'11001100110000111100110011001100
+
+11.7. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g8_top'.
+Parameter \INITS = 32'11001100110000111100110011001100
+Generating RTLIL representation for module `$paramod\c1908_g8_top\INITS=32'11001100110000111100110011001100'.
+Parameter \INITS = 32'11001100001111001100110011001100
+
+11.8. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g8_top'.
+Parameter \INITS = 32'11001100001111001100110011001100
+Generating RTLIL representation for module `$paramod\c1908_g8_top\INITS=32'11001100001111001100110011001100'.
+Parameter \INITS = 32'11000011110011001100110011001100
+
+11.9. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g8_top'.
+Parameter \INITS = 32'11000011110011001100110011001100
+Generating RTLIL representation for module `$paramod\c1908_g8_top\INITS=32'11000011110011001100110011001100'.
+Parameter \INITS = 1020054732
+
+11.10. Executing AST frontend in derive mode using pre-parsed AST for module `\c1908_g8_top'.
+Parameter \INITS = 1020054732
+Generating RTLIL representation for module `$paramod\c1908_g8_top\INITS=32'00111100110011001100110011001100'.
+
+11.11. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \single_7
+Used module:         \c1908_g8_activity_fixture
+Used module:             \locked_nand
+Used module:         $paramod\c1908_g8_top\INITS=32'00111100110011001100110011001100
+Used module:             \gl_key2
+Used module:     \single_6
+Used module:         $paramod\c1908_g8_top\INITS=32'11000011110011001100110011001100
+Used module:     \single_5
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100001111001100110011001100
+Used module:     \single_4
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110000111100110011001100
+Used module:     \single_3
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011000011110011001100
+Used module:     \single_2
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100001111001100
+Used module:     \single_1
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100110000111100
+Used module:     \single_0
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100110011000011
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+
+11.12. Executing AST frontend in derive mode using pre-parsed AST for module `\gl_key2'.
+Parameter \INIT = 4'0011
+Generating RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+Parameter \INIT = 4'0011
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'0011'.
+Parameter \INIT = 4'1100
+Found cached RTLIL representation for module `$paramod\gl_key2\INIT=4'1100'.
+
+11.13. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \single_7
+Used module:         \c1908_g8_activity_fixture
+Used module:             \locked_nand
+Used module:         $paramod\c1908_g8_top\INITS=32'00111100110011001100110011001100
+Used module:             $paramod\gl_key2\INIT=4'1100
+Used module:             $paramod\gl_key2\INIT=4'0011
+Used module:     \single_6
+Used module:         $paramod\c1908_g8_top\INITS=32'11000011110011001100110011001100
+Used module:     \single_5
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100001111001100110011001100
+Used module:     \single_4
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110000111100110011001100
+Used module:     \single_3
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011000011110011001100
+Used module:     \single_2
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100001111001100
+Used module:     \single_1
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100110000111100
+Used module:     \single_0
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100110011000011
+
+11.14. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \single_7
+Used module:         \c1908_g8_activity_fixture
+Used module:             \locked_nand
+Used module:         $paramod\c1908_g8_top\INITS=32'00111100110011001100110011001100
+Used module:             $paramod\gl_key2\INIT=4'1100
+Used module:             $paramod\gl_key2\INIT=4'0011
+Used module:     \single_6
+Used module:         $paramod\c1908_g8_top\INITS=32'11000011110011001100110011001100
+Used module:     \single_5
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100001111001100110011001100
+Used module:     \single_4
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110000111100110011001100
+Used module:     \single_3
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011000011110011001100
+Used module:     \single_2
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100001111001100
+Used module:     \single_1
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100110000111100
+Used module:     \single_0
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100110011000011
+Removing unused module `\c1908_g8_top'.
+Removing unused module `\gl_key2'.
+Removing unused module `\locked_xnor'.
+Removing unused module `\locked_xor'.
+Removing unused module `\locked_nor'.
+Removing unused module `\locked_or'.
+Removing unused module `\locked_and'.
+Removed 7 unused modules.
+Mapping positional arguments of cell miter.c7 (single_7).
+Mapping positional arguments of cell miter.c6 (single_6).
+Mapping positional arguments of cell miter.c5 (single_5).
+Mapping positional arguments of cell miter.c4 (single_4).
+Mapping positional arguments of cell miter.c3 (single_3).
+Mapping positional arguments of cell miter.c2 (single_2).
+Mapping positional arguments of cell miter.c1 (single_1).
+Mapping positional arguments of cell miter.c0 (single_0).
+
+12. Executing PREP pass.
+
+12.1. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1.1. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \single_7
+Used module:         \c1908_g8_activity_fixture
+Used module:             \locked_nand
+Used module:         $paramod\c1908_g8_top\INITS=32'00111100110011001100110011001100
+Used module:             $paramod\gl_key2\INIT=4'1100
+Used module:             $paramod\gl_key2\INIT=4'0011
+Used module:     \single_6
+Used module:         $paramod\c1908_g8_top\INITS=32'11000011110011001100110011001100
+Used module:     \single_5
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100001111001100110011001100
+Used module:     \single_4
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110000111100110011001100
+Used module:     \single_3
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011000011110011001100
+Used module:     \single_2
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100001111001100
+Used module:     \single_1
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100110000111100
+Used module:     \single_0
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100110011000011
+
+12.1.2. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \single_7
+Used module:         \c1908_g8_activity_fixture
+Used module:             \locked_nand
+Used module:         $paramod\c1908_g8_top\INITS=32'00111100110011001100110011001100
+Used module:             $paramod\gl_key2\INIT=4'1100
+Used module:             $paramod\gl_key2\INIT=4'0011
+Used module:     \single_6
+Used module:         $paramod\c1908_g8_top\INITS=32'11000011110011001100110011001100
+Used module:     \single_5
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100001111001100110011001100
+Used module:     \single_4
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110000111100110011001100
+Used module:     \single_3
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011000011110011001100
+Used module:     \single_2
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100001111001100
+Used module:     \single_1
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100110000111100
+Used module:     \single_0
+Used module:         $paramod\c1908_g8_top\INITS=32'11001100110011001100110011000011
+Removed 0 unused modules.
+
+12.2. Executing PROC pass (convert processes to netlists).
+
+12.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+12.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+12.2.4. Executing PROC_INIT pass (extract init attributes).
+
+12.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+12.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+12.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+12.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+12.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+12.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+12.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\c1908_g8_top\INITS=32'11001100110011001100110000111100.
+<suppressed ~168 debug messages>
+Optimizing module $paramod\c1908_g8_top\INITS=32'11001100110011001100110011000011.
+<suppressed ~168 debug messages>
+Optimizing module $paramod\gl_key2\INIT=4'1100.
+Optimizing module miter.
+Optimizing module single_7.
+Optimizing module single_6.
+Optimizing module single_5.
+Optimizing module single_4.
+Optimizing module single_3.
+Optimizing module single_2.
+Optimizing module single_1.
+Optimizing module single_0.
+Optimizing module c1908_g8_activity_fixture.
+<suppressed ~173 debug messages>
+Optimizing module $paramod\gl_key2\INIT=4'0011.
+Optimizing module $paramod\c1908_g8_top\INITS=32'00111100110011001100110011001100.
+<suppressed ~168 debug messages>
+Optimizing module $paramod\c1908_g8_top\INITS=32'11000011110011001100110011001100.
+<suppressed ~168 debug messages>
+Optimizing module $paramod\c1908_g8_top\INITS=32'11001100001111001100110011001100.
+<suppressed ~168 debug messages>
+Optimizing module $paramod\c1908_g8_top\INITS=32'11001100110000111100110011001100.
+<suppressed ~168 debug messages>
+Optimizing module $paramod\c1908_g8_top\INITS=32'11001100110011000011110011001100.
+<suppressed ~168 debug messages>
+Optimizing module locked_nand.
+Optimizing module $paramod\c1908_g8_top\INITS=32'11001100110011001100001111001100.
+<suppressed ~168 debug messages>
+
+12.3. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\c1908_g8_top\INITS=32'11001100110011001100110000111100...
+Checking module $paramod\c1908_g8_top\INITS=32'11001100110011001100110011000011...
+Checking module $paramod\gl_key2\INIT=4'1100...
+Checking module miter...
+Checking module single_7...
+Checking module single_6...
+Checking module single_5...
+Checking module single_4...
+Checking module single_3...
+Checking module single_2...
+Checking module single_1...
+Checking module single_0...
+Checking module c1908_g8_activity_fixture...
+Checking module $paramod\gl_key2\INIT=4'0011...
+Checking module $paramod\c1908_g8_top\INITS=32'00111100110011001100110011001100...
+Checking module $paramod\c1908_g8_top\INITS=32'11000011110011001100110011001100...
+Checking module $paramod\c1908_g8_top\INITS=32'11001100001111001100110011001100...
+Checking module $paramod\c1908_g8_top\INITS=32'11001100110000111100110011001100...
+Checking module $paramod\c1908_g8_top\INITS=32'11001100110011000011110011001100...
+Checking module locked_nand...
+Checking module $paramod\c1908_g8_top\INITS=32'11001100110011001100001111001100...
+Found and reported 0 problems.
+
+12.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\c1908_g8_top\INITS=32'11001100110011001100110000111100.
+Deleting now unused module $paramod\c1908_g8_top\INITS=32'11001100110011001100110011000011.
+Deleting now unused module $paramod\gl_key2\INIT=4'1100.
+Deleting now unused module single_7.
+Deleting now unused module single_6.
+Deleting now unused module single_5.
+Deleting now unused module single_4.
+Deleting now unused module single_3.
+Deleting now unused module single_2.
+Deleting now unused module single_1.
+Deleting now unused module single_0.
+Deleting now unused module c1908_g8_activity_fixture.
+Deleting now unused module $paramod\gl_key2\INIT=4'0011.
+Deleting now unused module $paramod\c1908_g8_top\INITS=32'00111100110011001100110011001100.
+Deleting now unused module $paramod\c1908_g8_top\INITS=32'11000011110011001100110011001100.
+Deleting now unused module $paramod\c1908_g8_top\INITS=32'11001100001111001100110011001100.
+Deleting now unused module $paramod\c1908_g8_top\INITS=32'11001100110000111100110011001100.
+Deleting now unused module $paramod\c1908_g8_top\INITS=32'11001100110011000011110011001100.
+Deleting now unused module locked_nand.
+Deleting now unused module $paramod\c1908_g8_top\INITS=32'11001100110011001100001111001100.
+<suppressed ~160 debug messages>
+
+12.5. Executing FUTURE pass.
+
+12.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~200 debug messages>
+
+12.7. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Found and reported 0 problems.
+
+12.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 368 unused cells and 13577 unused wires.
+<suppressed ~737 debug messages>
+
+12.9. Executing OPT pass (performing simple optimizations).
+
+12.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+12.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 18537 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 16044 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 14403 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 13274 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 12356 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 11301 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 10733 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 10348 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 10055 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9827 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9720 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9659 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9583 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9477 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9402 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9357 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9297 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9207 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9147 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9117 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9087 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9057 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 9012 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 8952 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 8907 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 8877 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 8847 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 8802 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 8787 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+<suppressed ~29250 debug messages>
+Removed a total of 9750 cells.
+
+12.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~256 debug messages>
+
+12.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+    New input vector for $reduce_or cell $miter.sv:59$reduce_or$2598: { $flatten\c7.$miter.sv:47$xor$2596_Y $flatten\c6.$miter.sv:41$xor$2594_Y $flatten\c5.$miter.sv:35$xor$2592_Y $flatten\c4.$miter.sv:29$xor$2590_Y $flatten\c3.$miter.sv:23$xor$2588_Y $flatten\c2.$miter.sv:17$xor$2586_Y $flatten\c1.$miter.sv:11$xor$2584_Y $flatten\c0.$miter.sv:5$xor$2582_Y }
+  Optimizing cells in module \miter.
+Performed a total of 1 changes.
+
+12.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 8787 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 8687 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 8489 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 8279 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 8223 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 8167 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 8083 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 7971 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 7887 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 7831 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 7747 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 7621 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 7509 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 7439 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 7355 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 7243 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 7131 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 7033 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6949 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6837 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6697 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6600 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6545 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6503 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6461 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6405 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6363 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6335 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6279 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6157 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 6013 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 5774 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 5474 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 5151 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 4710 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 4282 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 4011 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 3763 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 3528 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 3461 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 3415 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 3379 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 3343 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 3295 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 3164 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2962 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2783 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2688 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2570 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2440 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2333 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2298 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2263 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2251 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2239 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+<suppressed ~19644 debug messages>
+Removed a total of 6548 cells.
+
+12.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 7389 unused wires.
+<suppressed ~1 debug messages>
+
+12.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+12.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+12.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+12.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 2239 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+12.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+12.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+12.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+12.10. Executing WREDUCE pass (reducing word size of cells).
+
+12.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+12.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+12.13. Executing OPT pass (performing simple optimizations).
+
+12.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+12.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 2239 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+12.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+12.13.4. Finished fast OPT passes.
+
+12.14. Executing SORT pass.
+
+12.15. Printing statistics.
+
+=== miter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    15638 wires
+    17957 wire bits
+    14699 public wires
+    16826 public wire bits
+        2 ports
+       34 port bits
+     2239 cells
+     1160   $and
+       17   $mux
+      767   $not
+       62   $or
+        9   $reduce_or
+      216   $scopeinfo
+        8   $xor
+
+12.16. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Found and reported 0 problems.
+
+13. Executing OPT pass (performing simple optimizations).
+
+13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~42 debug messages>
+
+13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 2222 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+    Consolidated identical input bits for $mux cell $flatten\c0.\reference_dut.\mem_0.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$12656:
+      Old ports: A=2'11, B=2'00, Y=\c0.reference_dut.mem_0.row
+      New ports: A=1'1, B=1'0, Y=\c0.reference_dut.mem_0.row [0]
+      New connections: \c0.reference_dut.mem_0.row [1] = \c0.reference_dut.mem_0.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c1.\reference_dut.\mem_1.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$12656:
+      Old ports: A=2'11, B=2'00, Y=\c1.reference_dut.mem_1.row
+      New ports: A=1'1, B=1'0, Y=\c1.reference_dut.mem_1.row [0]
+      New connections: \c1.reference_dut.mem_1.row [1] = \c1.reference_dut.mem_1.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c1.\reference_dut.\mem_2.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$2599:
+      Old ports: A=2'11, B=2'00, Y=\c1.reference_dut.mem_2.row
+      New ports: A=1'1, B=1'0, Y=\c1.reference_dut.mem_2.row [0]
+      New connections: \c1.reference_dut.mem_2.row [1] = \c1.reference_dut.mem_2.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c2.\fixture_dut.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g08/c1908_g8_activity_fixture.sv:1629$ternary$2457:
+      Old ports: A=2'00, B=2'11, Y=\c2.reference_dut.mem_2.row
+      New ports: A=1'0, B=1'1, Y=\c2.reference_dut.mem_2.row [0]
+      New connections: \c2.reference_dut.mem_2.row [1] = \c2.reference_dut.mem_2.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c3.\fixture_dut.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g08/c1908_g8_activity_fixture.sv:1586$ternary$2422:
+      Old ports: A=2'00, B=2'11, Y=\c1.reference_dut.mem_0.row
+      New ports: A=1'0, B=1'1, Y=\c1.reference_dut.mem_0.row [0]
+      New connections: \c1.reference_dut.mem_0.row [1] = \c1.reference_dut.mem_0.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c3.\fixture_dut.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g08/c1908_g8_activity_fixture.sv:1629$ternary$2457:
+      Old ports: A=2'11, B=2'00, Y=\c3.reference_dut.mem_2.row
+      New ports: A=1'1, B=1'0, Y=\c3.reference_dut.mem_2.row [0]
+      New connections: \c3.reference_dut.mem_2.row [1] = \c3.reference_dut.mem_2.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c3.\reference_dut.\mem_3.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$12656:
+      Old ports: A=2'00, B=2'11, Y=\c3.reference_dut.mem_3.row
+      New ports: A=1'0, B=1'1, Y=\c3.reference_dut.mem_3.row [0]
+      New connections: \c3.reference_dut.mem_3.row [1] = \c3.reference_dut.mem_3.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c3.\reference_dut.\mem_4.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$2599:
+      Old ports: A=2'11, B=2'00, Y=\c3.reference_dut.mem_4.row
+      New ports: A=1'1, B=1'0, Y=\c3.reference_dut.mem_4.row [0]
+      New connections: \c3.reference_dut.mem_4.row [1] = \c3.reference_dut.mem_4.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c3.\reference_dut.\mem_6.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$2599:
+      Old ports: A=2'11, B=2'00, Y=\c3.reference_dut.mem_6.row
+      New ports: A=1'1, B=1'0, Y=\c3.reference_dut.mem_6.row [0]
+      New connections: \c3.reference_dut.mem_6.row [1] = \c3.reference_dut.mem_6.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c3.\reference_dut.\mem_7.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$2599:
+      Old ports: A=2'11, B=2'00, Y=\c3.reference_dut.mem_7.row
+      New ports: A=1'1, B=1'0, Y=\c3.reference_dut.mem_7.row [0]
+      New connections: \c3.reference_dut.mem_7.row [1] = \c3.reference_dut.mem_7.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c4.\fixture_dut.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g08/c1908_g8_activity_fixture.sv:1629$ternary$2457:
+      Old ports: A=2'11, B=2'00, Y=\c4.reference_dut.mem_2.row
+      New ports: A=1'1, B=1'0, Y=\c4.reference_dut.mem_2.row [0]
+      New connections: \c4.reference_dut.mem_2.row [1] = \c4.reference_dut.mem_2.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c4.\fixture_dut.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g08/c1908_g8_activity_fixture.sv:564$ternary$1544:
+      Old ports: A=2'00, B=2'11, Y=\c4.reference_dut.mem_4.row
+      New ports: A=1'0, B=1'1, Y=\c4.reference_dut.mem_4.row [0]
+      New connections: \c4.reference_dut.mem_4.row [1] = \c4.reference_dut.mem_4.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c4.\reference_dut.\mem_3.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$2599:
+      Old ports: A=2'11, B=2'00, Y=\c4.reference_dut.mem_3.row
+      New ports: A=1'1, B=1'0, Y=\c4.reference_dut.mem_3.row [0]
+      New connections: \c4.reference_dut.mem_3.row [1] = \c4.reference_dut.mem_3.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c6.\fixture_dut.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g08/c1908_g8_activity_fixture.sv:1629$ternary$2457:
+      Old ports: A=2'11, B=2'00, Y=\c6.reference_dut.mem_2.row
+      New ports: A=1'1, B=1'0, Y=\c6.reference_dut.mem_2.row [0]
+      New connections: \c6.reference_dut.mem_2.row [1] = \c6.reference_dut.mem_2.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c6.\reference_dut.\mem_6.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$12656:
+      Old ports: A=2'00, B=2'11, Y=\c6.reference_dut.mem_6.row
+      New ports: A=1'0, B=1'1, Y=\c6.reference_dut.mem_6.row [0]
+      New connections: \c6.reference_dut.mem_6.row [1] = \c6.reference_dut.mem_6.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c7.\fixture_dut.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g08/c1908_g8_activity_fixture.sv:683$ternary$1633:
+      Old ports: A=2'00, B=2'11, Y=\c7.reference_dut.mem_7.row
+      New ports: A=1'0, B=1'1, Y=\c7.reference_dut.mem_7.row [0]
+      New connections: \c7.reference_dut.mem_7.row [1] = \c7.reference_dut.mem_7.row [0]
+    Consolidated identical input bits for $mux cell $flatten\c7.\reference_dut.\mem_1.$C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv:10$ternary$2599:
+      Old ports: A=2'00, B=2'11, Y=\c7.reference_dut.mem_1.row
+      New ports: A=1'0, B=1'1, Y=\c7.reference_dut.mem_1.row [0]
+      New connections: \c7.reference_dut.mem_1.row [1] = \c7.reference_dut.mem_1.row [0]
+  Optimizing cells in module \miter.
+Performed a total of 17 changes.
+
+13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 2222 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+13.6. Executing OPT_SHARE pass.
+
+13.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+13.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~78 debug messages>
+
+13.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+13.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+13.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 2154 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2137 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2134 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 2133 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+<suppressed ~63 debug messages>
+Removed a total of 21 cells.
+
+13.14. Executing OPT_SHARE pass.
+
+13.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 73 unused wires.
+<suppressed ~1 debug messages>
+
+13.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~10 debug messages>
+
+13.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+13.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+13.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 2123 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+13.22. Executing OPT_SHARE pass.
+
+13.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+13.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+13.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+13.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+13.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 2123 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+13.30. Executing OPT_SHARE pass.
+
+13.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+13.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+13.34. Finished fast OPT passes. (There is nothing left to do.)
+
+14. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 2123 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \fails
+Import show expression: \data_i
+Import show expression: \mismatch
+
+Solving problem with 8821 variables and 22548 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 516fff73bd
+Yosys 0.71+128 (git sha1 8759daead, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 3% 12x read_verilog (0 sec), 3% 11x opt_expr (0 sec), ...

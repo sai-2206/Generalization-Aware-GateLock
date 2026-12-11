@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "yosys",
+    "-s",
+    "prove.ys"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\yosys.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\task_i_migration\\smoke\\formal_c17",
+  "started_utc": "2026-11-29T13:03:34.036152+00:00",
+  "seconds": 0.14,
+  "timeout_s": 60,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "f520ad5bd589d2a907f357b5c9878d6aba7da2313132ec35cee1406381ad769d"
+}

@@ -1,0 +1,36 @@
+# Python / caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Xilinx / Vivado / XSim transient artifacts
+.Xil/
+xsim.dir/
+*.jou
+*.str
+*.pb
+*.wdb
+*.dbg
+*.sdb
+*.dcp
+*.xdbg
+*.reloc
+/*.log
+
+# Keep curated Markdown/CSV/JSON/PDF/PNG/SVG results, ignore heavy compiled simulation binaries & duplicate vector copies
+*.vvp
+*.vcd
+*.exe
+results/**/*.mem
+
+# Root scratch files
+/sim_test.vvp
+/small.vcd
+/vivado.log
+/help_sw.log.json
+/launch-help_sw.cmd
+
+# Archives and separate submission package (excluded per GitHub workflow)
+*.zip
+/GateLock_Submission/

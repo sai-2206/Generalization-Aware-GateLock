@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "yosys",
+    "-s",
+    "prove.ys"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\yosys.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\novelty_v1\\task_n_c880\\formal\\random_frozen_seed1\\c880_g8_open_bench",
+  "started_utc": "2026-11-29T14:12:30.863055+00:00",
+  "seconds": 0.343,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "4af9e090b17bcee86b1c3635bf1b54b848b13889c8b2496d172cfa830805c912"
+}

@@ -1,0 +1,5 @@
+['vvp', 'smoke.vvp']
+executable=S:\VLSI_Tools\oss-cad-suite\bin\vvp.exe initialization=S:\VLSI_Tools\oss-cad-suite\environment.bat cwd=S:\HST\GateLock_Antigravity\GateLock_Base_Paper\results\preflight\task-i-software-preflight
+Failed to create file “S:\VLSI_Tools\oss-cad-suite\lib\gdk-pixbuf-2.0\2.10.0\loaders.cache.JEDDZ3”: Permission denied
+ICARUS PASS
+S:\HST\GateLock_Antigravity\GateLock_Base_Paper\verification\tb\tb_smoke.sv:13: $finish called at 4000 (1ps)

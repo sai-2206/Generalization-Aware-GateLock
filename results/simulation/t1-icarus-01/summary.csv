@@ -1,0 +1,13 @@
+case,check,status,compile_exit,simulation_exit,seconds,source_sha256,artifact
+tb_c432_g8_t1,iverilog,PASS,3221225477,0,10.015,55ce57607ac71873718f59a89a96346433cda2675ebb9432f930bd2bb9a73261,results/simulation/t1-icarus-01/tb_c432_g8_t1/simulation.log
+tb_c432_g16_t1,iverilog,PASS,3221225477,0,13.344,caaac8dfcd8b06952cd08e094a9ac816fe21ee2a4648cda6283fbefdfd35fbd1,results/simulation/t1-icarus-01/tb_c432_g16_t1/simulation.log
+tb_c432_g32_t1,iverilog,PASS,3221225477,0,35.922,62274e89c5ab41c36790e675fa14d5040ae33fc13e49d3746421fca0c1c1046c,results/simulation/t1-icarus-01/tb_c432_g32_t1/simulation.log
+tb_c432_g64_t1,iverilog,PASS,3221225477,0,122.688,6233bf40139fcad4141da4c3884e7bc5cdbddee6569e04b34472fb4dcea935ed,results/simulation/t1-icarus-01/tb_c432_g64_t1/simulation.log
+tb_c880_g8_t1,iverilog,PASS,3221225477,0,11.922,fc5b505ab9167e575004b854bce1deb8f71a556db4a4595e3c01d6813fd267de,results/simulation/t1-icarus-01/tb_c880_g8_t1/simulation.log
+tb_c880_g16_t1,iverilog,PASS,3221225477,0,14.765,5fe36d7cde3bfe35b32faab075aded7bcbdb5289935b80a34e10a524f86d3ffe,results/simulation/t1-icarus-01/tb_c880_g16_t1/simulation.log
+tb_c880_g32_t1,iverilog,PASS,3221225477,0,35.078,1e6f1d75a598bb7fe732008f0bfb682a1e3196cbc8731aa881c1c20548a24d7e,results/simulation/t1-icarus-01/tb_c880_g32_t1/simulation.log
+tb_c880_g64_t1,iverilog,PASS,3221225477,0,144.797,519db9d3b308fdb44669d56f54bf8bc732e57f1681f24d967c4ff315e93bcab6,results/simulation/t1-icarus-01/tb_c880_g64_t1/simulation.log
+tb_c1908_g8_t1,iverilog,PASS,3221225477,0,22.906,bb9e281115a92e14478eff95de52c7c3006a62a82d98c4c4b66978b1a8c931f5,results/simulation/t1-icarus-01/tb_c1908_g8_t1/simulation.log
+tb_c1908_g16_t1,iverilog,PASS,3221225477,0,25.703,585c63449d6cdb39c11de6268289fa11ddd5f50277ceb617fa30de7cc9cb3daa,results/simulation/t1-icarus-01/tb_c1908_g16_t1/simulation.log
+tb_c1908_g32_t1,iverilog,PASS,3221225477,0,70.281,dd9f18debc1ac901e167e9e4e7aeb0d113b8f41450c8a012a30a36d3a623120f,results/simulation/t1-icarus-01/tb_c1908_g32_t1/simulation.log
+tb_c1908_g64_t1,iverilog,PASS,3221225477,0,203.469,9d3922d3519b78078846481267095e32feebee365f9e3e8f32d4e9732dbf5087,results/simulation/t1-icarus-01/tb_c1908_g64_t1/simulation.log

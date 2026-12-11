@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vivado",
+    "-version"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\vivado.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\preflight\\corrected-01",
+  "started_utc": "2026-11-27T09:46:25.077937+00:00",
+  "seconds": 10.531,
+  "timeout_s": 180,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "c830f686cedad60f0a374b7e48a57b71e11a2a24311003aa3fe02c75b5b711b6"
+}

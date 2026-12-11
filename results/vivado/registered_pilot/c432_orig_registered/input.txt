@@ -1,0 +1,10 @@
+C:/HST/GateLock_Antigravity/GateLock_Base_Paper
+c432_orig_registered
+xc7a35tcpg236-1
+10
+vivado/constraints/registered.xdc
+-
+power_tb/dut
+registered
+generated/c432/c432_orig.sv
+vivado/wrappers/c432_orig_registered.sv

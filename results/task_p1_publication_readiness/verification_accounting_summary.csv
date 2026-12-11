@@ -1,0 +1,5 @@
+benchmark,planned_rtl_invocations,successful_rtl_invocations,failed_rtl_invocations,primary_rtl_invocations_passed,secondary_rtl_invocations_passed,first_attempt_pass,unique_configs_requiring_retries,retried_configs_passed,retried_configs_failed,passed_on_attempt_2,passed_on_attempt_3,total_compiler_attempts,individual_retry_events,planned_metric_cross_checks,successful_metric_cross_checks,primary_metric_cross_checks,secondary_metric_cross_checks,formal_checks_passed,yosys_synth_passed
+c432,52,51,1,36/36,15/16,44,8,7,1,5,2,63,11,208,204,144/144,60/64,38/38,37/37
+c880,52,52,0,36/36,16/16,43,9,9,0,8,1,62,10,208,208,144/144,64/64,38/38,37/37
+c1908,52,52,0,36/36,16/16,46,6,6,0,4,2,60,8,208,208,144/144,64/64,38/38,37/37
+ALL_TOTAL,156,155,1,108/108,47/48,133,23,22,1,17,5,185,29,624,620,432/432,188/192,114/114,111/111

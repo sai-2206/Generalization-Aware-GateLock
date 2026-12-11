@@ -1,0 +1,2 @@
+case,check,status,compile_exit,simulation_exit,seconds,source_sha256,artifact
+tb_c1908_g64,xsim,PASS,0,0,1563.078,01f268e8e4996cc662282ba92896bbd0b6ecc0076e969e20d46adc5bc8409e2f,results/simulation/group3_xsim_g64/tb_c1908_g64/simulation.log

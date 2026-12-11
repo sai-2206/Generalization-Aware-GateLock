@@ -1,0 +1,105 @@
+{
+  "benchmark": "c432",
+  "method_id": "gen_aware",
+  "python": "3.12.10",
+  "source_sha256": "4da2c4c5bdba581ca26aa235d8748359526e75802b9dc75dff902ef592aaf941",
+  "gates": 8,
+  "external_key_bits": 16,
+  "logical_memory_bits": 32,
+  "metadata": {
+    "lambda": 5.0,
+    "alpha": 1.0,
+    "num_folds": 5,
+    "frozen_utc": "2026-11-29T13:47:22.805545+00:00"
+  },
+  "selected": [
+    {
+      "index": 0,
+      "source_line": 205,
+      "source_gate_index": 153,
+      "output": "422",
+      "op": "NAND",
+      "a": "386",
+      "b": "417",
+      "k1": 0,
+      "k2": 1
+    },
+    {
+      "index": 1,
+      "source_line": 204,
+      "source_gate_index": 152,
+      "output": "421",
+      "op": "NOR",
+      "a": "415",
+      "b": "416",
+      "k1": 2,
+      "k2": 3
+    },
+    {
+      "index": 2,
+      "source_line": 121,
+      "source_gate_index": 69,
+      "output": "264",
+      "op": "NAND",
+      "a": "227",
+      "b": "183",
+      "k1": 4,
+      "k2": 5
+    },
+    {
+      "index": 3,
+      "source_line": 79,
+      "source_gate_index": 27,
+      "output": "177",
+      "op": "NAND",
+      "a": "146",
+      "b": "95",
+      "k1": 6,
+      "k2": 7
+    },
+    {
+      "index": 4,
+      "source_line": 130,
+      "source_gate_index": 78,
+      "output": "289",
+      "op": "NAND",
+      "a": "230",
+      "b": "186",
+      "k1": 8,
+      "k2": 9
+    },
+    {
+      "index": 5,
+      "source_line": 111,
+      "source_gate_index": 59,
+      "output": "250",
+      "op": "NAND",
+      "a": "213",
+      "b": "24",
+      "k1": 10,
+      "k2": 11
+    },
+    {
+      "index": 6,
+      "source_line": 120,
+      "source_gate_index": 68,
+      "output": "263",
+      "op": "NAND",
+      "a": "224",
+      "b": "158",
+      "k1": 12,
+      "k2": 13
+    },
+    {
+      "index": 7,
+      "source_line": 156,
+      "source_gate_index": 104,
+      "output": "336",
+      "op": "NAND",
+      "a": "319",
+      "b": "21",
+      "k1": 14,
+      "k2": 15
+    }
+  ]
+}

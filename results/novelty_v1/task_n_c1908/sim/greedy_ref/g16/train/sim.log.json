@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "sim.vvp"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\vvp.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\novelty_v1\\task_n_c1908\\sim\\greedy_ref\\g16\\train",
+  "started_utc": "2026-11-29T14:17:14.504406+00:00",
+  "seconds": 9.641,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "bbb756e9c1a361ed8f57cd4a30b5c29bf53e9cce36c1f3a5d7c3b6eba03f8eb5"
+}

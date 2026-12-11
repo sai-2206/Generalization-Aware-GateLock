@@ -1,0 +1,3 @@
+case,check,status,compile_exit,simulation_exit,seconds,source_sha256,artifact
+tb_c880_g32,iverilog,PASS,0,0,1581.484,6ba5d8c1ecce0e3444f656c2d4c1310d27dbb9ce848c2d716a92195d0e9f39d9,results/simulation/group2_iverilog_rem/tb_c880_g32/simulation.log
+tb_c880_g64,iverilog,TIMEOUT,0,,3601.485,67b6a7f79fb8ec6b0d2c5cd7b3ccc8a0e02b91095e704f9d61bde3130c52c788,results/simulation/group2_iverilog_rem/tb_c880_g64/simulation.log

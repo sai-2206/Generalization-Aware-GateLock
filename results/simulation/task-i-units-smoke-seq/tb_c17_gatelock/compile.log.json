@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "iverilog",
+    "-g2012",
+    "-s",
+    "tb_c17_gatelock",
+    "-o",
+    "sim.vvp",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/key_mem.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/c17/c17_gatelock_top.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/c17/c17_locked.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/c17/c17_orig.sv",
+    "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/verification/tb/tb_c17_gatelock.sv"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\task-i-units-smoke-seq\\tb_c17_gatelock",
+  "started_utc": "2026-11-29T13:03:16.687100+00:00",
+  "seconds": 0.109,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "ea6643b89e574796021f0d4e4514c544e145ecc31ebecc6e02bb0fc6dbaa56f3"
+}

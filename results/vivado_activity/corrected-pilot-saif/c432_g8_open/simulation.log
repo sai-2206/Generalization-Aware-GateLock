@@ -1,0 +1,4 @@
+['xsim', 'power_snapshot', '-tclbatch', 'C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\vivado\\tcl\\xsim_activity.tcl', '-testplusarg', 'vectors=C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\generated\\c432\\vectors.mem', '-testplusarg', 'keys=C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\vivado\\activity\\c432_g8_open\\keys.mem']
+executable=C:\Users\thali\Vivado\2023.2\bin\xsim.bat initialization=C:\Users\thali\Vivado\2023.2\settings64.bat cwd=C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\results\vivado_activity\corrected-pilot-saif\c432_g8_open
+ECHO is off.
+ECHO is off.

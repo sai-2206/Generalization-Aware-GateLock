@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "iverilog",
+    "-g2012",
+    "-s",
+    "tb_c1908_g32",
+    "-o",
+    "sim.vvp",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/c1908_orig.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g32/c1908_g32_open.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g32/c1908_g32_top.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g32/c1908_g32_activity_fixture.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c1908/g32/tb_c1908_g32.sv"
+  ],
+  "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+  "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\group3_iverilog\\tb_c1908_g32",
+  "started_utc": "2026-11-28T10:10:22.972518+00:00",
+  "seconds": 0.907,
+  "timeout_s": 3600,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "9da462eeb24fdff0dc9c09f9d63667d32668b7f20e23ecc7fba89141db7a51dd"
+}

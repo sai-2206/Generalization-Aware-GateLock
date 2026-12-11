@@ -1,0 +1,3 @@
+read_verilog "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/verification/formal/smoke.sv"
+prep -top unequal
+sat -falsify -prove mismatch 0 -show-inputs

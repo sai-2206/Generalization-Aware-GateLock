@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "xvlog",
+    "-sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado_activity/task_h_activity/c880_orig/timescale-0-c880_orig.sv",
+    "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/vivado/activity/c880_orig/power_tb.sv"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xvlog.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\vivado_activity\\task_h_activity\\c880_orig",
+  "started_utc": "2026-11-28T18:10:38.947784+00:00",
+  "seconds": 3.953,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "7028cbe3185c6b1a496ce08db62aafbffdccd8259bca3eafa1628dd8dbdab0ac"
+}

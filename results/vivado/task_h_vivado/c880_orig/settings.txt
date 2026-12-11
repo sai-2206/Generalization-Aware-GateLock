@@ -1,0 +1,9 @@
+version=2023.2
+top=c880_orig
+part=xc7a35tcpg236-1
+period_ns=10
+constraint=C:/HST/GateLock_Antigravity/GateLock_Base_Paper/vivado/constraints/core.xdc
+mode=out_of_context
+measurement=core
+voltage_temperature=Vivado defaults
+activity=SAIF (C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado_activity/task_h_activity/c880_orig.saif, strip power_tb/dut)

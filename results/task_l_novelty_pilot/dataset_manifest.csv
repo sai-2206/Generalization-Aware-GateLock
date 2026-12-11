@@ -1,0 +1,5 @@
+benchmark,split,relative_path,vector_count,unique_count,bit_width,rng_seed,collisions_skipped,size_bytes,sha256,usage_policy
+c432,train,novelty_v1/datasets/c432/train_vectors.mem,10000,10000,36,gatelock:novelty_v1:c432:train:v1,0,380000,ca8f6143edabd4262f9a095882c7eceeb6ab2994015800f36963c571da9e3b4d,selector scoring and cross-fold tuning
+c432,val,novelty_v1/datasets/c432/val_vectors.mem,5000,5000,36,gatelock:novelty_v1:c432:val:v1,0,190000,91fcdb1e6bd7b070cac245805877a2a17d60f067225e101e0d02870ca262ab02,hyperparameter selection and validation checks
+c432,test,novelty_v1/datasets/c432/test_vectors.mem,5000,5000,36,gatelock:novelty_v1:c432:test:v1,0,190000,5a8b4777b836c6367db6e9639e94e5469387e89ae7638eecab60e8c3e402f5bf,held-out final reporting only (locked from selection/tuning)
+c432,historical_baseline,generated/c432/vectors.mem,20000,20000,36,gatelock:bench:c432:1 (plus all-0 and all-1 boundary vectors),0,740000,c2fc5b1415fb7fe01307049086999449a76249ca9a2a70d68a3336bfd148697d,frozen Task A-J reference set (read-only cross-check)

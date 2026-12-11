@@ -1,0 +1,294 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Sat Nov 28 22:07:59 2026
+| Host         : ANU running 64-bit major release  (build 9200)
+| Command      : report_timing -from [get_ports -quiet data_i*] -to [all_outputs] -delay_type max -max_paths 5 -file C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado/task_g_pilot_vectorless/c432_orig/route/timing_data.rpt
+| Design       : c432_orig
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.082ns  (required time - arrival time)
+  Source:                 data_i[7]
+                            (input port clocked by IO_VIRTUAL  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            data_o[3]
+                            (output port clocked by IO_VIRTUAL  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             IO_VIRTUAL
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (IO_VIRTUAL rise@10.000ns - IO_VIRTUAL rise@0.000ns)
+  Data Path Delay:        8.057ns  (logic 1.116ns (13.852%)  route 6.941ns (86.148%))
+  Logic Levels:           9  (LUT4=3 LUT5=1 LUT6=5)
+  Input Delay:            1.000ns
+  Output Delay:           1.000ns
+  Clock Uncertainty:      0.025ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock IO_VIRTUAL rise edge)
+                                                      0.000     0.000 r  
+                         ideal clock network latency
+                                                      0.000     0.000    
+                         input delay                  1.000     1.000    
+                                                      0.000     1.000 f  data_i[7] (IN)
+                         net (fo=4, unset)            0.973     1.973    data_i[7]
+    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     2.097 r  data_o[0]_INST_0_i_2/O
+                         net (fo=1, routed)           0.570     2.667    data_o[0]_INST_0_i_2_n_4323
+    SLICE_X0Y33          LUT6 (Prop_lut6_I3_O)        0.124     2.791 r  data_o[0]_INST_0/O
+                         net (fo=27, routed)          0.707     3.498    data_o[0]
+    SLICE_X0Y32          LUT4 (Prop_lut4_I1_O)        0.124     3.622 f  data_o[1]_INST_0_i_1/O
+                         net (fo=2, routed)           0.652     4.274    n_279
+    SLICE_X0Y32          LUT6 (Prop_lut6_I0_O)        0.124     4.398 r  data_o[1]_INST_0/O
+                         net (fo=15, routed)          0.662     5.060    data_o[1]
+    SLICE_X3Y33          LUT6 (Prop_lut6_I1_O)        0.124     5.184 f  data_o[2]_INST_0_i_1/O
+                         net (fo=1, routed)           0.810     5.994    n_3560
+    SLICE_X2Y34          LUT6 (Prop_lut6_I0_O)        0.124     6.118 f  data_o[2]_INST_0/O
+                         net (fo=9, routed)           0.457     6.575    data_o[2]
+    SLICE_X3Y35          LUT4 (Prop_lut4_I2_O)        0.124     6.699 f  data_o[3]_INST_0_i_4/O
+                         net (fo=1, routed)           0.789     7.489    data_o[3]_INST_0_i_4_n_4323
+    SLICE_X0Y35          LUT5 (Prop_lut5_I0_O)        0.124     7.613 r  data_o[3]_INST_0_i_2/O
+                         net (fo=1, routed)           0.347     7.960    data_o[3]_INST_0_i_2_n_4323
+    SLICE_X0Y35          LUT6 (Prop_lut6_I3_O)        0.124     8.084 r  data_o[3]_INST_0/O
+                         net (fo=0)                   0.973     9.057    data_o[3]
+                                                                      r  data_o[3] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock IO_VIRTUAL rise edge)
+                                                     10.000    10.000 r  
+                         ideal clock network latency
+                                                      0.000    10.000    
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.025     9.975    
+                         output delay                -1.000     8.975    
+  -------------------------------------------------------------------
+                         required time                          8.975    
+                         arrival time                          -9.057    
+  -------------------------------------------------------------------
+                         slack                                 -0.082    
+
+Slack (MET) :             0.167ns  (required time - arrival time)
+  Source:                 data_i[7]
+                            (input port clocked by IO_VIRTUAL  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            data_o[5]
+                            (output port clocked by IO_VIRTUAL  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             IO_VIRTUAL
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (IO_VIRTUAL rise@10.000ns - IO_VIRTUAL rise@0.000ns)
+  Data Path Delay:        7.808ns  (logic 1.116ns (14.292%)  route 6.692ns (85.708%))
+  Logic Levels:           9  (LUT2=1 LUT4=3 LUT5=1 LUT6=4)
+  Input Delay:            1.000ns
+  Output Delay:           1.000ns
+  Clock Uncertainty:      0.025ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock IO_VIRTUAL rise edge)
+                                                      0.000     0.000 r  
+                         ideal clock network latency
+                                                      0.000     0.000    
+                         input delay                  1.000     1.000    
+                                                      0.000     1.000 f  data_i[7] (IN)
+                         net (fo=4, unset)            0.973     1.973    data_i[7]
+    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     2.097 r  data_o[0]_INST_0_i_2/O
+                         net (fo=1, routed)           0.570     2.667    data_o[0]_INST_0_i_2_n_4323
+    SLICE_X0Y33          LUT6 (Prop_lut6_I3_O)        0.124     2.791 r  data_o[0]_INST_0/O
+                         net (fo=27, routed)          0.707     3.498    data_o[0]
+    SLICE_X0Y32          LUT4 (Prop_lut4_I1_O)        0.124     3.622 f  data_o[1]_INST_0_i_1/O
+                         net (fo=2, routed)           0.652     4.274    n_279
+    SLICE_X0Y32          LUT6 (Prop_lut6_I0_O)        0.124     4.398 r  data_o[1]_INST_0/O
+                         net (fo=15, routed)          0.662     5.060    data_o[1]
+    SLICE_X3Y33          LUT6 (Prop_lut6_I1_O)        0.124     5.184 f  data_o[2]_INST_0_i_1/O
+                         net (fo=1, routed)           0.810     5.994    n_3560
+    SLICE_X2Y34          LUT6 (Prop_lut6_I0_O)        0.124     6.118 f  data_o[2]_INST_0/O
+                         net (fo=9, routed)           0.378     6.496    data_o[2]
+    SLICE_X0Y34          LUT5 (Prop_lut5_I4_O)        0.124     6.620 f  data_o[6]_INST_0_i_1/O
+                         net (fo=2, routed)           0.409     7.029    n_381
+    SLICE_X3Y35          LUT2 (Prop_lut2_I0_O)        0.124     7.153 f  data_o[5]_INST_0_i_2/O
+                         net (fo=3, routed)           0.559     7.711    p_32_in
+    SLICE_X1Y34          LUT4 (Prop_lut4_I2_O)        0.124     7.835 r  data_o[5]_INST_0/O
+                         net (fo=0)                   0.973     8.808    data_o[5]
+                                                                      r  data_o[5] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock IO_VIRTUAL rise edge)
+                                                     10.000    10.000 r  
+                         ideal clock network latency
+                                                      0.000    10.000    
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.025     9.975    
+                         output delay                -1.000     8.975    
+  -------------------------------------------------------------------
+                         required time                          8.975    
+                         arrival time                          -8.808    
+  -------------------------------------------------------------------
+                         slack                                  0.167    
+
+Slack (MET) :             0.282ns  (required time - arrival time)
+  Source:                 data_i[7]
+                            (input port clocked by IO_VIRTUAL  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            data_o[6]
+                            (output port clocked by IO_VIRTUAL  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             IO_VIRTUAL
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (IO_VIRTUAL rise@10.000ns - IO_VIRTUAL rise@0.000ns)
+  Data Path Delay:        7.693ns  (logic 0.992ns (12.896%)  route 6.701ns (87.104%))
+  Logic Levels:           8  (LUT4=2 LUT5=1 LUT6=5)
+  Input Delay:            1.000ns
+  Output Delay:           1.000ns
+  Clock Uncertainty:      0.025ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock IO_VIRTUAL rise edge)
+                                                      0.000     0.000 r  
+                         ideal clock network latency
+                                                      0.000     0.000    
+                         input delay                  1.000     1.000    
+                                                      0.000     1.000 f  data_i[7] (IN)
+                         net (fo=4, unset)            0.973     1.973    data_i[7]
+    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     2.097 r  data_o[0]_INST_0_i_2/O
+                         net (fo=1, routed)           0.570     2.667    data_o[0]_INST_0_i_2_n_4323
+    SLICE_X0Y33          LUT6 (Prop_lut6_I3_O)        0.124     2.791 r  data_o[0]_INST_0/O
+                         net (fo=27, routed)          0.707     3.498    data_o[0]
+    SLICE_X0Y32          LUT4 (Prop_lut4_I1_O)        0.124     3.622 f  data_o[1]_INST_0_i_1/O
+                         net (fo=2, routed)           0.652     4.274    n_279
+    SLICE_X0Y32          LUT6 (Prop_lut6_I0_O)        0.124     4.398 r  data_o[1]_INST_0/O
+                         net (fo=15, routed)          0.662     5.060    data_o[1]
+    SLICE_X3Y33          LUT6 (Prop_lut6_I1_O)        0.124     5.184 f  data_o[2]_INST_0_i_1/O
+                         net (fo=1, routed)           0.810     5.994    n_3560
+    SLICE_X2Y34          LUT6 (Prop_lut6_I0_O)        0.124     6.118 f  data_o[2]_INST_0/O
+                         net (fo=9, routed)           0.378     6.496    data_o[2]
+    SLICE_X0Y34          LUT5 (Prop_lut5_I4_O)        0.124     6.620 f  data_o[6]_INST_0_i_1/O
+                         net (fo=2, routed)           0.976     7.596    n_381
+    SLICE_X5Y34          LUT6 (Prop_lut6_I0_O)        0.124     7.720 r  data_o[6]_INST_0/O
+                         net (fo=0)                   0.973     8.693    data_o[6]
+                                                                      r  data_o[6] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock IO_VIRTUAL rise edge)
+                                                     10.000    10.000 r  
+                         ideal clock network latency
+                                                      0.000    10.000    
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.025     9.975    
+                         output delay                -1.000     8.975    
+  -------------------------------------------------------------------
+                         required time                          8.975    
+                         arrival time                          -8.693    
+  -------------------------------------------------------------------
+                         slack                                  0.282    
+
+Slack (MET) :             0.408ns  (required time - arrival time)
+  Source:                 data_i[7]
+                            (input port clocked by IO_VIRTUAL  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            data_o[4]
+                            (output port clocked by IO_VIRTUAL  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             IO_VIRTUAL
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (IO_VIRTUAL rise@10.000ns - IO_VIRTUAL rise@0.000ns)
+  Data Path Delay:        7.567ns  (logic 1.116ns (14.749%)  route 6.451ns (85.251%))
+  Logic Levels:           9  (LUT2=1 LUT4=3 LUT5=1 LUT6=4)
+  Input Delay:            1.000ns
+  Output Delay:           1.000ns
+  Clock Uncertainty:      0.025ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock IO_VIRTUAL rise edge)
+                                                      0.000     0.000 r  
+                         ideal clock network latency
+                                                      0.000     0.000    
+                         input delay                  1.000     1.000    
+                                                      0.000     1.000 f  data_i[7] (IN)
+                         net (fo=4, unset)            0.973     1.973    data_i[7]
+    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     2.097 r  data_o[0]_INST_0_i_2/O
+                         net (fo=1, routed)           0.570     2.667    data_o[0]_INST_0_i_2_n_4323
+    SLICE_X0Y33          LUT6 (Prop_lut6_I3_O)        0.124     2.791 r  data_o[0]_INST_0/O
+                         net (fo=27, routed)          0.707     3.498    data_o[0]
+    SLICE_X0Y32          LUT4 (Prop_lut4_I1_O)        0.124     3.622 f  data_o[1]_INST_0_i_1/O
+                         net (fo=2, routed)           0.652     4.274    n_279
+    SLICE_X0Y32          LUT6 (Prop_lut6_I0_O)        0.124     4.398 r  data_o[1]_INST_0/O
+                         net (fo=15, routed)          0.662     5.060    data_o[1]
+    SLICE_X3Y33          LUT6 (Prop_lut6_I1_O)        0.124     5.184 f  data_o[2]_INST_0_i_1/O
+                         net (fo=1, routed)           0.810     5.994    n_3560
+    SLICE_X2Y34          LUT6 (Prop_lut6_I0_O)        0.124     6.118 f  data_o[2]_INST_0/O
+                         net (fo=9, routed)           0.378     6.496    data_o[2]
+    SLICE_X0Y34          LUT5 (Prop_lut5_I4_O)        0.124     6.620 f  data_o[6]_INST_0_i_1/O
+                         net (fo=2, routed)           0.409     7.029    n_381
+    SLICE_X3Y35          LUT2 (Prop_lut2_I0_O)        0.124     7.153 f  data_o[5]_INST_0_i_2/O
+                         net (fo=3, routed)           0.317     7.470    p_32_in
+    SLICE_X3Y33          LUT4 (Prop_lut4_I2_O)        0.124     7.594 r  data_o[4]_INST_0/O
+                         net (fo=0)                   0.973     8.567    data_o[4]
+                                                                      r  data_o[4] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock IO_VIRTUAL rise edge)
+                                                     10.000    10.000 r  
+                         ideal clock network latency
+                                                      0.000    10.000    
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.025     9.975    
+                         output delay                -1.000     8.975    
+  -------------------------------------------------------------------
+                         required time                          8.975    
+                         arrival time                          -8.567    
+  -------------------------------------------------------------------
+                         slack                                  0.408    
+
+Slack (MET) :             1.884ns  (required time - arrival time)
+  Source:                 data_i[7]
+                            (input port clocked by IO_VIRTUAL  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            data_o[2]
+                            (output port clocked by IO_VIRTUAL  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             IO_VIRTUAL
+  Path Type:              Max at Slow Process Corner
+  Requirement:            10.000ns  (IO_VIRTUAL rise@10.000ns - IO_VIRTUAL rise@0.000ns)
+  Data Path Delay:        6.091ns  (logic 0.744ns (12.215%)  route 5.347ns (87.785%))
+  Logic Levels:           6  (LUT4=2 LUT6=4)
+  Input Delay:            1.000ns
+  Output Delay:           1.000ns
+  Clock Uncertainty:      0.025ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock IO_VIRTUAL rise edge)
+                                                      0.000     0.000 r  
+                         ideal clock network latency
+                                                      0.000     0.000    
+                         input delay                  1.000     1.000    
+                                                      0.000     1.000 f  data_i[7] (IN)
+                         net (fo=4, unset)            0.973     1.973    data_i[7]
+    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     2.097 r  data_o[0]_INST_0_i_2/O
+                         net (fo=1, routed)           0.570     2.667    data_o[0]_INST_0_i_2_n_4323
+    SLICE_X0Y33          LUT6 (Prop_lut6_I3_O)        0.124     2.791 r  data_o[0]_INST_0/O
+                         net (fo=27, routed)          0.707     3.498    data_o[0]
+    SLICE_X0Y32          LUT4 (Prop_lut4_I1_O)        0.124     3.622 f  data_o[1]_INST_0_i_1/O
+                         net (fo=2, routed)           0.652     4.274    n_279
+    SLICE_X0Y32          LUT6 (Prop_lut6_I0_O)        0.124     4.398 r  data_o[1]_INST_0/O
+                         net (fo=15, routed)          0.662     5.060    data_o[1]
+    SLICE_X3Y33          LUT6 (Prop_lut6_I1_O)        0.124     5.184 r  data_o[2]_INST_0_i_1/O
+                         net (fo=1, routed)           0.810     5.994    n_3560
+    SLICE_X2Y34          LUT6 (Prop_lut6_I0_O)        0.124     6.118 r  data_o[2]_INST_0/O
+                         net (fo=9, unset)            0.973     7.091    data_o[2]
+                                                                      r  data_o[2] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock IO_VIRTUAL rise edge)
+                                                     10.000    10.000 r  
+                         ideal clock network latency
+                                                      0.000    10.000    
+                         clock pessimism              0.000    10.000    
+                         clock uncertainty           -0.025     9.975    
+                         output delay                -1.000     8.975    
+  -------------------------------------------------------------------
+                         required time                          8.975    
+                         arrival time                          -7.091    
+  -------------------------------------------------------------------
+                         slack                                  1.884    
+
+
+
+

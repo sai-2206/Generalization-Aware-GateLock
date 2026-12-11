@@ -1,0 +1,430 @@
+['yosys', '-s', 'prove.ys']
+executable=C:\VLSI_Tools\oss-cad-suite\bin\yosys.exe initialization=C:\VLSI_Tools\oss-cad-suite\environment.bat cwd=C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\results\formal\corrected-formal\c1908_original_generated
+Failed to create file “C:\VLSI_Tools\oss-cad-suite\lib\gdk-pixbuf-2.0\2.10.0\loaders.cache.B7TMZ3”: Permission denied
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+128 (git sha1 8759daead, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `prove.ys' --
+
+1. Executing Verilog-2005 frontend: C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/generated/c1908/c1908_orig.sv
+Parsing SystemVerilog input from `C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/generated/c1908/c1908_orig.sv' to AST representation.
+Generating RTLIL representation for module `\c1908_orig'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: miter.sv
+Parsing SystemVerilog input from `miter.sv' to AST representation.
+Generating RTLIL representation for module `\bench_ref'.
+Generating RTLIL representation for module `\miter'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \c1908_orig
+Used module:     \bench_ref
+
+3.2. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \c1908_orig
+Used module:     \bench_ref
+Removed 0 unused modules.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \c1908_orig
+Used module:     \bench_ref
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \c1908_orig
+Used module:     \bench_ref
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+Optimizing module bench_ref.
+<suppressed ~170 debug messages>
+Optimizing module c1908_orig.
+<suppressed ~170 debug messages>
+
+4.3. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Checking module bench_ref...
+Checking module c1908_orig...
+Found and reported 0 problems.
+
+4.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module bench_ref.
+Deleting now unused module c1908_orig.
+<suppressed ~2 debug messages>
+
+4.5. Executing FUTURE pass.
+
+4.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+4.7. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Found and reported 0 problems.
+
+4.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 46 unused cells and 1665 unused wires.
+<suppressed ~93 debug messages>
+
+4.9. Executing OPT pass (performing simple optimizations).
+
+4.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+4.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 2164 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1907 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1734 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1623 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1523 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1411 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1356 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1317 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1282 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1256 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1237 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1224 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1212 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1195 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1180 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1172 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1163 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1150 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1137 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1127 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1118 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1111 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1103 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1092 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1086 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1082 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1073 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1063 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1055 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1043 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 1022 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 997 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 967 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 933 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 901 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 881 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 862 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 848 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 845 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 842 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 839 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 836 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 832 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 821 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 804 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 789 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 781 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 771 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 760 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 751 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 748 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 745 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 744 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 743 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+<suppressed ~4263 debug messages>
+Removed a total of 1421 cells.
+
+4.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+4.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 743 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+4.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 637 unused wires.
+<suppressed ~1 debug messages>
+
+4.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+4.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+4.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 743 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+4.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+4.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+4.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+4.10. Executing WREDUCE pass (reducing word size of cells).
+
+4.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+4.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.13. Executing OPT pass (performing simple optimizations).
+
+4.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+4.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 743 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+4.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+4.13.4. Finished fast OPT passes.
+
+4.14. Executing SORT pass.
+
+4.15. Printing statistics.
+
+=== miter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2014 wires
+     2230 wire bits
+     1722 public wires
+     1914 public wire bits
+        2 ports
+       34 port bits
+      743 cells
+      413   $and
+      325   $not
+        1   $or
+        1   $reduce_or
+        2   $scopeinfo
+        1   $xor
+
+4.16. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Found and reported 0 problems.
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~5 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 741 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 741 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_SHARE pass.
+
+5.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+5.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+5.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+5.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 741 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+5.14. Executing OPT_SHARE pass.
+
+5.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+5.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+5.18. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 741 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \a
+Import show expression: \b
+Import show expression: \data_i
+Import show expression: \mismatch
+
+Solving problem with 3405 variables and 8636 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: cb370aad41
+Yosys 0.71+128 (git sha1 8759daead, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 3% 9x opt_expr (0 sec), 3% 7x opt_merge (0 sec), ...

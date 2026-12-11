@@ -1,0 +1,19 @@
+--- tb_small_orig.sv
++++ tb_small.sv
+@@ -65,7 +65,7 @@
+         for (dip=1; dip<=3; dip=dip+1) begin
+
+             for (integer k=0; k<4; k=k+1)
+
+                 if (expected[4*k+dip][1] != plain[dip][1]) survivors[k]=0;
+
+-            $display("TABLE_II,%02b,%04b",dip[1:0],survivors);
+
++            $display("TABLE_II,%02b,%04b",dip,survivors);
+
+             if (survivors !== ((dip==1) ? 4'b0011 : (dip==2) ? 4'b0010 : 4'b0000))
+
+                 $fatal(1,"Table II elimination discrepancy");
+
+         end
+

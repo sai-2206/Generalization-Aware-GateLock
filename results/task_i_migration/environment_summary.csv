@@ -1,0 +1,16 @@
+component_id,component_name,version_or_path,status,details
+project_root,Project Root,S:\HST\GateLock_Antigravity\GateLock_Base_Paper,PASS,Active workspace root verified
+python_exe,Python Executable,S:\HST\gatelock_env312\Scripts\python.exe,PASS,First python on PATH via setup_environment.bat
+python_version,Python Version,3.12.10,PASS,"3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+pip_check,Python pip check,No broken requirements found.,PASS,Verified against requirements.txt
+pkg_python_sat,python-sat,1.9.dev25,PASS,Minisat22 SAT/UNSAT controls passed
+pkg_numpy,numpy,2.5.5,PASS,Imported cleanly
+pkg_matplotlib,matplotlib,3.11.2,PASS,Imported cleanly
+oss_cad_suite_root,OSS CAD Suite Root,S:\VLSI_Tools\oss-cad-suite,PASS,Initialized via setup_environment.bat and toolchain.py
+tool_yosys,Yosys,"Yosys 0.71+140 (git sha1 0aea618d4, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",PASS,exit=0
+tool_iverilog,Icarus Verilog,Icarus Verilog version 14.0 (devel) (s20260301-1296-ga2f4a3ac1-dirty),PASS,exit=0
+tool_vvp,VVP Runtime,Icarus Verilog runtime version 14.0 (devel) (s20260301-1296-ga2f4a3ac1-dirty),PASS,exit=0
+tool_vivado,AMD Vivado,N/A,SKIPPED,Intentionally skipped (software-only evaluation scope)
+tool_xvlog,Vivado xvlog,N/A,SKIPPED,Intentionally skipped (software-only evaluation scope)
+tool_xelab,Vivado xelab,N/A,SKIPPED,Intentionally skipped (software-only evaluation scope)
+tool_xsim,Vivado xsim,N/A,SKIPPED,Intentionally skipped (software-only evaluation scope)

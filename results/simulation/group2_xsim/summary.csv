@@ -1,0 +1,5 @@
+case,check,status,compile_exit,simulation_exit,seconds,source_sha256,artifact
+tb_c880_g8,xsim,PASS,0,0,81.016,a17dfe59254ba1adbafcf003d1bb10ed4af43a2ab1cafdfdbd493f0f012cf8d3,results/simulation/group2_xsim/tb_c880_g8/simulation.log
+tb_c880_g16,xsim,PASS,0,0,124.407,323e05a6cf102c818aabfdff5290a1e550d85d8641b06337ed083a687c745577,results/simulation/group2_xsim/tb_c880_g16/simulation.log
+tb_c880_g32,xsim,PASS,0,0,214.015,6ba5d8c1ecce0e3444f656c2d4c1310d27dbb9ce848c2d716a92195d0e9f39d9,results/simulation/group2_xsim/tb_c880_g32/simulation.log
+tb_c880_g64,xsim,TIMEOUT,0,,317.907,67b6a7f79fb8ec6b0d2c5cd7b3ccc8a0e02b91095e704f9d61bde3130c52c788,results/simulation/group2_xsim/tb_c880_g64/simulation.log

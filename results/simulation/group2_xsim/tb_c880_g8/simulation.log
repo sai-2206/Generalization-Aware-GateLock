@@ -1,0 +1,41 @@
+['xsim', 'tb_c880_g8', '-tclbatch', 'waves.tcl', '-wdb', 'sample.wdb', '-testplusarg', 'vectors=C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c880/vectors.mem']
+executable=C:\Users\thali\Vivado\2023.2\bin\xsim.bat initialization=C:\Users\thali\Vivado\2023.2\settings64.bat cwd=C:\HST\GateLock_Antigravity\GateLock_Base_Paper\results\simulation\group2_xsim\tb_c880_g8
+ECHO is off.
+ECHO is off.
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_c880_g8/xsim_script.tcl
+# xsim {tb_c880_g8} -testplusarg vectors=C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c880/vectors.mem -wdb {sample.wdb} -autoloadwcfg -tclbatch {waves.tcl}
+Time resolution is 1 ps
+source waves.tcl
+## open_vcd sample.vcd
+## log_vcd [get_objects {/tb_c880_g8/x /tb_c880_g8/golden /tb_c880_g8/good /tb_c880_g8/bad}]
+## run 16 ns
+## close_vcd
+## run all
+METRIC,T1,good,0,0,20000,520000
+METRIC,T2,all_bad,20000,62472,20000,520000
+METRIC,T3,0,355,829,20000,520000
+METRIC,T3,1,15079,15079,20000,520000
+METRIC,T3,2,7441,7441,20000,520000
+METRIC,T3,3,11624,13848,20000,520000
+METRIC,T3,4,3994,3994,20000,520000
+METRIC,T3,5,7218,7218,20000,520000
+METRIC,T3,6,8373,11614,20000,520000
+METRIC,T3,7,20000,20000,20000,520000
+METRIC,T4,0000000000000000,14735,24282,20000,520000
+METRIC,T4,1111111111111111,19157,47936,20000,520000
+METRIC,T4,0101010101010101,17431,35608,20000,520000
+METRIC,T4,1101111001000111,19164,46952,20000,520000
+PASS tb_c880_g8
+$finish called at time : 260 us : File "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c880/g08/tb_c880_g8.sv" Line 74
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:59 . Memory (MB): peak = 207.465 ; gain = 0.000
+## quit
+INFO: xsimkernel Simulation Memory Usage: 15000 KB (Peak: 15000 KB), Simulation CPU Usage: 57937 ms
+INFO: [Common 17-206] Exiting xsim at Sat Nov 28 15:03:12 2026...

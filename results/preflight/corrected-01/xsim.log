@@ -1,0 +1,6 @@
+['xsim', '-version']
+executable=C:\Users\thali\Vivado\2023.2\bin\xsim.bat initialization=C:\Users\thali\Vivado\2023.2\settings64.bat cwd=C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\results\preflight\corrected-01
+ECHO is off.
+ECHO is off.
+Vivado Simulator v2023.2
+Copyright 1986-2023 Xilinx, Inc. All Rights Reserved.

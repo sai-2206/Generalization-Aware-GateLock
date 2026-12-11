@@ -1,0 +1,4 @@
+['vvp', 'sim.vvp', '+vectors=C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\generated\\c1908\\vectors.mem', '+wave=sample.vcd']
+METRIC,T1,good,0,0,20000,500000
+PASS tb_c1908_g8_t1
+C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\results\simulation\t1-icarus-01\testbenches\tb_c1908_g8_t1.sv:20: $finish called at 20000000 (1ps)

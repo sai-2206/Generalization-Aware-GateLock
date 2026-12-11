@@ -1,0 +1,2 @@
+case,check,status,generate_exit,compile_exit,simulation_exit,seconds,source_sha256,artifact
+tb_c432_g8,verilator,ERROR,0,1,-1,139.156,91db408aaae920830f80a5ab940f9706e1324f50acce0decdcd6e78dc0b6ee5e,results/simulation/native-test/tb_c432_g8/native_compile.log

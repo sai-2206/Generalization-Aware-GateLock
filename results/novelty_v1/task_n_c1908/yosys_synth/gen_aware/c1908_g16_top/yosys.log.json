@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "yosys",
+    "-s",
+    "synth.ys"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\yosys.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\novelty_v1\\task_n_c1908\\yosys_synth\\gen_aware\\c1908_g16_top",
+  "started_utc": "2026-11-29T14:25:57.660511+00:00",
+  "seconds": 0.484,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "1de5e9a493c5e27a872328fa96e3e09436155b344d01fc09fa8352e6b7131abd"
+}

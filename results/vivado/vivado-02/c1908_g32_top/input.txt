@@ -1,0 +1,15 @@
+C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper
+c1908_g32_top
+xc7a35tcpg236-1
+10
+vivado/constraints/core.xdc
+-
+power_tb/dut
+rtl/gates/locked_and.sv
+rtl/gates/locked_nand.sv
+rtl/gates/locked_or.sv
+rtl/gates/locked_nor.sv
+rtl/gates/locked_xor.sv
+rtl/gates/locked_xnor.sv
+rtl/memory/gl_key2.sv
+generated/c1908/g32/c1908_g32_top.sv

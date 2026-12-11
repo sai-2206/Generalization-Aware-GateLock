@@ -1,0 +1,594 @@
+================================================================================
+TASK L REVIEW BUNDLE — GateLock Novelty Methodology & C432 Validation Pilot
+================================================================================
+
+
+################################################################################
+# FILE: pilot_summary.json (results/novelty_v1/c432_pilot/pilot_summary.json)
+################################################################################
+
+{
+  "completed_utc": "2026-11-29T13:41:06.338161+00:00",
+  "total_wall_seconds": 105.672,
+  "pre_freeze_match": "68/68",
+  "post_freeze_match": "68/68",
+  "dataset_checks": "11/11",
+  "functional_checks_total": 48,
+  "functional_rtl_pass": 48,
+  "functional_py_rtl_match": 48,
+  "formal_checks_total": 14,
+  "formal_pass": 14,
+  "yosys_synth_total": 13,
+  "yosys_synth_pass": 13
+}
+
+
+################################################################################
+# FILE: novelty_v1.json (novelty_v1/config/novelty_v1.json)
+################################################################################
+
+{
+  "version": "1.0.0",
+  "study_title": "Generalization-Aware Fault-Impact-Based Gate Selection for Input-Dependent Logic Locking",
+  "scope": "software_only",
+  "baseline_freeze_manifest": "results/task_j_baseline_closure/baseline_reference_manifest.csv",
+  "baseline_seed": 1,
+  "secondary_random_seeds": [2, 3, 4, 5],
+  "gate_counts": [8, 16, 32, 64],
+  "icarus_jobs": 1,
+  "packed_lanes": 256,
+  "yosys_synth": {
+    "commands": [
+      "hierarchy -check -top {top}",
+      "proc",
+      "flatten",
+      "opt -full",
+      "synth -top {top}",
+      "stat"
+    ],
+    "exclude_cell_types": ["$scopeinfo"],
+    "vivado_required": false,
+    "xsim_required": false
+  },
+  "benchmarks": {
+    "c432": {
+      "bench_path": "benchmarks/original/c432.bench",
+      "npi": 36,
+      "npo": 7,
+      "historical_vectors": "generated/c432/vectors.mem",
+      "split_sizes": {
+        "train": 10000,
+        "val": 5000,
+        "test": 5000
+      },
+      "dataset_seeds": {
+        "train": "gatelock:novelty_v1:c432:train:v1",
+        "val": "gatelock:novelty_v1:c432:val:v1",
+        "test": "gatelock:novelty_v1:c432:test:v1"
+      }
+    }
+  }
+}
+
+
+################################################################################
+# FILE: TASK_L_REPORT.md (results/task_l_novelty_pilot/TASK_L_REPORT.md)
+################################################################################
+
+# TASK L — Novelty Methodology Finalization and C432 Comparative Pilot
+
+**Date:** 2026-11-29  
+**Study Title:** Generalization-Aware Fault-Impact-Based Gate Selection for Input-Dependent Logic Locking  
+**Workspace:** `novelty_v1/` (isolated from frozen Task A–J baseline)  
+**Evaluation Mode:** Software-only (`Python 3.12.10`, `Yosys 0.71+140`, `Icarus Verilog 14.0 devel --jobs 1` sequential; Vivado/XSim intentionally skipped)
+
+---
+
+## 1. Executive Summary
+
+Task L finalized the comparative study methodology ([novelty_methodology_specification.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_l_novelty_pilot/novelty_methodology_specification.md)), established the isolated `novelty_v1/` software-only evaluation infrastructure, generated 20,000 fresh unique C432 input vectors partitioned cleanly into `train` (`10,000`), `val` (`5,000`), and held-out `test` (`5,000`), and validated the complete end-to-end verification, simulation, synthesis, and generalization-gap pipeline against the frozen canonical C432 random baseline (`seed = 1`, $G \in \{8, 16, 32, 64\}$).
+
+**Implementation Status Disclosure:** In strict accordance with Task L scope, Method 1 (frozen `seed=1` random baseline) is fully validated on C432, and the shared evaluation infrastructure (`eval_common.py`, `dataset_gen.py`, `check_baseline_freeze.py`, `run_c432_pilot.py`) is operational. Method 2 (Fault-Impact Greedy Selection), Method 3 (Proposed Generalization-Aware Selection), secondary random seeds (`2..5`), and benchmarks `c880`/`c1908` are **not yet implemented** pending approval of open algorithmic Decisions `L-D1`, `L-D2`, and `L-D3` documented in [novelty_methodology_specification.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_l_novelty_pilot/novelty_methodology_specification.md).
+
+### Validation Summary
+
+| Check Suite | Scope | Result | Supporting Artifact |
+|---|---|---|---|
+| Frozen Baseline Integrity (Pre & Post) | All `68` Task J canonical artifacts | `68/68 MATCH` (pre & post) | [baseline_integrity.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_l_novelty_pilot/baseline_integrity.csv) |
+| C432 Dataset Generation & Disjointness | `10,000` train / `5,000` val / `5,000` test vs `20,000` historical | `11/11 PASS` (`0` overlap) | [dataset_integrity.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_l_novelty_pilot/dataset_integrity.csv) |
+| Sequential Icarus RTL Sim (`T1`–`T4`) & Python Cross-Check | `4` configs $\times$ `3` new splits $\times$ `4` tests | `48/48 PASS`, `48/48 MATCH` | [functional_verification_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_l_novelty_pilot/functional_verification_summary.csv) |
+| Yosys Formal Equivalence (`sat -verify`) | `c432_orig` ref/gen + `4` $\times$ (`open`, `activated`, `fixture`) | `14/14 PASS_EQUIVALENT` | [formal_verification_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_l_novelty_pilot/formal_verification_summary.csv) |
+| Generic Yosys Synthesis (`$scopeinfo` excluded) | `c432_orig` + `4` $\times$ (`_top`, `_open`, `_activity_fixture`) | `13/13 PASS` | [yosys_resource_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_l_novelty_pilot/yosys_resource_summary.csv) |
+
+---
+
+## 2. Phase L2 — Isolated Workspace & Dataset Verification
+
+### 2.1 `novelty_v1/` Workspace Components Created
+- Configuration: [novelty_v1.json](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/config/novelty_v1.json) and [README.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/README.md)
+- Pipeline scripts:
+  - [check_baseline_freeze.py](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/pipeline/check_baseline_freeze.py)
+  - [dataset_gen.py](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/pipeline/dataset_gen.py)
+  - [eval_common.py](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/pipeline/eval_common.py) (imports `bench.py`, `generate.py`, `model_corruption.py`, `sim_packed.py`, `toolchain.py`, `verify.py` read-only)
+  - [run_c432_pilot.py](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/pipeline/run_c432_pilot.py)
+
+### 2.2 C432 Dataset Manifest & Disjointness Proof
+
+| Split | Vectors | Unique | Width | Seed Tag | SHA-256 (Prefix) | Dataset File |
+|---|---:|---:|---:|---|---|---|
+| `train` | `10,000` | `10,000` | `36` | `gatelock:novelty_v1:c432:train:v1` | `ca8f6143edab...` | [train_vectors.mem](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/datasets/c432/train_vectors.mem) |
+| `val` | `5,000` | `5,000` | `36` | `gatelock:novelty_v1:c432:val:v1` | `91fcdb1e6bd7...` | [val_vectors.mem](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/datasets/c432/val_vectors.mem) |
+| `test` | `5,000` | `5,000` | `36` | `gatelock:novelty_v1:c432:test:v1` | `5a8b4777b836...` | [test_vectors.mem](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/datasets/c432/test_vectors.mem) |
+| `historical_baseline` | `20,000` | `20,000` | `36` | `gatelock:bench:c432:1` (frozen) | `c2fc5b1415fb...` | [vectors.mem](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c432/vectors.mem) |
+
+Full digest records and `11/11 PASS` verification checks (`0` collisions skipped; `0` pairwise overlap across `train`, `val`, `test`, and `historical_baseline`) are stored in [dataset_manifest.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_l_novelty_pilot/dataset_manifest.csv) and [dataset_integrity.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_l_novelty_pilot/dataset_integrity.csv).
+
+---
+
+## 3. Phase L3 — C432 Frozen Random Baseline Validation
+
+### 3.1 Fault-Response & Generalization Gap Summary (Seed = 1)
+
+Across all four nested random configurations (`G = 8, 16, 32, 64`) and all splits (`train`, `val`, `test`, `historical_baseline`), golden active simulation (`T1`) produced exact `0` vector/bit mismatches (`PASS`). Full per-split metrics are in [c432_random_baseline_metrics.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_l_novelty_pilot/c432_random_baseline_metrics.csv) and [generalization_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_l_novelty_pilot/generalization_summary.csv).
+
+| $G$ | Split | T2 VC% | T2 BC% | T2 Active POs | T2 $H_{\text{norm}}$ | T3 Mean VC% | T3 Mean BC% | T4 VC% | T4 BC% |
+|---:|---|---:|---:|:---:|---:|---:|---:|---:|---:|
+| `8` | `train` | `57.08` | `25.4900` | `7/7` | `0.9634` | `21.7750` | `9.3996` | `46.59` | `23.0843` |
+| `8` | `val` | `56.58` | `25.5914` | `7/7` | `0.9647` | `21.8125` | `9.5754` | `46.38` | `23.5229` |
+| `8` | `test` (held-out) | `57.80` | `26.5143` | `7/7` | `0.9628` | `22.3600` | `9.8239` | `48.00` | `24.3514` |
+| `8` | `historical_20k` | `57.465` | `25.9700` | `7/7` | `0.9620` | `22.0287` | `9.6028` | `46.91` | `23.5593` |
+| `16` | `train` | `60.22` | `28.4286` | `7/7` | `0.9598` | `18.0919` | `7.7211` | `55.90` | `26.0386` |
+| `16` | `val` | `59.96` | `28.7657` | `7/7` | `0.9613` | `18.0113` | `7.7646` | `55.42` | `26.1486` |
+| `16` | `test` (held-out) | `61.54` | `29.6400` | `7/7` | `0.9591` | `18.4788` | `8.0084` | `56.60` | `26.9800` |
+| `16` | `historical_20k` | `61.06` | `29.1779` | `7/7` | `0.9580` | `18.3100` | `7.8854` | `56.66` | `26.5986` |
+| `32` | `train` | `87.96` | `35.8943` | `7/7` | `0.9522` | `16.8350` | `6.6537` | `74.08` | `30.0557` |
+| `32` | `val` | `87.12` | `35.9514` | `7/7` | `0.9524` | `16.8206` | `6.7145` | `73.16` | `30.2686` |
+| `32` | `test` (held-out) | `87.90` | `36.6743` | `7/7` | `0.9521` | `17.0063` | `6.8366` | `74.88` | `31.1057` |
+| `32` | `historical_20k` | `87.815` | `36.2286` | `7/7` | `0.9521` | `16.9569` | `6.7654` | `74.04` | `30.3021` |
+| `64` | `train` | `97.76` | `36.8014` | `7/7` | `0.9488` | `18.9291` | `7.2766` | `80.66` | `33.4843` |
+| `64` | `val` | `97.68` | `36.9543` | `7/7` | `0.9486` | `18.8938` | `7.3197` | `79.76` | `33.3429` |
+| `64` | `test` (held-out) | `98.10` | `37.5000` | `7/7` | `0.9490` | `19.2175` | `7.5205` | `81.04` | `34.4000` |
+| `64` | `historical_20k` | `97.605` | `37.1679` | `7/7` | `0.9489` | `19.1243` | `7.4241` | `81.085` | `33.9250` |
+
+**Baseline Generalization Behavior (Random Seed = 1):** Because random selection is input-independent (no overfitting to `train`), absolute `|train - test|` generalization gaps fall entirely within Monte Carlo finite-sample noise:
+- `T2 VC%` `|train - test|`: `0.72` pp (`G=8`), `1.32` pp (`G=16`), `0.06` pp (`G=32`), `0.34` pp (`G=64`).
+- `T2 BC%` `|train - test|`: `1.0243` pp (`G=8`), `1.2114` pp (`G=16`), `0.7800` pp (`G=32`), `0.6986` pp (`G=64`).
+- Zero-impact gates under `T3`: `0` out of $G$ across all `G` and splits.
+
+### 3.2 Sequential Icarus Cross-Check & Windows Stability Telemetry
+
+- All `48` functional test evaluations (`12` sequential `iverilog`/`vvp` invocations $\times$ `T1, T2, T3 sum, T4 seeded`) completed with `rtl_status = PASS` and `python_rtl_match = MATCH` (zero vector/bit discrepancy vs `model_corruption.py`).
+- Bounded retry handling captured 3 transient Windows `iverilog` driver exit violations (`exit = 3221225477` / `0xC0000005` during compilation of `c432_g8 val` requiring `2` attempts, `c432_g8 test` requiring `3` attempts, and `c432_g32 train` requiring `3` attempts). Zero `vvp` runtime failures occurred.
+
+### 3.3 Yosys Formal Equivalence & Generic Resource Characterization
+
+- **Formal Equivalence (`14/14 PASS_EQUIVALENT`):** Verified `c432_original_reference` (`0.219s`), `c432_original_generated` (`0.172s`), and `open_bench`, `activated`, and `single_fault_fixture` for all four $G \in \{8, 16, 32, 64\}$ (`0.187s` to `8.297s` for `g64 single_fault_fixture`).
+- **Generic Yosys Synthesis (`13/13 PASS`, excluding `$scopeinfo`):**
+
+| Config ($G$) | Role / Module | Raw Cells | `$scopeinfo` Excluded | Net Logic Cells | Delta vs `c432_orig` | Logic Overhead % |
+|---:|---|---:|---:|---:|---:|---:|
+| `0` | `c432_orig` | `122` | `0` | `122` | `0` | `0.00%` |
+| `8` | `c432_g8_top` (activated) | `138` | `16` | `122` | `0` | `0.00%` |
+| `8` | `c432_g8_open` | `164` | `8` | `156` | `+34` | `+27.87%` |
+| `8` | `c432_g8_activity_fixture` | `165` | `8` | `157` | `+35` | `+28.69%` |
+| `16` | `c432_g16_top` (activated) | `155` | `32` | `123` | `+1` | `+0.82%` |
+| `16` | `c432_g16_open` | `202` | `16` | `186` | `+64` | `+52.46%` |
+| `16` | `c432_g16_activity_fixture` | `214` | `16` | `198` | `+76` | `+62.30%` |
+| `32` | `c432_g32_top` (activated) | `187` | `64` | `123` | `+1` | `+0.82%` |
+| `32` | `c432_g32_open` | `256` | `32` | `224` | `+102` | `+83.61%` |
+| `32` | `c432_g32_activity_fixture` | `269` | `32` | `237` | `+115` | `+94.26%` |
+| `64` | `c432_g64_top` (activated) | `250` | `128` | `122` | `0` | `0.00%` |
+| `64` | `c432_g64_open` | `353` | `64` | `289` | `+167` | `+136.89%` |
+| `64` | `c432_g64_activity_fixture` | `384` | `64` | `320` | `+198` | `+162.30%` |
+
+These figures confirm that evaluating `_top` alone masks locking overhead due to constant `INIT=4'b1100` folding (`0%–0.82%` net delta), whereas `_open` (`+27.87%` to `+136.89%`) and `_activity_fixture` (`+28.69%` to `+162.30%`) transparently expose locked gate and LUT memory complexity. Full cell-type breakdowns (`$_AND_`, `$_NAND_`, `$_MUX_`, etc.) are logged in [yosys_resource_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_l_novelty_pilot/yosys_resource_summary.csv).
+
+---
+
+## 4. Runtime Summary and Next Steps
+
+Total end-to-end C432 validation wall time was `105.672s` ([execution_runtime_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_l_novelty_pilot/execution_runtime_summary.csv)), dominated by sequential `c432_g64` Icarus simulations (`23.125s` train, `11.656s` val, `11.625s` test) and `c432_g64_single_fault_fixture` Yosys SAT (`8.297s`).
+
+Before proceeding to selector implementation (Task M), review and sign off on pending algorithmic Decisions **L-D1** (greedy baseline objective), **L-D2** (generalization-aware objective & tuning grid), and **L-D3** (`c880`/`c1908` split scaling) in [novelty_methodology_specification.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_l_novelty_pilot/novelty_methodology_specification.md).
+
+
+################################################################################
+# FILE: novelty_methodology_specification.md (results/task_l_novelty_pilot/novelty_methodology_specification.md)
+################################################################################
+
+# Task L — Novelty Methodology Specification (Phase L1)
+
+**Study Title:** Generalization-Aware Fault-Impact-Based Gate Selection for Input-Dependent Logic Locking  
+**Workspace Version:** `novelty_v1` (Software-Only Evaluation)  
+**Baseline Freeze Reference:** Task J Canonical Baseline (`68` artifacts tracked in [baseline_reference_manifest.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_j_baseline_closure/baseline_reference_manifest.csv))  
+**Initial Validation Benchmark:** ISCAS-85 `c432` (`36` primary inputs, `7` primary outputs, `160` total gates, `101` eligible 2-input logic gates)
+
+---
+
+## 1. Comparative Methodologies Under Evaluation
+
+All three methodologies share the exact same frozen GateLock architecture (`rtl/gates/locked_<kind>.sv`, `rtl/memory/gl_key2.sv`, key width $2G$, key-memory bits $4G$), identical eligible candidate gate pool `candidates(circuit)` (2-input gates in `{AND, NAND, OR, NOR, XOR, XNOR}`), and nested cardinality hierarchy $G \in \{8, 16, 32, 64\}$ ($S_8 \subset S_{16} \subset S_{32} \subset S_{64}$):
+
+1. **Method 1 — Original Random Selection (Baseline):**
+   - Primary baseline uses the frozen canonical Task A–J selections (`seed = 1`, PRNG domain tag `gatelock:select:<bench>:1`) already validated under `generated/c432/g{08,16,32,64}/`.
+   - Secondary variability analysis reserves four additional deterministic seeds (`secondary_random_seeds = [2, 3, 4, 5]`) generated solely inside `novelty_v1/` to quantify seed-to-seed variance without altering frozen baseline artifacts.
+2. **Method 2 — Fault-Impact Greedy Selection (Conventional Baseline):**
+   - *Provenance Note:* The historical `c880_greedy_select.py` script referenced in legacy documentation is absent from the active workspace (`ARCHIVE ONLY`). No claim is made that any legacy script is reproduced verbatim; the greedy comparator implemented in `novelty_v1` will be a clean, formally documented reference algorithm trained strictly on `train_vectors.mem`.
+   - Exact objective formulation awaits final approval of Pending Decision L-D1 (Section 9).
+3. **Method 3 — Proposed Generalization-Aware Fault-Impact Selection:**
+   - Selects gates using fault-impact criteria regularized for cross-input stability and output dispersion, with hyperparameter(s) tuned exclusively on `val_vectors.mem` before a single locked evaluation on `test_vectors.mem`.
+   - Exact objective formulation awaits final approval of Pending Decision L-D2 (Section 9).
+
+---
+
+## 2. Dataset Partitioning, Isolation, and Usage Rules
+
+| Split ID | C432 Vector Count | PRNG Domain Seed | Authorized Consumers | Restrictions |
+|---|---:|---|---|---|
+| `train` | `10,000` | `gatelock:novelty_v1:c432:train:v1` | Method 2 & Method 3 scoring, sub-fold stability estimation | Must never contain `val`, `test`, or historical vectors |
+| `val` | `5,000` | `gatelock:novelty_v1:c432:val:v1` | Hyperparameter selection ($\lambda$), generalization check, early overfitting diagnostics | Never used for direct per-gate training selection; disjoint from `train`/`test`/`historical` |
+| `test` | `5,000` | `gatelock:novelty_v1:c432:test:v1` | Held-out final comparative evaluation only | Strictly locked & inaccessible to gate selection and parameter tuning |
+| `historical_baseline` | `20,000` | `gatelock:bench:c432:1` (+ `0`/`ones`) | Read-only baseline cross-check against frozen Task A–J records | Frozen in `generated/c432/vectors.mem`; zero overlap with new 20,000 vectors |
+
+### Mandatory Dataset Integrity Checks
+
+Before any experiment runs, `novelty_v1/pipeline/dataset_gen.py` verifies:
+1. Exact vector counts (`10,000` / `5,000` / `5,000`) and exact bit width (`npi = 36` binary digits per line).
+2. Internal uniqueness within every split and across all `20,000` new vectors (`|train U val U test| == 20,000`).
+3. Pairwise disjointness: `|train ∩ val| == 0`, `|train ∩ test| == 0`, `|val ∩ test| == 0`.
+4. Separation from frozen historical baseline: `|(train U val U test) ∩ historical_baseline| == 0`.
+
+---
+
+## 3. Fault-Response Metric Definitions
+
+Let $D = \{x^{(1)}, \dots, x^{(N)}\}$ denote an evaluation dataset of $N$ input vectors, $y^{(v)} \in \{0,1\}^{n_{\text{po}}}$ the unlocked reference output vector, and $\hat{y}^{(v)}(K) \in \{0,1\}^{n_{\text{po}}}$ the locked circuit output vector under key-memory programming $K$:
+
+- **Vector Corruption ($\text{VC}\%$):** Percentage of input vectors exhibiting at least one corrupted primary output bit:
+  $$\text{VC}\%(S, D; K) = \frac{100}{N} \sum_{v=1}^{N} \mathbb{I}\!\left[\hat{y}^{(v)}(K) \neq y^{(v)}\right]$$
+- **Bit Corruption ($\text{BC}\%$):** Percentage of total primary output bits corrupted across all vectors and output pins:
+  $$\text{BC}\%(S, D; K) = \frac{100}{N \cdot n_{\text{po}}} \sum_{v=1}^{N} \sum_{j=1}^{n_{\text{po}}} \mathbb{I}\!\left[\hat{y}_j^{(v)}(K) \neq y_j^{(v)}\right]$$
+- **Test Stimulus Modes (Matching Baseline T1–T4 Protocol):**
+  - **T1 (Golden Active Key, $K_{\text{good}} = \{4\text{'b}1100\}^G$):** Verification mode; requires exact zero corruption ($M_{\text{vec}} = 0, M_{\text{bit}} = 0$).
+  - **T2 (All-Bad Key, $K_{\text{bad}} = \{4\text{'b}0011\}^G$):** All $G$ locked gates simultaneously receive inverted key polarity. Reports $\text{T2 VC}\%$, $\text{T2 BC}\%$, and primary-output dispersion metrics: active corrupted outputs ($\#\{j : \text{BC}_j\% > 0\} / n_{\text{po}}$), across-output standard deviation $\sigma_{\text{PO}}$, and normalized Shannon entropy $H_{\text{norm}} = -\sum_j p_j \ln(p_j) / \ln(n_{\text{po}}) \in [0, 1]$ where $p_j = \text{BC}_j / \sum_{k} \text{BC}_k$.
+  - **T3 (Single-Gate Fault Sweep, $i \in \{0, \dots, G-1\}$):** Gate $i$ receives $4\text{'b}0011$ while remaining $G-1$ gates stay golden ($4\text{'b}1100$). Summarized across all $G$ faults by mean, standard deviation ($\text{std}$), minimum, maximum, and count of zero-impact locked gates ($\#\{i : \text{BC}_i\% = 0\}$).
+  - **T4 (Fixed Random Wrong-Key Pattern):** Deterministic pattern `Random(f"gatelock:fixed-pattern:{bench}:{seed}:{g}").getrandbits(2*g)` applied via `fixed_i` key pins. Reports $\text{T4 VC}\%$ and $\text{T4 BC}\%$.
+
+---
+
+## 4. Generalization-Gap Calculations
+
+For every primary fault-response metric $M \in \{\text{T2 VC}\%, \text{T2 BC}\%, \text{T3 Mean VC}\%, \text{T3 Mean BC}\%, \text{T4 VC}\%, \text{T4 BC}\%\}$, generalization stability is quantified using both signed differences (direction of optimism/pessimism) and absolute gaps (magnitude of split divergence):
+
+- **Signed Train-to-Test Gap:** $\Delta_{\text{train}-\text{test}}(M) = M(D_{\text{train}}) - M(D_{\text{test}})$
+- **Absolute Train-to-Test Gap:** $|\Delta_{\text{train}-\text{test}}(M)| = |M(D_{\text{train}}) - M(D_{\text{test}})|$
+- **Signed Validation-to-Test Gap:** $\Delta_{\text{val}-\text{test}}(M) = M(D_{\text{val}}) - M(D_{\text{test}})$
+- **Absolute Validation-to-Test Gap:** $|\Delta_{\text{val}-\text{test}}(M)| = |M(D_{\text{val}}) - M(D_{\text{test}})|$
+- **Tuning-Visible Train-to-Val Gap:** $\Delta_{\text{train}-\text{val}}(M) = M(D_{\text{train}}) - M(D_{\text{val}})$
+
+Positive $\Delta_{\text{train}-\text{test}} > 0$ indicates that a selector's training corruption overstates its held-out test performance (overfitting to `train` stimuli). Effective generalization-aware selection should achieve lower $|\Delta_{\text{train}-\text{test}}|$ and higher held-out $M(D_{\text{test}})$ or lower zero-impact gate counts at matched $G$.
+
+---
+
+## 5. Statistical Reporting and Reproducibility Requirements
+
+1. **Seed Reporting:**
+   - Report exact point metrics for frozen `seed = 1` random baseline, deterministic greedy, and deterministic generalization-aware selectors at each $G \in \{8, 16, 32, 64\}$.
+   - Report mean $\pm$ sample standard deviation and `[min, max]` envelope across all 5 random seeds (`{1, 2, 3, 4, 5}`) in secondary variability tables.
+2. **Deterministic Tie-Breaking:**
+   - All candidate gate sets are sorted by canonical netlist topological order (`source_gate_index` from `bench.parse()`).
+   - If two candidate gates produce equal objective scores within numerical tolerance $\epsilon = 10^{-12}$, the gate with the smaller `source_gate_index` is always selected.
+3. **Configuration Tracking:**
+   - All approved settings reside in [novelty_v1.json](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/config/novelty_v1.json) alongside SHA-256 digests in `split_manifest.json`.
+
+---
+
+## 6. Synthesis-Based Resource Comparison Methodology
+
+Consistent software-only logic-resource comparisons execute Yosys (`0.71+140`) with an identical command flow for every circuit:
+
+```yosys
+read_verilog -sv <sources...>
+hierarchy -check -top <top>
+proc
+flatten
+opt -full
+synth -top <top>
+stat
+```
+
+- **Metadata Exclusion Rule:** Yosys emits `$scopeinfo` metadata cells during hierarchical SystemVerilog flattening. Every resource table MUST record both `raw_total_cells` and `scopeinfo_cells_excluded`, and calculate **net logic cells** as:
+  $$\text{logic\_cells} = \text{raw\_total\_cells} - \text{\$scopeinfo}$$
+- **Three Structural Views Per Configuration:** Because `gl_key2.sv` assigns constant parameter `INIT = 4'b1100` in the activated `_top` module (`k1 = row[1]`, `k2 = row[0]`), Yosys `opt -full` folds the active key logic away cleanly back down to the unlocked baseline cell count. Therefore, Yosys synthesis characterizes three complementary views relative to `<bench>_orig`:
+  1. `<bench>_g<G>_top`: Activated production netlist (verifies constant-key logic collapse after `opt -full`).
+  2. `<bench>_g<G>_open`: Locked combinational netlist with unconstrained external `key_i` ports (isolated gate-locking combinational cell overhead).
+  3. `<bench>_g<G>_activity_fixture`: Full parameterized RTL with unconstrained `init_i` key-memory muxes (`gl_key2` + locked gates, representing full pre-constant hardware footprint).
+
+Vivado, XSim, FPGA bitstream generation, and physical routing remain intentionally out of scope (`SKIPPED`) under the approved software-only protocol; historical Task G/H Vivado results remain preserved unchanged as external archival context only.
+
+---
+
+## 7. Functional and Formal Verification Acceptance Criteria
+
+Every evaluated configuration must satisfy all criteria before entering comparative plots or tables:
+
+1. **Sequential Icarus RTL Functional Pass (`--jobs 1`):**
+   - Zero Windows driver instability (`compile_exit = 0`, `sim_exit = 0`) using sequential single-job invocation.
+   - `T1`: zero corrupted vectors and zero corrupted bits on `train`, `val`, and `test`.
+   - **Python-to-RTL Exact Cross-Check:** `0` bit/vector integer discrepancy between packed SystemVerilog `vvp` output (`T1`, `T2`, all $G$ `T3` injections, and seeded `T4`) and Python bit-parallel `model_corruption.evaluate()`.
+2. **Yosys Formal Combinational Equivalence (`sat -verify -prove mismatch 0`):**
+   - `open_bench`: `<bench>_g<G>_locked.bench` $\equiv$ `<bench>_g<G>_open.sv` across all $2^{n_{\text{pi}} + 2G}$ input+key assignments.
+   - `activated`: `<bench>_orig.sv` $\equiv$ `<bench>_g<G>_top.sv` across all $2^{n_{\text{pi}}}$ primary inputs.
+   - `single_fault_fixture`: `<bench>_g<G>_top #(.INITS)` $\equiv$ `<bench>_g<G>_activity_fixture (.init_i)` across all $2^{n_{\text{pi}}}$ primary inputs for all $G$ single-fault configurations.
+
+---
+
+## 8. Study Limitations and Scope Boundaries
+
+1. **Security Non-Claim:** Fault-response metrics ($\text{VC}\%$, $\text{BC}\%$, output entropy, single-fault coverage, and generalization gap) measure functional output corruption under fixed/wrong key patterns; **they do not measure or establish resistance against SAT attacks, SMT key recovery, removal attacks, structural ML attacks, or brute-force security.** Any security claims in downstream tasks require direct security experiments.
+2. **Software-Only Hardware Proxy:** Yosys generic `logic_cells` (`$_AND_`, `$_NAND_`, `$_OR_`, `$_NOR_`, `$_ORNOT_`, `$_XOR_`, `$_MUX_`, etc.) provide deterministic, reproducible technology-independent complexity comparisons, not FPGA slice/LUT packing, critical-path timing closure, or power dissipation.
+3. **Finite Monte Carlo Precision:** With $N = 5,000$ vectors in `val` and `test` ($10,000$ in `train`), Monte Carlo proportions have worst-case binomial standard error $\approx \sqrt{0.25 / 5000} \approx 0.71\%$ ($\pm 1.39\%$ at 95% confidence), setting a baseline statistical noise floor when comparing close methods.
+4. **Historical Greedy Absence:** Because `c880_greedy_select.py` is absent from the active repository, Task M's greedy comparator reflects a clean specification rather than an unverified reconstruction.
+
+---
+
+## 9. Pending Methodology Decisions (Requiring Sign-Off Prior to Selector Implementation)
+
+The following two algorithmic choices were **not** pre-specified in Task L and must be explicitly approved before implementing Methods 2 and 3 in Task M:
+
+| Decision ID | Topic | Options Under Consideration | Recommended Default |
+|---|---|---|---|
+| **L-D1** | Exact Greedy Baseline Objective (Method 2) | (A) Cumulative incremental greedy under `T2` all-bad corruption maximizing marginal `BC%` (or `VC%`) at each step $t=1\dots G$ on `train`; vs. (B) Static top-$G$ ranking under single-fault `T3` `BC%` on `train`. | Option (A) incremental `T2 BC%` (captures gate interaction & saturating cones), with deterministic tie-breaking by `source_gate_index`. |
+| **L-D2** | Generalization-Aware Objective Formulation (Method 3) | Divide `train` into $K=5$ disjoint folds ($2,000$ vectors each) and maximize fold-regularized incremental score $\mu_{\text{score}} - \lambda \sigma_{\text{score}} + \alpha H_{\text{norm}}(\text{PO})$ (or worst-fold $\min_k \text{score}_k$), tuning $\lambda, \alpha$ on `val_vectors.mem`. | Tune $(\lambda, \alpha)$ strictly on `val_vectors.mem` over a small documented grid, keeping `test_vectors.mem` locked until final evaluation. |
+| **L-D3** | Secondary Benchmark Scaling (`c880`, `c1908`) | Apply identical `10,000` / `5,000` / `5,000` disjoint split protocol to `c880` and `c1908` in Phase 2 after C432 comparator validation. | Same `10k / 5k / 5k` split protocol + historical `vectors.mem` secondary cross-check. |
+
+
+################################################################################
+# FILE: dataset_manifest.csv (results/task_l_novelty_pilot/dataset_manifest.csv)
+################################################################################
+
+benchmark,split,relative_path,vector_count,unique_count,bit_width,rng_seed,collisions_skipped,size_bytes,sha256,usage_policy
+c432,train,novelty_v1/datasets/c432/train_vectors.mem,10000,10000,36,gatelock:novelty_v1:c432:train:v1,0,380000,ca8f6143edabd4262f9a095882c7eceeb6ab2994015800f36963c571da9e3b4d,selector scoring and cross-fold tuning
+c432,val,novelty_v1/datasets/c432/val_vectors.mem,5000,5000,36,gatelock:novelty_v1:c432:val:v1,0,190000,91fcdb1e6bd7b070cac245805877a2a17d60f067225e101e0d02870ca262ab02,hyperparameter selection and validation checks
+c432,test,novelty_v1/datasets/c432/test_vectors.mem,5000,5000,36,gatelock:novelty_v1:c432:test:v1,0,190000,5a8b4777b836c6367db6e9639e94e5469387e89ae7638eecab60e8c3e402f5bf,held-out final reporting only (locked from selection/tuning)
+c432,historical_baseline,generated/c432/vectors.mem,20000,20000,36,gatelock:bench:c432:1 (plus all-0 and all-1 boundary vectors),0,740000,c2fc5b1415fb7fe01307049086999449a76249ca9a2a70d68a3336bfd148697d,frozen Task A-J reference set (read-only cross-check)
+
+
+################################################################################
+# FILE: dataset_integrity.csv (results/task_l_novelty_pilot/dataset_integrity.csv)
+################################################################################
+
+check_id,scope,description,expected,observed,status
+DS-CNT-01,train,Train vector count == 10000 and width == 36,10000,10000,PASS
+DS-CNT-02,val,Validation vector count == 5000 and width == 36,5000,5000,PASS
+DS-CNT-03,test,Held-out test vector count == 5000 and width == 36,5000,5000,PASS
+DS-UNQ-01,train,Train internal uniqueness (unique == total),10000,10000,PASS
+DS-UNQ-02,val,Validation internal uniqueness (unique == total),5000,5000,PASS
+DS-UNQ-03,test,Held-out test internal uniqueness (unique == total),5000,5000,PASS
+DS-UNQ-04,combined_new,Combined new dataset uniqueness (train U val U test == 20000),20000,20000,PASS
+DS-DISJ-01,train_vs_val,Pairwise disjointness: |train intersect val| == 0,0,0,PASS
+DS-DISJ-02,train_vs_test,Pairwise disjointness: |train intersect test| == 0,0,0,PASS
+DS-DISJ-03,val_vs_test,Pairwise disjointness: |val intersect test| == 0,0,0,PASS
+DS-DISJ-04,new_vs_historical,Disjointness from frozen historical vectors.mem: |(train U val U test) intersect historical| == 0,0,0,PASS
+
+
+################################################################################
+# FILE: c432_random_baseline_metrics.csv (results/task_l_novelty_pilot/c432_random_baseline_metrics.csv)
+################################################################################
+
+selector,benchmark,g,split,vector_count,t1_mismatch_vectors,t1_mismatch_bits,t1_status,t2_vc_pct,t2_bc_pct,t2_active_pos,t2_po_bc_std_pct,t2_po_norm_entropy,t3_mean_vc_pct,t3_std_vc_pct,t3_min_vc_pct,t3_max_vc_pct,t3_mean_bc_pct,t3_std_bc_pct,t3_min_bc_pct,t3_max_bc_pct,t3_zero_impact_gates,t4_vc_pct,t4_bc_pct,t4_pattern_hex
+random_frozen_seed1,c432,8,train,10000,0,0,PASS,57.08,25.49,7/7,9.1505,0.9634,21.775,12.0922,7.85,41.69,9.3996,5.9024,1.1214,18.2543,0,46.59,23.0843,0x9d03
+random_frozen_seed1,c432,8,val,5000,0,0,PASS,56.58,25.5914,7/7,9.0884,0.9647,21.8125,12.144,7.68,41.76,9.5754,6.0887,1.0971,18.8171,0,46.38,23.5229,0x9d03
+random_frozen_seed1,c432,8,test,5000,0,0,PASS,57.8,26.5143,7/7,9.5572,0.9628,22.36,12.5467,7.94,43.06,9.8239,6.2162,1.1343,19.3286,0,48.0,24.3514,0x9d03
+random_frozen_seed1,c432,8,historical_baseline,20000,0,0,PASS,57.465,25.97,7/7,9.4883,0.962,22.0287,12.1096,8.305,41.83,9.6028,5.998,1.1864,18.6979,0,46.91,23.5593,0x9d03
+random_frozen_seed1,c432,16,train,10000,0,0,PASS,60.22,28.4286,7/7,10.644,0.9598,18.0919,10.622,6.91,41.69,7.7211,5.3341,1.1214,18.2543,0,55.9,26.0386,0x1a5c4b65
+random_frozen_seed1,c432,16,val,5000,0,0,PASS,59.96,28.7657,7/7,10.6329,0.9613,18.0113,10.6448,7.06,41.76,7.7646,5.4747,1.0971,18.8171,0,55.42,26.1486,0x1a5c4b65
+random_frozen_seed1,c432,16,test,5000,0,0,PASS,61.54,29.64,7/7,11.1459,0.9591,18.4788,11.098,6.62,43.06,8.0084,5.6591,1.1343,19.3286,0,56.6,26.98,0x1a5c4b65
+random_frozen_seed1,c432,16,historical_baseline,20000,0,0,PASS,61.06,29.1779,7/7,11.167,0.958,18.31,10.7415,6.955,41.83,7.8854,5.504,1.1864,18.6979,0,56.66,26.5986,0x1a5c4b65
+random_frozen_seed1,c432,32,train,10000,0,0,PASS,87.96,35.8943,7/7,13.8739,0.9522,16.835,9.5065,6.91,41.69,6.6537,4.8307,1.1214,18.2543,0,74.08,30.0557,0x3036eb3cce08dc73
+random_frozen_seed1,c432,32,val,5000,0,0,PASS,87.12,35.9514,7/7,13.9475,0.9524,16.8206,9.4636,7.06,41.76,6.7145,4.9395,1.0971,18.8171,0,73.16,30.2686,0x3036eb3cce08dc73
+random_frozen_seed1,c432,32,test,5000,0,0,PASS,87.9,36.6743,7/7,14.1224,0.9521,17.0063,9.9978,6.4,43.24,6.8366,5.1325,1.1343,19.3286,0,74.88,31.1057,0x3036eb3cce08dc73
+random_frozen_seed1,c432,32,historical_baseline,20000,0,0,PASS,87.815,36.2286,7/7,13.9867,0.9521,16.9569,9.6182,6.955,41.9,6.7654,4.9779,1.1864,18.6979,0,74.04,30.3021,0x3036eb3cce08dc73
+random_frozen_seed1,c432,64,train,10000,0,0,PASS,97.76,36.8014,7/7,14.6414,0.9488,18.9291,13.9337,6.79,100.0,7.2766,5.0957,1.1214,18.4357,0,80.66,33.4843,0x8a0daff37188898388328929a07b4929
+random_frozen_seed1,c432,64,val,5000,0,0,PASS,97.68,36.9543,7/7,14.783,0.9486,18.8938,13.8674,6.06,100.0,7.3197,5.1198,1.0971,18.8514,0,79.76,33.3429,0x8a0daff37188898388328929a07b4929
+random_frozen_seed1,c432,64,test,5000,0,0,PASS,98.1,37.5,7/7,14.8161,0.949,19.2175,14.2205,6.4,100.0,7.5205,5.3927,1.1343,19.3771,0,81.04,34.4,0x8a0daff37188898388328929a07b4929
+random_frozen_seed1,c432,64,historical_baseline,20000,0,0,PASS,97.605,37.1679,7/7,14.7109,0.9489,19.1243,14.034,6.76,100.0,7.4241,5.26,1.1864,18.9179,0,81.085,33.925,0x8a0daff37188898388328929a07b4929
+
+
+################################################################################
+# FILE: generalization_summary.csv (results/task_l_novelty_pilot/generalization_summary.csv)
+################################################################################
+
+selector,benchmark,g,metric,train_val,val_val,test_val,historical_20k_val,gap_train_minus_test,abs_gap_train_test,gap_val_minus_test,abs_gap_val_test,gap_train_minus_val
+random_frozen_seed1,c432,8,t2_vc_pct,57.08,56.58,57.8,57.465,-0.72,0.72,-1.22,1.22,0.5
+random_frozen_seed1,c432,8,t2_bc_pct,25.49,25.5914,26.5143,25.97,-1.0243,1.0243,-0.9229,0.9229,-0.1014
+random_frozen_seed1,c432,8,t3_mean_vc_pct,21.775,21.8125,22.36,22.0287,-0.585,0.585,-0.5475,0.5475,-0.0375
+random_frozen_seed1,c432,8,t3_mean_bc_pct,9.3996,9.5754,9.8239,9.6028,-0.4243,0.4243,-0.2486,0.2486,-0.1757
+random_frozen_seed1,c432,8,t4_vc_pct,46.59,46.38,48.0,46.91,-1.41,1.41,-1.62,1.62,0.21
+random_frozen_seed1,c432,8,t4_bc_pct,23.0843,23.5229,24.3514,23.5593,-1.2671,1.2671,-0.8286,0.8286,-0.4386
+random_frozen_seed1,c432,16,t2_vc_pct,60.22,59.96,61.54,61.06,-1.32,1.32,-1.58,1.58,0.26
+random_frozen_seed1,c432,16,t2_bc_pct,28.4286,28.7657,29.64,29.1779,-1.2114,1.2114,-0.8743,0.8743,-0.3371
+random_frozen_seed1,c432,16,t3_mean_vc_pct,18.0919,18.0113,18.4788,18.31,-0.3869,0.3869,-0.4675,0.4675,0.0806
+random_frozen_seed1,c432,16,t3_mean_bc_pct,7.7211,7.7646,8.0084,7.8854,-0.2873,0.2873,-0.2437,0.2437,-0.0436
+random_frozen_seed1,c432,16,t4_vc_pct,55.9,55.42,56.6,56.66,-0.7,0.7,-1.18,1.18,0.48
+random_frozen_seed1,c432,16,t4_bc_pct,26.0386,26.1486,26.98,26.5986,-0.9414,0.9414,-0.8314,0.8314,-0.11
+random_frozen_seed1,c432,32,t2_vc_pct,87.96,87.12,87.9,87.815,0.06,0.06,-0.78,0.78,0.84
+random_frozen_seed1,c432,32,t2_bc_pct,35.8943,35.9514,36.6743,36.2286,-0.78,0.78,-0.7229,0.7229,-0.0571
+random_frozen_seed1,c432,32,t3_mean_vc_pct,16.835,16.8206,17.0063,16.9569,-0.1713,0.1713,-0.1856,0.1856,0.0144
+random_frozen_seed1,c432,32,t3_mean_bc_pct,6.6537,6.7145,6.8366,6.7654,-0.1829,0.1829,-0.1221,0.1221,-0.0608
+random_frozen_seed1,c432,32,t4_vc_pct,74.08,73.16,74.88,74.04,-0.8,0.8,-1.72,1.72,0.92
+random_frozen_seed1,c432,32,t4_bc_pct,30.0557,30.2686,31.1057,30.3021,-1.05,1.05,-0.8371,0.8371,-0.2129
+random_frozen_seed1,c432,64,t2_vc_pct,97.76,97.68,98.1,97.605,-0.34,0.34,-0.42,0.42,0.08
+random_frozen_seed1,c432,64,t2_bc_pct,36.8014,36.9543,37.5,37.1679,-0.6986,0.6986,-0.5457,0.5457,-0.1529
+random_frozen_seed1,c432,64,t3_mean_vc_pct,18.9291,18.8938,19.2175,19.1243,-0.2884,0.2884,-0.3238,0.3238,0.0353
+random_frozen_seed1,c432,64,t3_mean_bc_pct,7.2766,7.3197,7.5205,7.4241,-0.244,0.244,-0.2008,0.2008,-0.0431
+random_frozen_seed1,c432,64,t4_vc_pct,80.66,79.76,81.04,81.085,-0.38,0.38,-1.28,1.28,0.9
+random_frozen_seed1,c432,64,t4_bc_pct,33.4843,33.3429,34.4,33.925,-0.9157,0.9157,-1.0571,1.0571,0.1414
+
+
+################################################################################
+# FILE: functional_verification_summary.csv (results/task_l_novelty_pilot/functional_verification_summary.csv)
+################################################################################
+
+config,split,test,vector_count,rtl_status,compile_exit,compile_attempts,sim_exit,rtl_mismatch_vectors_sum,rtl_mismatch_bits_sum,py_mismatch_vectors_sum,py_mismatch_bits_sum,python_rtl_match,compile_seconds,sim_seconds,sim_log
+c432_g8,train,T1,10000,PASS,0,1,0,0,0,0,0,MATCH,0.219,2.25,results/novelty_v1/c432_pilot/sim/g08/train/sim.log
+c432_g8,train,T2,10000,PASS,0,1,0,5708,17843,5708,17843,MATCH,0.219,2.25,results/novelty_v1/c432_pilot/sim/g08/train/sim.log
+c432_g8,train,T3,10000,PASS,0,1,0,17420,52638,17420,52638,MATCH,0.219,2.25,results/novelty_v1/c432_pilot/sim/g08/train/sim.log
+c432_g8,train,T4,10000,PASS,0,1,0,4659,16159,4659,16159,MATCH,0.219,2.25,results/novelty_v1/c432_pilot/sim/g08/train/sim.log
+c432_g8,val,T1,5000,PASS,0,2,0,0,0,0,0,MATCH,1.421,1.219,results/novelty_v1/c432_pilot/sim/g08/val/sim.log
+c432_g8,val,T2,5000,PASS,0,2,0,2829,8957,2829,8957,MATCH,1.421,1.219,results/novelty_v1/c432_pilot/sim/g08/val/sim.log
+c432_g8,val,T3,5000,PASS,0,2,0,8725,26811,8725,26811,MATCH,1.421,1.219,results/novelty_v1/c432_pilot/sim/g08/val/sim.log
+c432_g8,val,T4,5000,PASS,0,2,0,2319,8233,2319,8233,MATCH,1.421,1.219,results/novelty_v1/c432_pilot/sim/g08/val/sim.log
+c432_g8,test,T1,5000,PASS,0,3,0,0,0,0,0,MATCH,2.423,1.203,results/novelty_v1/c432_pilot/sim/g08/test/sim.log
+c432_g8,test,T2,5000,PASS,0,3,0,2890,9280,2890,9280,MATCH,2.423,1.203,results/novelty_v1/c432_pilot/sim/g08/test/sim.log
+c432_g8,test,T3,5000,PASS,0,3,0,8944,27507,8944,27507,MATCH,2.423,1.203,results/novelty_v1/c432_pilot/sim/g08/test/sim.log
+c432_g8,test,T4,5000,PASS,0,3,0,2400,8523,2400,8523,MATCH,2.423,1.203,results/novelty_v1/c432_pilot/sim/g08/test/sim.log
+c432_g16,train,T1,10000,PASS,0,1,0,0,0,0,0,MATCH,0.187,3.797,results/novelty_v1/c432_pilot/sim/g16/train/sim.log
+c432_g16,train,T2,10000,PASS,0,1,0,6022,19900,6022,19900,MATCH,0.187,3.797,results/novelty_v1/c432_pilot/sim/g16/train/sim.log
+c432_g16,train,T3,10000,PASS,0,1,0,28947,86476,28947,86476,MATCH,0.187,3.797,results/novelty_v1/c432_pilot/sim/g16/train/sim.log
+c432_g16,train,T4,10000,PASS,0,1,0,5590,18227,5590,18227,MATCH,0.187,3.797,results/novelty_v1/c432_pilot/sim/g16/train/sim.log
+c432_g16,val,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.219,1.938,results/novelty_v1/c432_pilot/sim/g16/val/sim.log
+c432_g16,val,T2,5000,PASS,0,1,0,2998,10068,2998,10068,MATCH,0.219,1.938,results/novelty_v1/c432_pilot/sim/g16/val/sim.log
+c432_g16,val,T3,5000,PASS,0,1,0,14409,43482,14409,43482,MATCH,0.219,1.938,results/novelty_v1/c432_pilot/sim/g16/val/sim.log
+c432_g16,val,T4,5000,PASS,0,1,0,2771,9152,2771,9152,MATCH,0.219,1.938,results/novelty_v1/c432_pilot/sim/g16/val/sim.log
+c432_g16,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.172,1.937,results/novelty_v1/c432_pilot/sim/g16/test/sim.log
+c432_g16,test,T2,5000,PASS,0,1,0,3077,10374,3077,10374,MATCH,0.172,1.937,results/novelty_v1/c432_pilot/sim/g16/test/sim.log
+c432_g16,test,T3,5000,PASS,0,1,0,14783,44847,14783,44847,MATCH,0.172,1.937,results/novelty_v1/c432_pilot/sim/g16/test/sim.log
+c432_g16,test,T4,5000,PASS,0,1,0,2830,9443,2830,9443,MATCH,0.172,1.937,results/novelty_v1/c432_pilot/sim/g16/test/sim.log
+c432_g32,train,T1,10000,PASS,0,3,0,0,0,0,0,MATCH,2.453,8.469,results/novelty_v1/c432_pilot/sim/g32/train/sim.log
+c432_g32,train,T2,10000,PASS,0,3,0,8796,25126,8796,25126,MATCH,2.453,8.469,results/novelty_v1/c432_pilot/sim/g32/train/sim.log
+c432_g32,train,T3,10000,PASS,0,3,0,53872,149042,53872,149042,MATCH,2.453,8.469,results/novelty_v1/c432_pilot/sim/g32/train/sim.log
+c432_g32,train,T4,10000,PASS,0,3,0,7408,21039,7408,21039,MATCH,2.453,8.469,results/novelty_v1/c432_pilot/sim/g32/train/sim.log
+c432_g32,val,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.188,4.266,results/novelty_v1/c432_pilot/sim/g32/val/sim.log
+c432_g32,val,T2,5000,PASS,0,1,0,4356,12583,4356,12583,MATCH,0.188,4.266,results/novelty_v1/c432_pilot/sim/g32/val/sim.log
+c432_g32,val,T3,5000,PASS,0,1,0,26913,75202,26913,75202,MATCH,0.188,4.266,results/novelty_v1/c432_pilot/sim/g32/val/sim.log
+c432_g32,val,T4,5000,PASS,0,1,0,3658,10594,3658,10594,MATCH,0.188,4.266,results/novelty_v1/c432_pilot/sim/g32/val/sim.log
+c432_g32,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.218,4.219,results/novelty_v1/c432_pilot/sim/g32/test/sim.log
+c432_g32,test,T2,5000,PASS,0,1,0,4395,12836,4395,12836,MATCH,0.218,4.219,results/novelty_v1/c432_pilot/sim/g32/test/sim.log
+c432_g32,test,T3,5000,PASS,0,1,0,27210,76570,27210,76570,MATCH,0.218,4.219,results/novelty_v1/c432_pilot/sim/g32/test/sim.log
+c432_g32,test,T4,5000,PASS,0,1,0,3744,10887,3744,10887,MATCH,0.218,4.219,results/novelty_v1/c432_pilot/sim/g32/test/sim.log
+c432_g64,train,T1,10000,PASS,0,1,0,0,0,0,0,MATCH,0.266,22.812,results/novelty_v1/c432_pilot/sim/g64/train/sim.log
+c432_g64,train,T2,10000,PASS,0,1,0,9776,25761,9776,25761,MATCH,0.266,22.812,results/novelty_v1/c432_pilot/sim/g64/train/sim.log
+c432_g64,train,T3,10000,PASS,0,1,0,121146,325991,121146,325991,MATCH,0.266,22.812,results/novelty_v1/c432_pilot/sim/g64/train/sim.log
+c432_g64,train,T4,10000,PASS,0,1,0,8066,23439,8066,23439,MATCH,0.266,22.812,results/novelty_v1/c432_pilot/sim/g64/train/sim.log
+c432_g64,val,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.204,11.406,results/novelty_v1/c432_pilot/sim/g64/val/sim.log
+c432_g64,val,T2,5000,PASS,0,1,0,4884,12934,4884,12934,MATCH,0.204,11.406,results/novelty_v1/c432_pilot/sim/g64/val/sim.log
+c432_g64,val,T3,5000,PASS,0,1,0,60460,163961,60460,163961,MATCH,0.204,11.406,results/novelty_v1/c432_pilot/sim/g64/val/sim.log
+c432_g64,val,T4,5000,PASS,0,1,0,3988,11670,3988,11670,MATCH,0.204,11.406,results/novelty_v1/c432_pilot/sim/g64/val/sim.log
+c432_g64,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.203,11.375,results/novelty_v1/c432_pilot/sim/g64/test/sim.log
+c432_g64,test,T2,5000,PASS,0,1,0,4905,13125,4905,13125,MATCH,0.203,11.375,results/novelty_v1/c432_pilot/sim/g64/test/sim.log
+c432_g64,test,T3,5000,PASS,0,1,0,61496,168460,61496,168460,MATCH,0.203,11.375,results/novelty_v1/c432_pilot/sim/g64/test/sim.log
+c432_g64,test,T4,5000,PASS,0,1,0,4052,12040,4052,12040,MATCH,0.203,11.375,results/novelty_v1/c432_pilot/sim/g64/test/sim.log
+
+
+################################################################################
+# FILE: formal_verification_summary.csv (results/task_l_novelty_pilot/formal_verification_summary.csv)
+################################################################################
+
+config,check_type,case,status,exit_code,seconds,sat_variables,sat_clauses,log_path
+c432_orig,original_reference,c432_original_reference,PASS_EQUIVALENT,0,0.21899999998277053,,,results/novelty_v1/c432_pilot/formal/c432_original_reference/yosys.log
+c432_orig,original_generated,c432_original_generated,PASS_EQUIVALENT,0,0.17199999999138527,,,results/novelty_v1/c432_pilot/formal/c432_original_generated/yosys.log
+c432_g8,open_bench,c432_g8_open_bench,PASS_EQUIVALENT,0,0.1870000000053551,,,results/novelty_v1/c432_pilot/formal/c432_g8_open_bench/yosys.log
+c432_g8,activated,c432_g8_activated,PASS_EQUIVALENT,0,0.21899999998277053,,,results/novelty_v1/c432_pilot/formal/c432_g8_activated/yosys.log
+c432_g8,single_fault_fixture,c432_g8_single_fault_fixture,PASS_EQUIVALENT,0,0.5469999999913853,,,results/novelty_v1/c432_pilot/formal/c432_g8_single_fault_fixture/yosys.log
+c432_g16,open_bench,c432_g16_open_bench,PASS_EQUIVALENT,0,0.20300000000861473,,,results/novelty_v1/c432_pilot/formal/c432_g16_open_bench/yosys.log
+c432_g16,activated,c432_g16_activated,PASS_EQUIVALENT,0,0.23399999999674037,,,results/novelty_v1/c432_pilot/formal/c432_g16_activated/yosys.log
+c432_g16,single_fault_fixture,c432_g16_single_fault_fixture,PASS_EQUIVALENT,0,1.0929999999934807,,,results/novelty_v1/c432_pilot/formal/c432_g16_single_fault_fixture/yosys.log
+c432_g32,open_bench,c432_g32_open_bench,PASS_EQUIVALENT,0,0.23399999999674037,,,results/novelty_v1/c432_pilot/formal/c432_g32_open_bench/yosys.log
+c432_g32,activated,c432_g32_activated,PASS_EQUIVALENT,0,0.25,,,results/novelty_v1/c432_pilot/formal/c432_g32_activated/yosys.log
+c432_g32,single_fault_fixture,c432_g32_single_fault_fixture,PASS_EQUIVALENT,0,2.7339999999967404,,,results/novelty_v1/c432_pilot/formal/c432_g32_single_fault_fixture/yosys.log
+c432_g64,open_bench,c432_g64_open_bench,PASS_EQUIVALENT,0,0.2970000000204891,,,results/novelty_v1/c432_pilot/formal/c432_g64_open_bench/yosys.log
+c432_g64,activated,c432_g64_activated,PASS_EQUIVALENT,0,0.3120000000053551,,,results/novelty_v1/c432_pilot/formal/c432_g64_activated/yosys.log
+c432_g64,single_fault_fixture,c432_g64_single_fault_fixture,PASS_EQUIVALENT,0,8.297000000020489,,,results/novelty_v1/c432_pilot/formal/c432_g64_single_fault_fixture/yosys.log
+
+
+################################################################################
+# FILE: yosys_resource_summary.csv (results/task_l_novelty_pilot/yosys_resource_summary.csv)
+################################################################################
+
+variant_id,circuit_role,benchmark,g,status,raw_total_cells,scopeinfo_cells_excluded,logic_cells,logic_delta_vs_orig,logic_overhead_pct,wires,wire_bits,ports,port_bits,seconds,cell_breakdown_json,log_path
+c432_orig,baseline_original,c432,0,PASS,122,0,122,0,0.0,129,170,2,43,0.297,"{""$_AND_"": 46, ""$_NAND_"": 39, ""$_ORNOT_"": 22, ""$_OR_"": 15}",results/novelty_v1/c432_pilot/yosys_synth/c432_orig/yosys.log
+c432_g8_top,activated_top_const_folded,c432,8,PASS,138,16,122,0,0.0,194,258,2,43,0.359,"{""$_AND_"": 45, ""$_NAND_"": 40, ""$_ORNOT_"": 22, ""$_OR_"": 15, ""$scopeinfo"": 16}",results/novelty_v1/c432_pilot/yosys_synth/c432_g8_top/yosys.log
+c432_g8_open,open_locked_external_keys,c432,8,PASS,164,8,156,34,27.87,186,242,3,59,0.375,"{""$_ANDNOT_"": 3, ""$_AND_"": 45, ""$_MUX_"": 7, ""$_NAND_"": 60, ""$_NOR_"": 3, ""$_NOT_"": 7, ""$_ORNOT_"": 15, ""$_OR_"": 16, ""$scopeinfo"": 8}",results/novelty_v1/c432_pilot/yosys_synth/c432_g8_open/yosys.log
+c432_g8_activity_fixture,parameterized_full_hardware,c432,8,PASS,165,8,157,35,28.69,171,243,3,75,0.391,"{""$_ANDNOT_"": 7, ""$_AND_"": 42, ""$_MUX_"": 15, ""$_NAND_"": 51, ""$_NOR_"": 6, ""$_NOT_"": 8, ""$_ORNOT_"": 17, ""$_OR_"": 11, ""$scopeinfo"": 8}",results/novelty_v1/c432_pilot/yosys_synth/c432_g8_activity_fixture/yosys.log
+c432_g16_top,activated_top_const_folded,c432,16,PASS,155,32,123,1,0.82,253,341,2,43,0.375,"{""$_ANDNOT_"": 2, ""$_AND_"": 45, ""$_NAND_"": 41, ""$_NOR_"": 1, ""$_ORNOT_"": 22, ""$_OR_"": 12, ""$scopeinfo"": 32}",results/novelty_v1/c432_pilot/yosys_synth/c432_g16_top/yosys.log
+c432_g16_open,open_locked_external_keys,c432,16,PASS,202,16,186,64,52.46,238,310,3,75,0.375,"{""$_ANDNOT_"": 6, ""$_AND_"": 53, ""$_MUX_"": 13, ""$_NAND_"": 69, ""$_NOR_"": 2, ""$_NOT_"": 13, ""$_ORNOT_"": 13, ""$_OR_"": 17, ""$scopeinfo"": 16}",results/novelty_v1/c432_pilot/yosys_synth/c432_g16_open/yosys.log
+c432_g16_activity_fixture,parameterized_full_hardware,c432,16,PASS,214,16,198,76,62.3,218,322,3,107,0.438,"{""$_ANDNOT_"": 10, ""$_AND_"": 48, ""$_MUX_"": 30, ""$_NAND_"": 60, ""$_NOR_"": 6, ""$_NOT_"": 18, ""$_ORNOT_"": 17, ""$_OR_"": 9, ""$scopeinfo"": 16}",results/novelty_v1/c432_pilot/yosys_synth/c432_g16_activity_fixture/yosys.log
+c432_g32_top,activated_top_const_folded,c432,32,PASS,187,64,123,1,0.82,378,514,2,43,0.36,"{""$_AND_"": 47, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 22, ""$_OR_"": 13, ""$scopeinfo"": 64}",results/novelty_v1/c432_pilot/yosys_synth/c432_g32_top/yosys.log
+c432_g32_open,open_locked_external_keys,c432,32,PASS,256,32,224,102,83.61,329,433,3,107,0.391,"{""$_ANDNOT_"": 3, ""$_AND_"": 55, ""$_MUX_"": 27, ""$_NAND_"": 67, ""$_NOR_"": 4, ""$_NOT_"": 27, ""$_ORNOT_"": 20, ""$_OR_"": 21, ""$scopeinfo"": 32}",results/novelty_v1/c432_pilot/yosys_synth/c432_g32_open/yosys.log
+c432_g32_activity_fixture,parameterized_full_hardware,c432,32,PASS,269,32,237,115,94.26,278,446,3,171,0.421,"{""$_ANDNOT_"": 22, ""$_AND_"": 30, ""$_MUX_"": 64, ""$_NAND_"": 59, ""$_NOR_"": 7, ""$_NOT_"": 32, ""$_ORNOT_"": 17, ""$_OR_"": 6, ""$scopeinfo"": 32}",results/novelty_v1/c432_pilot/yosys_synth/c432_g32_activity_fixture/yosys.log
+c432_g64_top,activated_top_const_folded,c432,64,PASS,250,128,122,0,0.0,631,863,2,43,0.438,"{""$_AND_"": 45, ""$_NAND_"": 40, ""$_ORNOT_"": 22, ""$_OR_"": 15, ""$scopeinfo"": 128}",results/novelty_v1/c432_pilot/yosys_synth/c432_g64_top/yosys.log
+c432_g64_open,open_locked_external_keys,c432,64,PASS,353,64,289,167,136.89,487,655,3,171,0.469,"{""$_ANDNOT_"": 4, ""$_AND_"": 58, ""$_MUX_"": 57, ""$_NAND_"": 60, ""$_NOR_"": 2, ""$_NOT_"": 58, ""$_ORNOT_"": 18, ""$_OR_"": 32, ""$scopeinfo"": 64}",results/novelty_v1/c432_pilot/yosys_synth/c432_g64_open/yosys.log
+c432_g64_activity_fixture,parameterized_full_hardware,c432,64,PASS,384,64,320,198,162.3,390,686,3,299,0.515,"{""$_ANDNOT_"": 19, ""$_AND_"": 31, ""$_MUX_"": 120, ""$_NAND_"": 41, ""$_NOR_"": 8, ""$_NOT_"": 66, ""$_ORNOT_"": 18, ""$_OR_"": 17, ""$scopeinfo"": 64}",results/novelty_v1/c432_pilot/yosys_synth/c432_g64_activity_fixture/yosys.log
+
+
+################################################################################
+# FILE: execution_runtime_summary.csv (results/task_l_novelty_pilot/execution_runtime_summary.csv)
+################################################################################
+
+stage,target,seconds,status
+freeze_check_pre,baseline_reference_manifest_68,0.047,PASS
+dataset_generation_and_integrity,c432_20k_splits,0.234,PASS
+python_fault_eval,c432_g8_train,0.031,PASS
+python_fault_eval,c432_g8_val,0.031,PASS
+python_fault_eval,c432_g8_test,0.032,PASS
+python_fault_eval,c432_g8_historical_baseline,0.078,PASS
+icarus_packed_sim_seq,c432_g8_train,2.5,PASS
+icarus_packed_sim_seq,c432_g8_val,2.703,PASS
+icarus_packed_sim_seq,c432_g8_test,3.703,PASS
+python_fault_eval,c432_g16_train,0.047,PASS
+python_fault_eval,c432_g16_val,0.031,PASS
+python_fault_eval,c432_g16_test,0.031,PASS
+python_fault_eval,c432_g16_historical_baseline,0.078,PASS
+icarus_packed_sim_seq,c432_g16_train,4.047,PASS
+icarus_packed_sim_seq,c432_g16_val,2.188,PASS
+icarus_packed_sim_seq,c432_g16_test,2.14,PASS
+python_fault_eval,c432_g32_train,0.079,PASS
+python_fault_eval,c432_g32_val,0.031,PASS
+python_fault_eval,c432_g32_test,0.031,PASS
+python_fault_eval,c432_g32_historical_baseline,0.094,PASS
+icarus_packed_sim_seq,c432_g32_train,10.969,PASS
+icarus_packed_sim_seq,c432_g32_val,4.5,PASS
+icarus_packed_sim_seq,c432_g32_test,4.437,PASS
+python_fault_eval,c432_g64_train,0.094,PASS
+python_fault_eval,c432_g64_val,0.047,PASS
+python_fault_eval,c432_g64_test,0.062,PASS
+python_fault_eval,c432_g64_historical_baseline,0.141,PASS
+icarus_packed_sim_seq,c432_g64_train,23.125,PASS
+icarus_packed_sim_seq,c432_g64_val,11.656,PASS
+icarus_packed_sim_seq,c432_g64_test,11.625,PASS
+yosys_formal,c432_original_reference,0.219,PASS_EQUIVALENT
+yosys_formal,c432_original_generated,0.172,PASS_EQUIVALENT
+yosys_formal,c432_g8_open_bench,0.187,PASS_EQUIVALENT
+yosys_formal,c432_g8_activated,0.219,PASS_EQUIVALENT
+yosys_formal,c432_g8_single_fault_fixture,0.547,PASS_EQUIVALENT
+yosys_formal,c432_g16_open_bench,0.203,PASS_EQUIVALENT
+yosys_formal,c432_g16_activated,0.234,PASS_EQUIVALENT
+yosys_formal,c432_g16_single_fault_fixture,1.093,PASS_EQUIVALENT
+yosys_formal,c432_g32_open_bench,0.234,PASS_EQUIVALENT
+yosys_formal,c432_g32_activated,0.25,PASS_EQUIVALENT
+yosys_formal,c432_g32_single_fault_fixture,2.734,PASS_EQUIVALENT
+yosys_formal,c432_g64_open_bench,0.297,PASS_EQUIVALENT
+yosys_formal,c432_g64_activated,0.312,PASS_EQUIVALENT
+yosys_formal,c432_g64_single_fault_fixture,8.297,PASS_EQUIVALENT
+yosys_synth,c432_orig,0.297,PASS
+yosys_synth,c432_g8_top,0.359,PASS
+yosys_synth,c432_g8_open,0.375,PASS
+yosys_synth,c432_g8_activity_fixture,0.391,PASS
+yosys_synth,c432_g16_top,0.375,PASS
+yosys_synth,c432_g16_open,0.375,PASS
+yosys_synth,c432_g16_activity_fixture,0.438,PASS
+yosys_synth,c432_g32_top,0.36,PASS
+yosys_synth,c432_g32_open,0.391,PASS
+yosys_synth,c432_g32_activity_fixture,0.421,PASS
+yosys_synth,c432_g64_top,0.438,PASS
+yosys_synth,c432_g64_open,0.469,PASS
+yosys_synth,c432_g64_activity_fixture,0.515,PASS
+freeze_check_post,baseline_reference_manifest_68,0.015,PASS
+
+
+################################################################################
+# SUMMARY: baseline_integrity.csv
+################################################################################
+
+Total rows: 136 | pre_execution MATCH: 68/68 | post_execution MATCH: 68/68

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "xelab",
+    "-version"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xelab.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\preflight\\corrected-native",
+  "started_utc": "2026-11-27T09:48:46.695976+00:00",
+  "seconds": 2.875,
+  "timeout_s": 180,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "0308b467918a1587a5165799fad80595fd69656b25cda9ff94423e3c4e0e111b"
+}

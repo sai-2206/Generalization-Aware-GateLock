@@ -1,0 +1,8 @@
+check_id,test_condition,observed_result,expected_result,validation_status
+V01,Successful XSim executions classified as PASS,12/12 PASS,12/12 PASS,PASS
+V02,Completed scalar Icarus executions classified as PASS,9/12 PASS,9/12 PASS,PASS
+V03,Scalar Icarus G64 timed-out executions classified as TIMEOUT (not PASS),"3 TIMEOUT, 0 PASS","3 TIMEOUT, 0 PASS",PASS
+V04,Missing comparison evidence classified as NOT_COMPARABLE / NOT_AVAILABLE,"210 rows NOT_COMPARABLE, 0 false YES/NO",All G64 comparison rows NOT_COMPARABLE,PASS
+V05,Completed dual-engine evidence verified for exact agreement,222/222 rows exact match YES,222/222 rows exact match YES,PASS
+V06,"Unknown-state X/Z status qualified (VERIFIED_0 for PASS, NOT_EVALUATED for TIMEOUT)",PASS: 21 VERIFIED_0 | TIMEOUT: 3 NOT_EVALUATED,"21 VERIFIED_0, 3 NOT_EVALUATED",PASS
+V07,Overall matrix acceptance blocked when secondary regressions incomplete,3 incomplete Icarus runs -> Matrix ACCEPTANCE BLOCKED,3 incomplete Icarus runs -> Matrix ACCEPTANCE BLOCKED,PASS

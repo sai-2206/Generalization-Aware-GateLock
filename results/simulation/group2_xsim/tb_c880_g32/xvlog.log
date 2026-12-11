@@ -1,0 +1,24 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_and.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_and
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nand.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_nand
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_or.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_or
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_nor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_nor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_xor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/gates/locked_xnor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_xnor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/rtl/memory/gl_key2.sv" into library work
+INFO: [VRFC 10-311] analyzing module gl_key2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/group2_xsim/tb_c880_g32/timescale-7-c880_orig.sv" into library work
+INFO: [VRFC 10-311] analyzing module c880_orig
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/group2_xsim/tb_c880_g32/timescale-8-c880_g32_open.sv" into library work
+INFO: [VRFC 10-311] analyzing module c880_g32_open
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/group2_xsim/tb_c880_g32/timescale-9-c880_g32_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module c880_g32_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/group2_xsim/tb_c880_g32/timescale-10-c880_g32_activity_fixture.sv" into library work
+INFO: [VRFC 10-311] analyzing module c880_g32_activity_fixture
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c880/g32/tb_c880_g32.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_c880_g32

@@ -1,0 +1,3 @@
+case,check,status,compile_exit,simulation_exit,seconds,source_sha256,artifact
+tb_small,iverilog,PASS,3221225477,0,0.516,2590a482876d8419e7a0b4b1f2eb51f73965075e3b655e5a4a47b8e098c9ee29,results/simulation/units-01/tb_small/simulation.log
+tb_c17_gatelock,iverilog,ERROR,3221225477,,0.438,93607bb4404e035fbdfccfcb35389686639736fa3194c9d5de378182e2515cfd,results/simulation/units-01/tb_c17_gatelock/compile.log

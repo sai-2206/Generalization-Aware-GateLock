@@ -1,0 +1,1 @@
+['iverilog', '-g2012', '-s', 'tb_c1908_g64', '-o', 'sim.vvp', 'packed.sv']

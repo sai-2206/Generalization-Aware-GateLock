@@ -1,0 +1,44 @@
+check_id,case,check,category,runtime_s,sat_variables,sat_clauses,exit_code,status
+FORMAL-01,c17,activated,Unit Activation Equivalence,0.391,265,674,0,PASS
+FORMAL-02,c432,original_reference,Reference Specification Equivalence,0.594,1375,3451,0,PASS
+FORMAL-03,c432,original_generated,Reference Specification Equivalence,0.578,1375,3451,0,PASS
+FORMAL-04,c432_g8,open_bench,Open Netlist Bench Equivalence,0.688,1623,4051,0,PASS
+FORMAL-05,c432_g8,activated,Complete Activated Benchmark Equivalence,0.75,2569,6554,0,PASS
+FORMAL-06,c432_g8,single_fault_fixture,Single-Fault Fixture Equivalence,2.016,5961,15297,0,PASS
+FORMAL-07,c432_g16,open_bench,Open Netlist Bench Equivalence,0.641,1873,4653,0,PASS
+FORMAL-08,c432_g16,activated,Complete Activated Benchmark Equivalence,0.656,2658,6781,0,PASS
+FORMAL-09,c432_g16,single_fault_fixture,Single-Fault Fixture Equivalence,4.25,10776,27710,0,PASS
+FORMAL-10,c432_g32,open_bench,Open Netlist Bench Equivalence,0.641,2353,5809,0,PASS
+FORMAL-11,c432_g32,activated,Complete Activated Benchmark Equivalence,0.687,2859,7300,0,PASS
+FORMAL-12,c432_g32,single_fault_fixture,Single-Fault Fixture Equivalence,10.031,18630,48016,0,PASS
+FORMAL-13,c432_g64,open_bench,Open Netlist Bench Equivalence,0.938,3367,8257,0,PASS
+FORMAL-14,c432_g64,activated,Complete Activated Benchmark Equivalence,0.969,3324,8497,0,PASS
+FORMAL-15,c432_g64,single_fault_fixture,Single-Fault Fixture Equivalence,29.546,41142,106172,0,PASS
+FORMAL-16,c880,original_reference,Reference Specification Equivalence,0.781,2313,5795,0,PASS
+FORMAL-17,c880,original_generated,Reference Specification Equivalence,0.797,2313,5795,0,PASS
+FORMAL-18,c880_g8,open_bench,Open Netlist Bench Equivalence,0.797,2589,6465,0,PASS
+FORMAL-19,c880_g8,activated,Complete Activated Benchmark Equivalence,1.078,3884,9855,0,PASS
+FORMAL-20,c880_g8,single_fault_fixture,Single-Fault Fixture Equivalence,3.141,4871,12373,0,PASS
+FORMAL-21,c880_g16,open_bench,Open Netlist Bench Equivalence,0.969,2861,7125,0,PASS
+FORMAL-22,c880_g16,activated,Complete Activated Benchmark Equivalence,1.14,3974,10087,0,PASS
+FORMAL-23,c880_g16,single_fault_fixture,Single-Fault Fixture Equivalence,5.297,5950,15150,0,PASS
+FORMAL-24,c880_g32,open_bench,Open Netlist Bench Equivalence,0.922,3413,8465,0,PASS
+FORMAL-25,c880_g32,activated,Complete Activated Benchmark Equivalence,1.031,4099,10408,0,PASS
+FORMAL-26,c880_g32,single_fault_fixture,Single-Fault Fixture Equivalence,14.516,10179,26023,0,PASS
+FORMAL-27,c880_g64,open_bench,Open Netlist Bench Equivalence,1.078,4503,11111,0,PASS
+FORMAL-28,c880_g64,activated,Complete Activated Benchmark Equivalence,1.282,4635,11798,0,PASS
+FORMAL-29,c880_g64,single_fault_fixture,Single-Fault Fixture Equivalence,39.141,16499,42293,0,PASS
+FORMAL-30,c1908,original_reference,Reference Specification Equivalence,1.328,3405,8636,0,PASS
+FORMAL-31,c1908,original_generated,Reference Specification Equivalence,1.078,3405,8636,0,PASS
+FORMAL-32,c1908_g8,open_bench,Open Netlist Bench Equivalence,1.578,3741,9462,0,PASS
+FORMAL-33,c1908_g8,activated,Complete Activated Benchmark Equivalence,2.062,5828,14908,0,PASS
+FORMAL-34,c1908_g8,single_fault_fixture,Single-Fault Fixture Equivalence,7.578,8821,22548,0,PASS
+FORMAL-35,c1908_g16,open_bench,Open Netlist Bench Equivalence,1.688,4024,10153,0,PASS
+FORMAL-36,c1908_g16,activated,Complete Activated Benchmark Equivalence,1.969,6231,15945,0,PASS
+FORMAL-37,c1908_g16,single_fault_fixture,Single-Fault Fixture Equivalence,15.875,20003,51280,0,PASS
+FORMAL-38,c1908_g32,open_bench,Open Netlist Bench Equivalence,1.594,4610,11585,0,PASS
+FORMAL-39,c1908_g32,activated,Complete Activated Benchmark Equivalence,2.25,6645,17015,0,PASS
+FORMAL-40,c1908_g32,single_fault_fixture,Single-Fault Fixture Equivalence,24.938,30301,77796,0,PASS
+FORMAL-41,c1908_g64,open_bench,Open Netlist Bench Equivalence,2.093,5727,14308,0,PASS
+FORMAL-42,c1908_g64,activated,Complete Activated Benchmark Equivalence,3.563,7205,18467,0,PASS
+FORMAL-43,c1908_g64,single_fault_fixture,Single-Fault Fixture Equivalence,37.64,57335,147478,0,PASS

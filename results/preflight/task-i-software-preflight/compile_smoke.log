@@ -1,0 +1,3 @@
+['iverilog', '-g2012', '-s', 'tb_smoke', '-o', 'smoke.vvp', 'S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\verification\\formal\\smoke.sv', 'S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\verification\\tb\\tb_smoke.sv']
+executable=S:\VLSI_Tools\oss-cad-suite\bin\iverilog.exe initialization=S:\VLSI_Tools\oss-cad-suite\environment.bat cwd=S:\HST\GateLock_Antigravity\GateLock_Base_Paper\results\preflight\task-i-software-preflight
+Failed to create file “S:\VLSI_Tools\oss-cad-suite\lib\gdk-pixbuf-2.0\2.10.0\loaders.cache.03AAZ3”: Permission denied

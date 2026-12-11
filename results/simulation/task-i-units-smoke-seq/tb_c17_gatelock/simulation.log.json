@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "sim.vvp"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\vvp.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\task-i-units-smoke-seq\\tb_c17_gatelock",
+  "started_utc": "2026-11-29T13:03:16.805211+00:00",
+  "seconds": 0.078,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "932e738a4c60e207dd09925ac4361f2b403e2e0da975ee4a6b07168bbf7b791e"
+}

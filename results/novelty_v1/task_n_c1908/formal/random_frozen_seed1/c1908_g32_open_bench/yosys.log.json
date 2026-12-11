@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "yosys",
+    "-s",
+    "prove.ys"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\yosys.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\novelty_v1\\task_n_c1908\\formal\\random_frozen_seed1\\c1908_g32_open_bench",
+  "started_utc": "2026-11-29T14:24:27.102214+00:00",
+  "seconds": 0.39,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "b4154b51a628948eb2985c189d8b17ff3c7bef1a8046be80252e54d12e0cea03"
+}

@@ -1,0 +1,166 @@
+stage,benchmark,gates,external_key_bits,seed,run_id,source_sha256,tool_version,status,artifact,reason
+1,IDKLL,1,2,,units-02,2590a482876d8419e7a0b4b1f2eb51f73965075e3b655e5a4a47b8e098c9ee29,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/units-02/tb_small/simulation.log,16 deterministic rows and Table II teaching sequence
+2,gate_library,1,2,,units-02,2590a482876d8419e7a0b4b1f2eb51f73965075e3b655e5a4a47b8e098c9ee29,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/units-02/tb_small/simulation.log,96 Table IV checks and activation
+3,LUT,0,0,,units-02,2590a482876d8419e7a0b4b1f2eb51f73965075e3b655e5a4a47b8e098c9ee29,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/units-02/tb_small/simulation.log,32 distributed and 4 combined memory rows
+8,IDKLL_and_library,1,2,,units-02,2590a482876d8419e7a0b4b1f2eb51f73965075e3b655e5a4a47b8e098c9ee29,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/units-02/tb_small/simulation.log,Truth-table fixed-key coverage for the example and all six gate cells
+5,c17,2,4,,units-02,0787d24c86b8acaed8628ac8842788b4e31bfc82156676dcdcaf1b8d6d270e37,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/units-02/tb_c17_gatelock/simulation.log,C17 benchmark functional check
+6,c17,2,4,,units-02,0787d24c86b8acaed8628ac8842788b4e31bfc82156676dcdcaf1b8d6d270e37,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/units-02/tb_c17_gatelock/simulation.log,32 exhaustive inputs with an independent reference
+8,c17,2,4,,units-02,0787d24c86b8acaed8628ac8842788b4e31bfc82156676dcdcaf1b8d6d270e37,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/units-02/tb_c17_gatelock/simulation.log,All 16 keys x 32 inputs in the C17 unit test
+4,c432,8,16,1,generation-02,924b8c2c538015ed143767320fd85eea51130b9ef14e4b1d9b5974abfc2de09c,Python 3.12.10,PASS,results/generation/generation-02/checks.json,Parser controls and deterministic nested selection
+7,c432,8,16,1,,,,NOT_RUN,,Automated fixed-key recovery was excluded
+8,c432,8,16,1,,,,NOT_RUN,,Benchmark-wide fixed-key search was excluded
+4,c432,16,32,1,generation-02,d5cf4468cee3317004ceb1e7419d0f572f2e3d7c44375e520be2fd866821ee6b,Python 3.12.10,PASS,results/generation/generation-02/checks.json,Parser controls and deterministic nested selection
+7,c432,16,32,1,,,,NOT_RUN,,Automated fixed-key recovery was excluded
+4,c432,32,64,1,generation-02,48ea8eb67e49261379453dc48224c6d66c841880fbc75792f6e598166d5e4882,Python 3.12.10,PASS,results/generation/generation-02/checks.json,Parser controls and deterministic nested selection
+7,c432,32,64,1,,,,NOT_RUN,,Automated fixed-key recovery was excluded
+4,c432,64,128,1,generation-02,862328659e621246126e547425d527c072384a7dc11260f588a265c0a54b401c,Python 3.12.10,PASS,results/generation/generation-02/checks.json,Parser controls and deterministic nested selection
+7,c432,64,128,1,,,,NOT_RUN,,Automated fixed-key recovery was excluded
+4,c880,8,16,1,generation-02,dcf802389107fbe00dfc223a0ad828f8bf7a4aaaa926f64fd918d67fda2f2ee7,Python 3.12.10,PASS,results/generation/generation-02/checks.json,Parser controls and deterministic nested selection
+7,c880,8,16,1,,,,NOT_RUN,,Automated fixed-key recovery was excluded
+8,c880,8,16,1,,,,NOT_RUN,,Benchmark-wide fixed-key search was excluded
+4,c880,16,32,1,generation-02,e82f0a1327bed21469a289014a082923005339b335665a137a164bd1c6e10ac4,Python 3.12.10,PASS,results/generation/generation-02/checks.json,Parser controls and deterministic nested selection
+7,c880,16,32,1,,,,NOT_RUN,,Automated fixed-key recovery was excluded
+4,c880,32,64,1,generation-02,7bd667cf5bc02c8af6e32e1d1a3c009b7e8fd3cdc481429baf5e5e29217c304b,Python 3.12.10,PASS,results/generation/generation-02/checks.json,Parser controls and deterministic nested selection
+7,c880,32,64,1,,,,NOT_RUN,,Automated fixed-key recovery was excluded
+4,c880,64,128,1,generation-02,16c5c22709d9850d5c168e5dd735f73c6d792fdbdad2b39c19d94c24bd72ec3f,Python 3.12.10,PASS,results/generation/generation-02/checks.json,Parser controls and deterministic nested selection
+7,c880,64,128,1,,,,NOT_RUN,,Automated fixed-key recovery was excluded
+4,c1908,8,16,1,generation-02,cc1214e1b78f4d036e62379b12b853886b67c533110b20b3608f824b4a68c65e,Python 3.12.10,PASS,results/generation/generation-02/checks.json,Parser controls and deterministic nested selection
+7,c1908,8,16,1,,,,NOT_RUN,,Automated fixed-key recovery was excluded
+8,c1908,8,16,1,,,,NOT_RUN,,Benchmark-wide fixed-key search was excluded
+4,c1908,16,32,1,generation-02,c70a1b29dbdfefec4dcddd82ac1a58d1facf8ff6385f0ab2ab0825556d4c5927,Python 3.12.10,PASS,results/generation/generation-02/checks.json,Parser controls and deterministic nested selection
+7,c1908,16,32,1,,,,NOT_RUN,,Automated fixed-key recovery was excluded
+4,c1908,32,64,1,generation-02,4dc8e54f525b234e1d80e9ddaaab135d08fe2ef5ea9053c4aadbdb3f2b59f367,Python 3.12.10,PASS,results/generation/generation-02/checks.json,Parser controls and deterministic nested selection
+7,c1908,32,64,1,,,,NOT_RUN,,Automated fixed-key recovery was excluded
+4,c1908,64,128,1,generation-02,f733b1f4fc6ea3c7104aefef90ee9ece9021f2f5b6622181d5003bbb58feecd1,Python 3.12.10,PASS,results/generation/generation-02/checks.json,Parser controls and deterministic nested selection
+7,c1908,64,128,1,,,,NOT_RUN,,Automated fixed-key recovery was excluded
+6,c17,2,4,,formal-02,e5755ebf16e9dd0fe8dd17c25dbe897f45fba65ee22ae9c6f119a29686541135,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c17_activated/yosys.log,activated
+5,c432,0,0,,formal-02,50c8de505ce92743449998475fa6d47494f3e836f55b38baf764dfc15f80fe9b,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c432_original_reference/yosys.log,original_reference
+5,c432,0,0,,formal-02,e57acc37bd29a092c5cef3647406d5bc63a6214cdd649fe82406e15bd345e2f1,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c432_original_generated/yosys.log,original_generated
+4,c432,8,16,1,formal-02,269f508b31a4402aa98937669e1801f8be0c8331559377fa0562013f18e1c457,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c432_g8_open_bench/yosys.log,open_bench
+6,c432,8,16,1,formal-02,e40088a79dd2a52a24b22463a917330723e2bb30fc3172155e53ae4bbd49287a,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c432_g8_activated/yosys.log,activated
+6,c432,8,16,1,formal-02,fe6ddc55f3576654e98466ad22a72b2a617ddf18ad5ac6f6c049643d59f31144,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c432_g8_single_fault_fixture/yosys.log,single_fault_fixture
+4,c432,16,32,1,formal-02,77407f448337196efb7201622ee7759a75ac7ad42b64fbdd4531a3513e20aa57,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c432_g16_open_bench/yosys.log,open_bench
+6,c432,16,32,1,formal-02,94ed88bc590f87f5526965673cc37626d6b065ea930d0542f09cba6b627bb4cb,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c432_g16_activated/yosys.log,activated
+6,c432,16,32,1,formal-02,dd1509b3658c1d68f91c5342af82bc675f875d7daeab6ae66a01675c637794f1,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c432_g16_single_fault_fixture/yosys.log,single_fault_fixture
+4,c432,32,64,1,formal-02,761cd4d45dd593e0f468a1ea77a707250e4c701d5d210f073b5ccc1df882cebd,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c432_g32_open_bench/yosys.log,open_bench
+6,c432,32,64,1,formal-02,89a4c43a413e09711174493b792f0db0479698fdbecc60284d34a11956fb11f8,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c432_g32_activated/yosys.log,activated
+6,c432,32,64,1,formal-02,60664bce5758fe95202c9929e1e434c569f0366c849dd6fdc9e6d9502b959171,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c432_g32_single_fault_fixture/yosys.log,single_fault_fixture
+4,c432,64,128,1,formal-02,2f688fb0d853a294b6361a4c14ed775e1bfabd5226542c6418064a2f3f0df219,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c432_g64_open_bench/yosys.log,open_bench
+6,c432,64,128,1,formal-02,d55e92019d6a351a33bbd10a8a7644c8732c66e90a6fba630e71691df0927626,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c432_g64_activated/yosys.log,activated
+6,c432,64,128,1,formal-02,8e097265477a1c31fde01f8f0f7c02229ec885622e8f5fd5e1e46aeb3ddba1db,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c432_g64_single_fault_fixture/yosys.log,single_fault_fixture
+5,c880,0,0,,formal-02,02d597a0b73ebee8252048eed9425e915ef627d67ef7054f7789adf91e814388,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c880_original_reference/yosys.log,original_reference
+5,c880,0,0,,formal-02,614e3de8663b47c4b964c889cbc24d63291e3ad21ad46a8e84a00a6ea760b80b,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c880_original_generated/yosys.log,original_generated
+4,c880,8,16,1,formal-02,8ffe7837bfd5a9bd0909e197468bcb54bfb7339fd513aebd028b3e454e0506a3,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c880_g8_open_bench/yosys.log,open_bench
+6,c880,8,16,1,formal-02,c61aad87f333405ccf594a2c5853259befb84547bdf630564321eef08f4226fb,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c880_g8_activated/yosys.log,activated
+6,c880,8,16,1,formal-02,338bf9d0a9aeb9d6350981838fa41eb6e5112d6e0aef329e895b25ddee3dfebd,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c880_g8_single_fault_fixture/yosys.log,single_fault_fixture
+4,c880,16,32,1,formal-02,76700978395cf1603b59d3ca8eacc309a505b92cd3c478214c814abaae49c831,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c880_g16_open_bench/yosys.log,open_bench
+6,c880,16,32,1,formal-02,f597a7cb452b8c61d60aa86ac546e8911b59b95de429842353c2f408402f527b,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c880_g16_activated/yosys.log,activated
+6,c880,16,32,1,formal-02,0ec9622c6fa3ac0ea70d257074d3bc81c2ff2beb879d5e36360efa0091de3a20,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c880_g16_single_fault_fixture/yosys.log,single_fault_fixture
+4,c880,32,64,1,formal-02,d5a98938effabdf3db1e6d8e34649a4ef514c75fc925d4076ffab29be26e5899,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c880_g32_open_bench/yosys.log,open_bench
+6,c880,32,64,1,formal-02,67867a8b0871f27f6308dc020942495284d7c1419b61b652ee14fec32e997807,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c880_g32_activated/yosys.log,activated
+6,c880,32,64,1,formal-02,e9c357b2b6594a5b203e8df3878a031248153cb1afa148c666a9e742439d54aa,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c880_g32_single_fault_fixture/yosys.log,single_fault_fixture
+4,c880,64,128,1,formal-02,886102d2133cd7c37833442e972567a405fa202b6dfc8e5214a4a3db3e20ce5f,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c880_g64_open_bench/yosys.log,open_bench
+6,c880,64,128,1,formal-02,693658800aedf919c31bfce7eb2410b8fb237fa5d29cf3e1f6cd6aef2f5d2b72,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c880_g64_activated/yosys.log,activated
+6,c880,64,128,1,formal-02,e3cb304da110834644cef0bbb15bbc308e431c66a3bdd3ac0bd94148de5e7508,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c880_g64_single_fault_fixture/yosys.log,single_fault_fixture
+5,c1908,0,0,,formal-02,32b41f9c3c7fdad17c0b6b5849c0662ab96ec8f8d3b667b52450d3cfd9d38fc8,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c1908_original_reference/yosys.log,original_reference
+5,c1908,0,0,,formal-02,2df5bace614141a8312baf530954dbf07a3c960f6f58f8a1c4bc9445088fc63b,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c1908_original_generated/yosys.log,original_generated
+4,c1908,8,16,1,formal-02,cb5d659bc10ff780d84463a46eac8bc30a36ed40c3a3842b5e2d3bec4e2be563,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c1908_g8_open_bench/yosys.log,open_bench
+6,c1908,8,16,1,formal-02,20a1add7b5505caf7effc462fedabd4edaa1793fe21b844229e6f37847deac04,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c1908_g8_activated/yosys.log,activated
+6,c1908,8,16,1,formal-02,f6f3103a707c6e099f3ef8d897bba67b6cac683b01f639dc4809cfce947e6b4b,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c1908_g8_single_fault_fixture/yosys.log,single_fault_fixture
+4,c1908,16,32,1,formal-02,da43bca61908ce9b2ca510c4ffb2def1463d363591976647ddd8620b1d290368,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c1908_g16_open_bench/yosys.log,open_bench
+6,c1908,16,32,1,formal-02,d768e47c07a0d88229eb57d85ba40a286759adadaf53b9fee75a15de4a38a960,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c1908_g16_activated/yosys.log,activated
+6,c1908,16,32,1,formal-02,a117d2e2adc2cc91ff38df42aecf65f5844eba9581c5a4c79e9090e01ebe167f,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c1908_g16_single_fault_fixture/yosys.log,single_fault_fixture
+4,c1908,32,64,1,formal-02,9eb402167319ff0e7b6253cb25d008508c059725b09302302e0daf318c7dffa8,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c1908_g32_open_bench/yosys.log,open_bench
+6,c1908,32,64,1,formal-02,4f4079fe3b2a1a5c2429ca20aa8fc0bcd8389f12a1bc6305f9dbc8849a233680,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c1908_g32_activated/yosys.log,activated
+6,c1908,32,64,1,formal-02,683844317797f9ec5ac36fecc98ff1b05a64bce48bfe9cb1bca336cd27a562bc,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c1908_g32_single_fault_fixture/yosys.log,single_fault_fixture
+4,c1908,64,128,1,formal-02,317bd81f378dbd10fcd7aad22611dfe1fea6548251c5af8e1abc5b05dada8f86,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c1908_g64_open_bench/yosys.log,open_bench
+6,c1908,64,128,1,formal-02,89fddb080b40a85125bf18034f87781573e65927d0ec0a67d5e2cac62013eada,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c1908_g64_activated/yosys.log,activated
+6,c1908,64,128,1,formal-02,12e78376b301b9041e005ba6f2effb4064a6ed3454fd89e6da54d0b2e8420b27,Yosys 0.71+128 (8759daead),PASS_EQUIVALENT,results/formal/formal-02/c1908_g64_single_fault_fixture/yosys.log,single_fault_fixture
+6,c432,8,16,1,t1-icarus-01,55ce57607ac71873718f59a89a96346433cda2675ebb9432f930bd2bb9a73261,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/t1-icarus-01/tb_c432_g8_t1/simulation.log,"T1, canonical RTL"
+6,c432,16,32,1,t1-icarus-01,caaac8dfcd8b06952cd08e094a9ac816fe21ee2a4648cda6283fbefdfd35fbd1,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/t1-icarus-01/tb_c432_g16_t1/simulation.log,"T1, canonical RTL"
+6,c432,32,64,1,t1-icarus-01,62274e89c5ab41c36790e675fa14d5040ae33fc13e49d3746421fca0c1c1046c,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/t1-icarus-01/tb_c432_g32_t1/simulation.log,"T1, canonical RTL"
+6,c432,64,128,1,t1-icarus-01,6233bf40139fcad4141da4c3884e7bc5cdbddee6569e04b34472fb4dcea935ed,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/t1-icarus-01/tb_c432_g64_t1/simulation.log,"T1, canonical RTL"
+6,c880,8,16,1,t1-icarus-01,fc5b505ab9167e575004b854bce1deb8f71a556db4a4595e3c01d6813fd267de,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/t1-icarus-01/tb_c880_g8_t1/simulation.log,"T1, canonical RTL"
+6,c880,16,32,1,t1-icarus-01,5fe36d7cde3bfe35b32faab075aded7bcbdb5289935b80a34e10a524f86d3ffe,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/t1-icarus-01/tb_c880_g16_t1/simulation.log,"T1, canonical RTL"
+6,c880,32,64,1,t1-icarus-01,1e6f1d75a598bb7fe732008f0bfb682a1e3196cbc8731aa881c1c20548a24d7e,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/t1-icarus-01/tb_c880_g32_t1/simulation.log,"T1, canonical RTL"
+6,c880,64,128,1,t1-icarus-01,519db9d3b308fdb44669d56f54bf8bc732e57f1681f24d967c4ff315e93bcab6,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/t1-icarus-01/tb_c880_g64_t1/simulation.log,"T1, canonical RTL"
+6,c1908,8,16,1,t1-icarus-01,bb9e281115a92e14478eff95de52c7c3006a62a82d98c4c4b66978b1a8c931f5,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/t1-icarus-01/tb_c1908_g8_t1/simulation.log,"T1, canonical RTL"
+6,c1908,16,32,1,t1-icarus-01,585c63449d6cdb39c11de6268289fa11ddd5f50277ceb617fa30de7cc9cb3daa,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/t1-icarus-01/tb_c1908_g16_t1/simulation.log,"T1, canonical RTL"
+6,c1908,32,64,1,t1-icarus-01,dd9f18debc1ac901e167e9e4e7aeb0d113b8f41450c8a012a30a36d3a623120f,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/t1-icarus-01/tb_c1908_g32_t1/simulation.log,"T1, canonical RTL"
+6,c1908,64,128,1,t1-icarus-01,9d3922d3519b78078846481267095e32feebee365f9e3e8f32d4e9732dbf5087,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/t1-icarus-01/tb_c1908_g64_t1/simulation.log,"T1, canonical RTL"
+6,c432,8,16,1,packed-02,02be67053b70dc48d66efe8b8a7e930946a604062b79a5e3eecfbac6cdbc2b36,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/packed-02/tb_c432_g8/simulation.log,"T1–T4, lifted 256-lane RTL"
+6,c432,16,32,1,packed-02,e620f2c27240d0f2d71208ce93ace54281b5234d5b37bc6aaca738e418e72a2a,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/packed-02/tb_c432_g16/simulation.log,"T1–T4, lifted 256-lane RTL"
+6,c432,32,64,1,packed-02,bfddc92a63078bc5c84e4fe8b635ce166d44560f9a41e48df78775cc8288e444,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/packed-02/tb_c432_g32/simulation.log,"T1–T4, lifted 256-lane RTL"
+6,c432,64,128,1,packed-02,e7d7595dd5ca4e08bf1e9a64722657567c4c4d394a506e267858e5f4f6461823,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/packed-02/tb_c432_g64/simulation.log,"T1–T4, lifted 256-lane RTL"
+6,c880,8,16,1,packed-02,5b5c887470c81983fd2b9f6863eeead28e40a7e9fa42076ed9e984700a2910c8,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/packed-02/tb_c880_g8/simulation.log,"T1–T4, lifted 256-lane RTL"
+6,c880,16,32,1,packed-02,ee3ed8c08b0f0073fc31d1e47bfd04f1b70eff855534dcab9b866d7717613390,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/packed-02/tb_c880_g16/simulation.log,"T1–T4, lifted 256-lane RTL"
+6,c880,32,64,1,packed-02,47315d42bc87a111a5f4aa1685a4474915b51f15f878ca18f411cf0d23c28f3f,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/packed-02/tb_c880_g32/simulation.log,"T1–T4, lifted 256-lane RTL"
+6,c880,64,128,1,packed-02,4ebb9442e387e4057b6ba444fdcbd8f9796ac088bfa5e5a6a2da9af08ff6e79a,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/packed-02/tb_c880_g64/simulation.log,"T1–T4, lifted 256-lane RTL"
+6,c1908,8,16,1,packed-02,ef7e571fe450d4791204b32510708a3126b5679b7d409fee423c621216e8d306,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/packed-02/tb_c1908_g8/simulation.log,"T1–T4, lifted 256-lane RTL"
+6,c1908,16,32,1,packed-02,755a184ca8e165072a7d56390c2c9f58b7a25c115e775ff79a4dc8ef09d05748,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/packed-02/tb_c1908_g16/simulation.log,"T1–T4, lifted 256-lane RTL"
+6,c1908,32,64,1,packed-02,c9ae98b3f4e591a53b5cde170da3c0f2227f2accb4a57411d4592c2395503e60,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/packed-02/tb_c1908_g32/simulation.log,"T1–T4, lifted 256-lane RTL"
+6,c1908,64,128,1,packed-02,0eedc2f99e8d2dcd89590c5dd6292d8e7fe48ef226fe4a0de2f4665df752f225,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/packed-02/tb_c1908_g64/simulation.log,"T1–T4, lifted 256-lane RTL"
+6,c432,8,16,1,iverilog-01,91db408aaae920830f80a5ab940f9706e1324f50acce0decdcd6e78dc0b6ee5e,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/iverilog-01/tb_c432_g8/simulation.log,"T1–T4, scalar canonical RTL"
+6,c432,16,32,1,iverilog-01,d4a70e70ca45b635ecf2f9dea3a0c5ab8b62525cd420ee17beafbe6b4ba88c66,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/iverilog-01/tb_c432_g16/simulation.log,"T1–T4, scalar canonical RTL"
+6,c432,32,64,1,iverilog-01,93cf1a550bbcc37f7e0115608cee7bf809fd474a4fbf312f8e6f61868b89b3ef,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),TIMEOUT,results/simulation/iverilog-01/tb_c432_g32/simulation.log,"T1–T4, scalar canonical RTL"
+6,c432,64,128,1,iverilog-01,bc26dc1ebc1a542b1ea8338c0a2c448663c90081273b2cd09dbf036461c974b2,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),TIMEOUT,results/simulation/iverilog-01/tb_c432_g64/simulation.log,"T1–T4, scalar canonical RTL"
+6,c880,8,16,1,iverilog-01,a17dfe59254ba1adbafcf003d1bb10ed4af43a2ab1cafdfdbd493f0f012cf8d3,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),PASS,results/simulation/iverilog-01/tb_c880_g8/simulation.log,"T1–T4, scalar canonical RTL"
+6,c880,16,32,1,iverilog-01,323e05a6cf102c818aabfdff5290a1e550d85d8641b06337ed083a687c745577,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),TIMEOUT,results/simulation/iverilog-01/tb_c880_g16/simulation.log,"T1–T4, scalar canonical RTL"
+6,c880,32,64,1,iverilog-01,6ba5d8c1ecce0e3444f656c2d4c1310d27dbb9ce848c2d716a92195d0e9f39d9,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),TIMEOUT,results/simulation/iverilog-01/tb_c880_g32/simulation.log,"T1–T4, scalar canonical RTL"
+6,c880,64,128,1,iverilog-01,67b6a7f79fb8ec6b0d2c5cd7b3ccc8a0e02b91095e704f9d61bde3130c52c788,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),TIMEOUT,results/simulation/iverilog-01/tb_c880_g64/simulation.log,"T1–T4, scalar canonical RTL"
+6,c1908,8,16,1,iverilog-01,54f58d94a2cb17b28a9450650102f1c1940bd1b16ae4f373f6930b5da2cb72ae,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),TIMEOUT,results/simulation/iverilog-01/tb_c1908_g8/simulation.log,"T1–T4, scalar canonical RTL"
+6,c1908,16,32,1,iverilog-01,7f9d9c0b26baeb4ac77f2b3fcc69b333999d1aae77a4c91bbd4ed7b507e3a4d3,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),TIMEOUT,results/simulation/iverilog-01/tb_c1908_g16/simulation.log,"T1–T4, scalar canonical RTL"
+6,c1908,32,64,1,iverilog-01,44ce4ead59584d8c07e59c035881a053ce78e099b417ee07704ae286ce313617,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),TIMEOUT,results/simulation/iverilog-01/tb_c1908_g32/simulation.log,"T1–T4, scalar canonical RTL"
+6,c1908,64,128,1,iverilog-01,01f268e8e4996cc662282ba92896bbd0b6ecc0076e969e20d46adc5bc8409e2f,Icarus Verilog 14.0 devel (s20260301-1293-g24acba16b-dirty),TIMEOUT,results/simulation/iverilog-01/tb_c1908_g64/simulation.log,"T1–T4, scalar canonical RTL"
+6,c432,8,16,1,model-03,1b56746705c431f75a74e63c7f1b5311148a9330c531b5c2de8bc03d650d89a0,Python 3.12.10,PASS,results/simulation/model-03/corruption.csv,Independent Paper Table IV cross-check of T1–T4
+6,c432,16,32,1,model-03,8cac336adb80077c4f7fda79cb703aa803ff1d3884ae9c95e9ef3c921812d3cd,Python 3.12.10,PASS,results/simulation/model-03/corruption.csv,Independent Paper Table IV cross-check of T1–T4
+6,c432,32,64,1,model-03,a9075e3ccd2e9a16718b5d241b1e10e7663daf25a496ed6a427d839f3d0f996d,Python 3.12.10,PASS,results/simulation/model-03/corruption.csv,Independent Paper Table IV cross-check of T1–T4
+6,c432,64,128,1,model-03,bd4f16fea731a1776547a13736a343020882a471bc45d37a1b3b72d31d2ce290,Python 3.12.10,PASS,results/simulation/model-03/corruption.csv,Independent Paper Table IV cross-check of T1–T4
+6,c880,8,16,1,model-03,b8fd64f925fb6a940e00c08a4f254a8626b0b3efa2b06615a36fc26dc730cd2e,Python 3.12.10,PASS,results/simulation/model-03/corruption.csv,Independent Paper Table IV cross-check of T1–T4
+6,c880,16,32,1,model-03,1e736fe50e121f6a55a0a17e9251134b82fe7878c01d763f56e40f5e05e83f31,Python 3.12.10,PASS,results/simulation/model-03/corruption.csv,Independent Paper Table IV cross-check of T1–T4
+6,c880,32,64,1,model-03,861330648745204671d23e301d7007d17230911e20657fd12c41cf7bb1799b55,Python 3.12.10,PASS,results/simulation/model-03/corruption.csv,Independent Paper Table IV cross-check of T1–T4
+6,c880,64,128,1,model-03,8a70c28cf5d64db898af62b5b6290aca74bbab0926f0e6524175f3ff87f0e60e,Python 3.12.10,PASS,results/simulation/model-03/corruption.csv,Independent Paper Table IV cross-check of T1–T4
+6,c1908,8,16,1,model-03,d7d82aeb5a1994f811758505945287fe221086d06058a5f92e09fd2f293273d8,Python 3.12.10,PASS,results/simulation/model-03/corruption.csv,Independent Paper Table IV cross-check of T1–T4
+6,c1908,16,32,1,model-03,5a6e3a19ee85369a85586b5037bebf814a5074d8ed4b2b014dea09c8aba98495,Python 3.12.10,PASS,results/simulation/model-03/corruption.csv,Independent Paper Table IV cross-check of T1–T4
+6,c1908,32,64,1,model-03,b7f723f7f8885ace9b46c81a1d29d476e5360c2ac3452ab3c503ac3d56b52299,Python 3.12.10,PASS,results/simulation/model-03/corruption.csv,Independent Paper Table IV cross-check of T1–T4
+6,c1908,64,128,1,model-03,bf3fd56ddc0f9c1dbe66e49a53a8f331fe0d490c5cd3d89a490486cfab2abd68,Python 3.12.10,PASS,results/simulation/model-03/corruption.csv,Independent Paper Table IV cross-check of T1–T4
+8,Table_VI,0,0,,theory-02,e41e30b716738af330adbfd81a08ad844505558c2ba77eebf873ae56f0dc39ae,Python Decimal 3.12.10,PASS,results/theory/theory-02/table_vi.csv,"Arithmetic, not attack measurements"
+9,c432,0,0,,vivado-02,aab6f06a4455e75b4010e7efc9ca471c150d7bf8c28084f245f284ff843a909d,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c432_orig: Vivado version probe did not run successfully (exit 3221225781)
+9,c432,8,16,1,vivado-02,9ed20bcadbc0d58b2d6eaee9424a65e8b306c25bcc0238910a069654ce9d409d,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c432_g8_open: Vivado version probe did not run successfully (exit 3221225781)
+9,c432,8,16,1,vivado-02,976b7985a563f4da6809a02584a214fa72a3d55205462f09cdb5907af3dad44d,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c432_g8_top: Vivado version probe did not run successfully (exit 3221225781)
+9,c432,16,32,1,vivado-02,e1233ace2a3bdaa42a3f45bbd6d2ffa41f632b9298c4db4eb2ddb19600b8f75e,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c432_g16_open: Vivado version probe did not run successfully (exit 3221225781)
+9,c432,16,32,1,vivado-02,cfc2f9a80406a19a29b957074cd1ad2ee3ff35905cb3c6dbc69708170ded14f9,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c432_g16_top: Vivado version probe did not run successfully (exit 3221225781)
+9,c432,32,64,1,vivado-02,9ebced247407d6f027b464cb163973b94e4b8230f009572d1297281c2bbe1da8,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c432_g32_open: Vivado version probe did not run successfully (exit 3221225781)
+9,c432,32,64,1,vivado-02,7bfb03919b76daec52dbbfebf44f27682032296db0d9c3f81b0b80bbacaa3157,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c432_g32_top: Vivado version probe did not run successfully (exit 3221225781)
+9,c432,64,128,1,vivado-02,0c68871b6cd3bd9f069a25930da81b043efa5373d59bde1e373d09ad5ceb1690,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c432_g64_open: Vivado version probe did not run successfully (exit 3221225781)
+9,c432,64,128,1,vivado-02,bc90165459521d949a7d221c393c06cf7fcc2401883b4f3ed14b8d5fa4fa8616,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c432_g64_top: Vivado version probe did not run successfully (exit 3221225781)
+9,c880,0,0,,vivado-02,f7b5acd065d1cc55b9ac25aa3cfe5f8723ad51761450c3067e7f6341be092170,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c880_orig: Vivado version probe did not run successfully (exit 3221225781)
+9,c880,8,16,1,vivado-02,8d90eadc278e7d16e5cf025692fe6f37c50ff8de5f7481d80945c4561be1dad9,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c880_g8_open: Vivado version probe did not run successfully (exit 3221225781)
+9,c880,8,16,1,vivado-02,d64a7ce3bcdc7eee3f9e658ad7e0a2c0994c0ec316472756a5f3e864e570763e,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c880_g8_top: Vivado version probe did not run successfully (exit 3221225781)
+9,c880,16,32,1,vivado-02,613e3d20ad4b0e0ed08ae573b80e42c6b3961353c61bfe8278bcf8750f1f29f6,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c880_g16_open: Vivado version probe did not run successfully (exit 3221225781)
+9,c880,16,32,1,vivado-02,d53e16a05ca1ece8f965ed41c548592d87a6d8855d7e70d47f40ebd493904aa4,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c880_g16_top: Vivado version probe did not run successfully (exit 3221225781)
+9,c880,32,64,1,vivado-02,d4cc581627807f15d8c1379969e1825f23d6de10a2ee82797ba63a6b8840f12d,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c880_g32_open: Vivado version probe did not run successfully (exit 3221225781)
+9,c880,32,64,1,vivado-02,33c7ec5463ea8571e1cef61843d04c1d2f4cb05f1c7b185e95d0056ed1c13194,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c880_g32_top: Vivado version probe did not run successfully (exit 3221225781)
+9,c880,64,128,1,vivado-02,e7efcc5d55aee1dbe6dfd0dd11a6c618cec0adc0898031905550441103ace803,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c880_g64_open: Vivado version probe did not run successfully (exit 3221225781)
+9,c880,64,128,1,vivado-02,f8b5c2a381cb5a75de571ce0825c26bbd1782072da730e125b1e2f3254955b64,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c880_g64_top: Vivado version probe did not run successfully (exit 3221225781)
+9,c1908,0,0,,vivado-02,f744f08d90c1629569583dd3612ffb20cb1349a5692f1dfb610d934403eaa458,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c1908_orig: Vivado version probe did not run successfully (exit 3221225781)
+9,c1908,8,16,1,vivado-02,5dfbc4a88c0abbb7354b00ec2862a4f548b7f9c96758d45989dd7782bba27735,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c1908_g8_open: Vivado version probe did not run successfully (exit 3221225781)
+9,c1908,8,16,1,vivado-02,9ac9d08e21ad1b248d206c801c6524f1be423cea5dcc12fa2f4442f0add9968d,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c1908_g8_top: Vivado version probe did not run successfully (exit 3221225781)
+9,c1908,16,32,1,vivado-02,3193ddd7be5c1a6d59c20d86456eb97d8cafcf4d1645c9c75b77e084b7c510a8,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c1908_g16_open: Vivado version probe did not run successfully (exit 3221225781)
+9,c1908,16,32,1,vivado-02,4a2fff4b57e3324b29c21c973ed3ac65c9966a10984f4eccbdb96dc28dd2a5a2,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c1908_g16_top: Vivado version probe did not run successfully (exit 3221225781)
+9,c1908,32,64,1,vivado-02,589898fc15a0e73ef731d8ef249e5c7febdb0300479308c1a8d040847946cc01,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c1908_g32_open: Vivado version probe did not run successfully (exit 3221225781)
+9,c1908,32,64,1,vivado-02,99ec7ae1bb4f1b1434bdce62131847c96b7103a6d828547dfe8901ea82e59bd9,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c1908_g32_top: Vivado version probe did not run successfully (exit 3221225781)
+9,c1908,64,128,1,vivado-02,fcda82fc445fe9e39f2b5fb8d73e7181c3b45e62f1c9fd0580f751026c6f823d,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c1908_g64_open: Vivado version probe did not run successfully (exit 3221225781)
+9,c1908,64,128,1,vivado-02,5409de1bee296fb5f679ee754cb0dacccede8c8b61f789bcc1e8a0fea3143417,Vivado launch probe,BLOCKED,results\vivado\vivado-02\version.log,c1908_g64_top: Vivado version probe did not run successfully (exit 3221225781)
+6,c432,8,16,1,,,XSim,BLOCKED,results/vivado/vivado-02/version.log,No XSim results indexed
+6,c432,16,32,1,,,XSim,BLOCKED,results/vivado/vivado-02/version.log,No XSim results indexed
+6,c432,32,64,1,,,XSim,BLOCKED,results/vivado/vivado-02/version.log,No XSim results indexed
+6,c432,64,128,1,,,XSim,BLOCKED,results/vivado/vivado-02/version.log,No XSim results indexed
+6,c880,8,16,1,,,XSim,BLOCKED,results/vivado/vivado-02/version.log,No XSim results indexed
+6,c880,16,32,1,,,XSim,BLOCKED,results/vivado/vivado-02/version.log,No XSim results indexed
+6,c880,32,64,1,,,XSim,BLOCKED,results/vivado/vivado-02/version.log,No XSim results indexed
+6,c880,64,128,1,,,XSim,BLOCKED,results/vivado/vivado-02/version.log,No XSim results indexed
+6,c1908,8,16,1,,,XSim,BLOCKED,results/vivado/vivado-02/version.log,No XSim results indexed
+6,c1908,16,32,1,,,XSim,BLOCKED,results/vivado/vivado-02/version.log,No XSim results indexed
+6,c1908,32,64,1,,,XSim,BLOCKED,results/vivado/vivado-02/version.log,No XSim results indexed
+6,c1908,64,128,1,,,XSim,BLOCKED,results/vivado/vivado-02/version.log,No XSim results indexed

@@ -1,0 +1,19 @@
+['vvp', 'sim.vvp']
+executable=S:\VLSI_Tools\oss-cad-suite\bin\vvp.exe initialization=S:\VLSI_Tools\oss-cad-suite\environment.bat cwd=S:\HST\GateLock_Antigravity\GateLock_Base_Paper\results\novelty_v1\c432_task_m\sim\greedy_ref\g08\test
+Failed to create file “S:\VLSI_Tools\oss-cad-suite\lib\gdk-pixbuf-2.0\2.10.0\loaders.cache.3MIEZ3”: Permission denied
+METRIC,T1,good,0,0,5000,35000
+METRIC,T2,all_bad,5000,14129,5000,35000
+METRIC,T3,0,2117,6758,5000,35000
+METRIC,T3,1,4180,6078,5000,35000
+METRIC,T3,2,1631,5693,5000,35000
+METRIC,T3,3,5000,5000,5000,35000
+METRIC,T3,4,1033,3979,5000,35000
+METRIC,T3,5,1134,2586,5000,35000
+METRIC,T3,6,1246,3222,5000,35000
+METRIC,T3,7,750,1707,5000,35000
+METRIC,T4,0000000000000000,4859,12187,5000,35000
+METRIC,T4,1111111111111111,4532,9385,5000,35000
+METRIC,T4,0101010101010101,4987,14890,5000,35000
+METRIC,T4,1001110100000011,4518,11622,5000,35000
+PASS c432_g8_top
+tb_packed.sv:56: $finish called at 280000 (1ps)

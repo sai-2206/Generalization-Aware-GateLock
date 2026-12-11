@@ -1,0 +1,12 @@
+rtl/gates/locked_and.sv
+rtl/gates/locked_nand.sv
+rtl/gates/locked_or.sv
+rtl/gates/locked_nor.sv
+rtl/gates/locked_xor.sv
+rtl/gates/locked_xnor.sv
+rtl/memory/gl_key2.sv
+generated/c432/c432_orig.sv
+generated/c432/g32/c432_g32_open.sv
+generated/c432/g32/c432_g32_top.sv
+generated/c432/g32/c432_g32_activity_fixture.sv
+generated/c432/g32/tb_c432_g32.sv

@@ -1,0 +1,14 @@
+test_id,test_name,target,status,exit_code,artifact,notes
+ENV-01,Environment Initialization,setup_environment.bat + pip check + PySAT,PASS,0,results/task_i_migration/logs/env_and_deps.log,"venv python312 first on PATH; Minisat22 SAT=True, UNSAT=True"
+PRE-01,Software-Only Preflight,scripts/preflight.py --run-id task-i-software-preflight,PASS,0,results/preflight/task-i-software-preflight/summary.json,"Yosys, Icarus, VVP, formal controls, and 3 benchmarks PASS; Vivado/XSim/target_part SKIPPED"
+FORMAL-CTRL-POS,Yosys Formal Positive Control,smoke.sv (equal),PASS,0,results/preflight/task-i-software-preflight/equal.log,sat -verify -prove mismatch 0 -> no model found: SUCCESS!
+FORMAL-CTRL-NEG,Yosys Formal Negative Control,smoke.sv (unequal),PASS,0,results/preflight/task-i-software-preflight/unequal.log,"sat -falsify -prove mismatch 0 -> model found: FAIL! (a=1, b=1)"
+FORMAL-C17,Yosys Formal Equivalence Smoke,c17_orig vs c17_gatelock_top,PASS,0,results/task_i_migration/smoke/formal_c17/yosys.log,"265 vars, 674 clauses -> no model found: SUCCESS! (0.140s)"
+SIM-SMOKE,Icarus Functional Smoke,tb_smoke (smoke.sv),PASS,0/0,results/preflight/task-i-software-preflight/simulation_smoke.log,"ICARUS PASS; compile_exit=0, sim_exit=0"
+SIM-UNIT-TB_SMALL,"Icarus Unit Simulation (tb_small, sequential)",tb_small (--jobs 1),PASS,0/0,results/simulation/task-i-units-smoke-seq/tb_small/simulation.log,elapsed=0.203s; PASS tb_small
+SIM-UNIT-TB_C17_GATELOCK,"Icarus Unit Simulation (tb_c17_gatelock, sequential)",tb_c17_gatelock (--jobs 1),PASS,0/0,results/simulation/task-i-units-smoke-seq/tb_c17_gatelock/simulation.log,elapsed=0.187s; PASS tb_c17_gatelock
+SIM-UNIT-TB_C17_GATELOCK-PAR,"Icarus Unit Simulation (tb_c17_gatelock, parallel --jobs 2)",tb_c17_gatelock (--jobs 2),FAIL,3221225477/N/A,results/simulation/task-i-units-smoke/tb_c17_gatelock/compile.log,"Intermittent Windows iverilog 14.0-devel driver 0xC0000005 on exit after writing sim.vvp (39,094 B); resolved under --jobs 1"
+SYNTH-C432_ORIG,Yosys Synthesis Smoke (c432_orig),synth -top c432_orig; stat,PASS,0,results/task_i_migration/smoke/yosys_synth/c432_orig/yosys.log,elapsed=3.344s; final cells=122; 0 problems
+SYNTH-C432_G8_TOP,Yosys Synthesis Smoke (c432_g8_top),synth -top c432_g8_top; stat,PASS,0,results/task_i_migration/smoke/yosys_synth/c432_g8_top/yosys.log,elapsed=0.266s; final cells=138; 0 problems
+XSIM-SMOKE,XSim Control Smoke,tb_smoke (xsim),SKIPPED,N/A,results/preflight/task-i-software-preflight/summary.json,Intentionally skipped (software-only evaluation scope)
+VIVADO-PART,Vivado Target Part Check,xc7a35tcpg236-1,SKIPPED,N/A,results/preflight/task-i-software-preflight/summary.json,Intentionally skipped (software-only evaluation scope)

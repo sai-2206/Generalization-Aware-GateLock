@@ -1,0 +1,14 @@
+{
+  "completed_utc": "2026-11-29T13:41:06.338161+00:00",
+  "total_wall_seconds": 105.672,
+  "pre_freeze_match": "68/68",
+  "post_freeze_match": "68/68",
+  "dataset_checks": "11/11",
+  "functional_checks_total": 48,
+  "functional_rtl_pass": 48,
+  "functional_py_rtl_match": 48,
+  "formal_checks_total": 14,
+  "formal_pass": 14,
+  "yosys_synth_total": 13,
+  "yosys_synth_pass": 13
+}

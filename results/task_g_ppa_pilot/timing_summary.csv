@@ -1,0 +1,9 @@
+top,variant,stage,path_type,source_port,dest_port,requirement_ns,input_delay_ns,output_delay_ns,datapath_delay_ns,logic_delay_ns,route_delay_ns,logic_levels,level_breakdown,slack_ns,timing_met
+c432_orig,original,synth,data (data_i -> data_o),data_i[7],data_o[5],10.0,1.0,1.0,9.1,1.142,7.958,9,LUT4=3 LUT5=2 LUT6=4,-1.125,NO (negative slack against 8.0ns budget)
+c432_orig,original,route,data (data_i -> data_o),data_i[7],data_o[3],10.0,1.0,1.0,8.057,1.116,6.941,9,LUT4=3 LUT5=1 LUT6=5,-0.082,NO (negative slack against 8.0ns budget)
+c432_g8_open,open,synth,data (data_i -> data_o),data_i[7],data_o[5],10.0,1.0,1.0,9.061,1.142,7.919,9,LUT4=4 LUT5=1 LUT6=4,-1.086,NO (negative slack against 8.0ns budget)
+c432_g8_open,open,synth,key (key_i -> data_o),key_i[2],data_o[5],10.0,1.0,1.0,8.824,1.142,7.682,9,N/A,-0.849,NO (negative slack against 8.0ns budget)
+c432_g8_open,open,route,data (data_i -> data_o),data_i[31],data_o[3],10.0,1.0,1.0,8.099,1.116,6.983,9,LUT2=1 LUT4=2 LUT5=2 LUT6=4,-0.124,NO (negative slack against 8.0ns budget)
+c432_g8_open,open,route,key (key_i -> data_o),key_i[2],data_o[3],10.0,1.0,1.0,8.031,1.116,6.915,9,N/A,-0.056,NO (negative slack against 8.0ns budget)
+c432_g8_top,activated,synth,data (data_i -> data_o),data_i[7],data_o[5],10.0,1.0,1.0,9.101,1.142,7.959,9,LUT4=3 LUT5=2 LUT6=4,-1.126,NO (negative slack against 8.0ns budget)
+c432_g8_top,activated,route,data (data_i -> data_o),data_i[7],data_o[5],10.0,1.0,1.0,7.841,1.116,6.725,9,LUT2=1 LUT4=4 LUT6=4,0.134,YES

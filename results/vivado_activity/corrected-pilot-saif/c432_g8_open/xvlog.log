@@ -1,0 +1,16 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_and.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_and
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_nand.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_nand
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_or.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_or
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_nor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_nor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_xor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_xor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/rtl/gates/locked_xnor.sv" into library work
+INFO: [VRFC 10-311] analyzing module locked_xnor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/results/vivado_activity/corrected-pilot-saif/c432_g8_open/timescale-6-c432_g8_open.sv" into library work
+INFO: [VRFC 10-311] analyzing module c432_g8_open
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/vivado/activity/c432_g8_open/power_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module power_tb

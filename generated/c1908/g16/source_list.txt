@@ -1,0 +1,12 @@
+rtl/gates/locked_and.sv
+rtl/gates/locked_nand.sv
+rtl/gates/locked_or.sv
+rtl/gates/locked_nor.sv
+rtl/gates/locked_xor.sv
+rtl/gates/locked_xnor.sv
+rtl/memory/gl_key2.sv
+generated/c1908/c1908_orig.sv
+generated/c1908/g16/c1908_g16_open.sv
+generated/c1908/g16/c1908_g16_top.sv
+generated/c1908/g16/c1908_g16_activity_fixture.sv
+generated/c1908/g16/tb_c1908_g16.sv

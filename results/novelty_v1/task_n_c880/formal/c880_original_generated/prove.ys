@@ -1,0 +1,6 @@
+read_verilog -sv "S:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c880/c880_orig.sv"
+read_verilog -sv miter.sv
+hierarchy -check -top miter
+prep -top miter -flatten
+opt -full
+sat -verify -prove mismatch 0 -show-inputs -show-outputs

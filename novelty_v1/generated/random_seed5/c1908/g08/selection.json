@@ -1,0 +1,103 @@
+{
+  "benchmark": "c1908",
+  "method_id": "random_seed5",
+  "python": "3.12.10",
+  "source_sha256": "f6c7486ae9a5395da829bceb13ef92c7c40648fde42ed8b0cb040944b44f3266",
+  "gates": 8,
+  "external_key_bits": 16,
+  "logical_memory_bits": 32,
+  "metadata": {
+    "seed": 5,
+    "rng_seed": "gatelock:select:c1908:5"
+  },
+  "selected": [
+    {
+      "index": 0,
+      "source_line": 470,
+      "source_gate_index": 403,
+      "output": "1495",
+      "op": "NAND",
+      "a": "969",
+      "b": "1458",
+      "k1": 0,
+      "k2": 1
+    },
+    {
+      "index": 1,
+      "source_line": 937,
+      "source_gate_index": 870,
+      "output": "2888",
+      "op": "AND",
+      "a": "553",
+      "b": "2878",
+      "k1": 2,
+      "k2": 3
+    },
+    {
+      "index": 2,
+      "source_line": 940,
+      "source_gate_index": 873,
+      "output": "2891",
+      "op": "NAND",
+      "a": "2871",
+      "b": "2881",
+      "k1": 4,
+      "k2": 5
+    },
+    {
+      "index": 3,
+      "source_line": 716,
+      "source_gate_index": 649,
+      "output": "2081",
+      "op": "NAND",
+      "a": "2061",
+      "b": "290",
+      "k1": 6,
+      "k2": 7
+    },
+    {
+      "index": 4,
+      "source_line": 768,
+      "source_gate_index": 701,
+      "output": "2353",
+      "op": "AND",
+      "a": "2089",
+      "b": "2257",
+      "k1": 8,
+      "k2": 9
+    },
+    {
+      "index": 5,
+      "source_line": 735,
+      "source_gate_index": 668,
+      "output": "2224",
+      "op": "NAND",
+      "a": "2196",
+      "b": "1349",
+      "k1": 10,
+      "k2": 11
+    },
+    {
+      "index": 6,
+      "source_line": 428,
+      "source_gate_index": 361,
+      "output": "1434",
+      "op": "NAND",
+      "a": "637",
+      "b": "1388",
+      "k1": 12,
+      "k2": 13
+    },
+    {
+      "index": 7,
+      "source_line": 475,
+      "source_gate_index": 408,
+      "output": "1501",
+      "op": "NAND",
+      "a": "973",
+      "b": "1470",
+      "k1": 14,
+      "k2": 15
+    }
+  ]
+}

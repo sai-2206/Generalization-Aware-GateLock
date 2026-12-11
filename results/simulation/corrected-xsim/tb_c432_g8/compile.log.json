@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "xvlog",
+    "-sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_and.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_nand.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_or.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_nor.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_xor.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\gates\\locked_xnor.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\rtl\\memory\\gl_key2.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\corrected-xsim\\tb_c432_g8\\timescale-7-c432_orig.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\corrected-xsim\\tb_c432_g8\\timescale-8-c432_g8_open.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\corrected-xsim\\tb_c432_g8\\timescale-9-c432_g8_top.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\corrected-xsim\\tb_c432_g8\\timescale-10-c432_g8_activity_fixture.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\generated\\c432\\g08\\tb_c432_g8.sv"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xvlog.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\corrected-xsim\\tb_c432_g8",
+  "started_utc": "2026-11-27T09:50:58.500599+00:00",
+  "seconds": 12.75,
+  "timeout_s": 1200,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "afb92482484d9227f6c592397cd0c7a586da070e03fa0c66ffa4e262e6e9d373"
+}

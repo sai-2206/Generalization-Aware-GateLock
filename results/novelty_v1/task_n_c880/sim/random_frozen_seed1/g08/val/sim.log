@@ -1,0 +1,19 @@
+['vvp', 'sim.vvp']
+executable=S:\VLSI_Tools\oss-cad-suite\bin\vvp.exe initialization=S:\VLSI_Tools\oss-cad-suite\environment.bat cwd=S:\HST\GateLock_Antigravity\GateLock_Base_Paper\results\novelty_v1\task_n_c880\sim\random_frozen_seed1\g08\val
+Failed to create file “S:\VLSI_Tools\oss-cad-suite\lib\gdk-pixbuf-2.0\2.10.0\loaders.cache.3CX9Y3”: Permission denied
+METRIC,T1,good,0,0,5000,130000
+METRIC,T2,all_bad,5000,15537,5000,130000
+METRIC,T3,0,74,185,5000,130000
+METRIC,T3,1,3752,3752,5000,130000
+METRIC,T3,2,1855,1855,5000,130000
+METRIC,T3,3,2894,3436,5000,130000
+METRIC,T3,4,951,951,5000,130000
+METRIC,T3,5,1797,1797,5000,130000
+METRIC,T3,6,2067,2845,5000,130000
+METRIC,T3,7,5000,5000,5000,130000
+METRIC,T4,0000000000000000,3705,6018,5000,130000
+METRIC,T4,1111111111111111,4785,11890,5000,130000
+METRIC,T4,0101010101010101,4337,8777,5000,130000
+METRIC,T4,1101111001000111,4779,11632,5000,130000
+PASS c880_g8_top
+tb_packed.sv:56: $finish called at 280000 (1ps)

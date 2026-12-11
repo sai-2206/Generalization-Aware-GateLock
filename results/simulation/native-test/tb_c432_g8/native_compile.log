@@ -1,0 +1,21 @@
+['g++', '-std=c++20', '-O1', '-pthread', '-I', 'C:\\VLSI_Tools\\oss-cad-suite\\share\\verilator\\include', '-I', 'C:\\VLSI_Tools\\oss-cad-suite\\share\\verilator\\include\\vltstd', '-I', 'C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\native-test\\tb_c432_g8\\obj', 'C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\native-test\\tb_c432_g8\\obj\\Sim.cpp', 'C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\native-test\\tb_c432_g8\\obj\\Sim__Syms__Slow.cpp', 'C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\native-test\\tb_c432_g8\\obj\\Sim___024root__0.cpp', 'C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\native-test\\tb_c432_g8\\obj\\Sim___024root__0__Slow.cpp', 'C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\native-test\\tb_c432_g8\\obj\\Sim___024root__Slow.cpp', 'C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\native-test\\tb_c432_g8\\obj\\Sim__main.cpp', 'C:\\VLSI_Tools\\oss-cad-suite\\share\\verilator\\include\\verilated.cpp', 'C:\\VLSI_Tools\\oss-cad-suite\\share\\verilator\\include\\verilated_threads.cpp', 'C:\\VLSI_Tools\\oss-cad-suite\\share\\verilator\\include\\verilated_timing.cpp', '-o', 'C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\simulation\\native-test\\tb_c432_g8\\sim.exe']
+C:\VLSI_Tools\oss-cad-suite\share\verilator\include\verilated.cpp:79:10: warning: 'STDOUT_FILENO' redefined
+   79 | # define STDOUT_FILENO _fileno(stdout)
+      |          ^~~~~~~~~~~~~
+In file included from C:/msys64/ucrt64/include/locale.h:12,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/clocale:47,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/c++locale.h:41,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/bits/localefwd.h:42,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/string:48,
+                 from C:\VLSI_Tools\oss-cad-suite\share\verilator\include\verilatedos.h:697,
+                 from C:\VLSI_Tools\oss-cad-suite\share\verilator\include\verilated.cpp:51:
+C:/msys64/ucrt64/include/stdio.h:56:9: note: this is the location of the previous definition
+   56 | #define STDOUT_FILENO   1
+      |         ^~~~~~~~~~~~~
+C:\VLSI_Tools\oss-cad-suite\share\verilator\include\verilated.cpp:80:10: warning: 'STDERR_FILENO' redefined
+   80 | # define STDERR_FILENO _fileno(stderr)
+      |          ^~~~~~~~~~~~~
+C:/msys64/ucrt64/include/stdio.h:57:9: note: this is the location of the previous definition
+   57 | #define STDERR_FILENO   2
+      |         ^~~~~~~~~~~~~
+collect2.exe: error: ld returned 5 exit status

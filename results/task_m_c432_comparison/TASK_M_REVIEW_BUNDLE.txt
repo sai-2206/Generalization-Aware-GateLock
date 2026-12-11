@@ -1,0 +1,1003 @@
+================================================================================
+TASK M REVIEW BUNDLE — C432 Comparative Methodology Implementation & Evaluation
+================================================================================
+
+
+################################################################################
+# FILE: task_m_summary.json (results/novelty_v1/c432_task_m/task_m_summary.json)
+################################################################################
+
+{
+  "completed_utc": "2026-11-29T13:52:58.043646+00:00",
+  "total_wall_seconds": 281.328,
+  "pre_freeze_match": "68/68",
+  "post_freeze_match": "68/68",
+  "gen_aware_frozen_params": {
+    "lambda": 5.0,
+    "alpha": 1.0,
+    "num_folds": 5
+  },
+  "functional_checks_total": 208,
+  "functional_rtl_pass": 204,
+  "functional_py_rtl_match": 204,
+  "compile_retry_count": 8,
+  "formal_checks_total": 38,
+  "formal_pass": 38,
+  "yosys_synth_total": 37,
+  "yosys_synth_pass": 37
+}
+
+
+################################################################################
+# FILE: tune.log (results/novelty_v1/c432_tuning/tune.log)
+################################################################################
+
+{
+  "tuning_wall_seconds": 51.703,
+  "greedy_val_obj": 45.229502,
+  "chosen_gen_aware_lambda": 5.0,
+  "chosen_gen_aware_alpha": 1.0,
+  "chosen_gen_aware_val_obj": 47.952029,
+  "test_set_accessed": false
+}
+
+
+################################################################################
+# FILE: TASK_M_REPORT.md (results/task_m_c432_comparison/TASK_M_REPORT.md)
+################################################################################
+
+# TASK M — C432 Comparative Methodology Implementation and Evaluation
+
+**Date:** 2026-11-29  
+**Study Title:** Generalization-Aware Fault-Impact-Based Gate Selection for Input-Dependent Logic Locking  
+**Benchmark:** ISCAS-85 `c432` (`36` primary inputs, `7` primary outputs, `160` gates, `101` eligible 2-input logic gates)  
+**Scope:** Software-only comparative pilot inside isolated `novelty_v1/` workspace (canonical Task A–J baseline and Task L evidence preserved untouched)
+
+---
+
+## 1. Executive Summary
+
+Task M implemented, tuned (without touching held-out test data), froze, and evaluated the C432 comparative study across three primary selection methodologies (`random_frozen_seed1`, clean `greedy_ref`, and proposed `gen_aware`) plus a 5-seed random variability study (`seeds = 1..5`) over $G \in \{8, 16, 32, 64\}$.
+
+### Key Measured Takeaways (Honest Assessment)
+- **Validation-Locked Tuning:** Hyperparameters for `gen_aware` were selected solely from `train` (`10,000`) and `val` (`5,000`) in `51.703s` ([c432_val_tuning.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/novelty_v1/c432_tuning/c432_val_tuning.csv)) and frozen at $\lambda = 5.0, \alpha = 1.0, K = 5$ in [task_m_frozen.json](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/config/task_m_frozen.json) (`test_set_accessed = false`) before evaluating `test_vectors.mem`.
+- **Held-Out T2 Bit Corruption & Plateau Avoidance ($G = 8, 16, 32$):** On held-out `test`, `gen_aware` achieved higher T2 bit corruption than both baselines at $G = 8, 16, 32$ (`42.18%`, `45.50%`, `45.22%` vs `greedy_ref` `40.37%`, `40.76%`, `40.78%` and `random_frozen_seed1` `26.51%`, `29.64%`, `36.67%`), escaping greedy's `G=8..32` plateau and beating the entire `5`-seed random envelope `[min, max]` across all $G$.
+- **Trade-Offs Observed (No Overclaiming):**
+  - At $G = 64$, `greedy_ref` slightly outperformed `gen_aware` on held-out `T2 BC%` (`42.01%` vs `41.37%`) and had smaller `|train - test|` gap (`0.0314` vs `0.4157` pp).
+  - Across `T3` single-fault mean `BC%` ($G=8..32$) and `T4` fixed-pattern `BC%` (especially `G=8`: `gen_aware` `17.84%` vs `greedy_ref` `33.21%` and `random_seed1` `24.35%`), `greedy_ref` produced stronger single-fault and fixed-pattern corruption because the `gen_aware` objective penalized fold variance only on all-bad `T2` rather than `T3`/`T4`.
+  - Across `5` disjoint vector subsets (`t2_bc_subset5_std_pct`), `gen_aware` achieved consistently lower cross-subset standard deviation on `train` (`0.0508–0.1692` vs greedy `0.2083–0.2294`) and lower or comparable cross-subset variance on held-out `test` (`0.2283–0.5460` vs greedy `0.4963–0.6456`).
+- **Verification & Failures Logged Transparently:**
+  - `68/68` canonical baseline artifacts intact pre- and post-execution ([baseline_integrity.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/baseline_integrity.csv)).
+  - `11/11 PASS` C432 dataset integrity ([dataset_integrity.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/dataset_integrity.csv)).
+  - `38/38 PASS_EQUIVALENT` Yosys formal equivalence ([formal_verification_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/formal_verification_summary.csv)).
+  - `37/37 PASS` generic Yosys synthesis ([yosys_resource_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/yosys_resource_summary.csv)).
+  - `204/208 PASS` and `204/208 MATCH` sequential `--jobs 1` Icarus RTL vs Python cross-checks ([functional_verification_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/functional_verification_summary.csv)): `144/144 PASS/MATCH` across all three primary methods, `15/16` simulations `PASS/MATCH` in the secondary seed study, and **1 unresolved Windows `iverilog` driver compilation crash** (`random_seed3 / c432_g16 / test`, `3` retries exhausted with `exit = 3221225477`).
+
+---
+
+## 2. Finalized Comparative Configurations & Methodology
+
+Detailed definitions and resolved Task L decisions are frozen in [finalized_methodology.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/finalized_methodology.md) and indexed in [comparison_configuration_manifest.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/comparison_configuration_manifest.csv):
+
+- **`random_frozen_seed1`:** Reused Task L results (`generated/c432/g{08..64}`, `gatelock:select:c432:1`).
+- **`greedy_ref`:** Clean incremental T2 all-bad `BC%` maximizer on `train` (`10,000` vectors), explicitly separated from the unavailable archived `c880_greedy_select.py`.
+- **`gen_aware`:** 5-fold (`2,000` vecs/fold) variance & primary-output normalized-entropy regularized incremental maximizer $J_{\lambda,\alpha}(S') = \mu_{\text{BC}} - \lambda \sigma_{\text{BC}} + \alpha H_{\text{norm}}(\text{PO})$, frozen on `val` at $\lambda = 5.0, \alpha = 1.0$.
+- **`random_seed2..random_seed5`:** Secondary random variability study using identical baseline shuffling (`gatelock:select:c432:{2..5}`).
+
+---
+
+## 3. Held-Out Test Comparative Results ($N = 5,000$ Vectors)
+
+Full per-split (`train`, `val`, `test`, `historical_baseline`) metrics reside in [comparative_metrics.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/comparative_metrics.csv) and [generalization_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/generalization_summary.csv).
+
+| $G$ | Method | T2 VC% | T2 BC% | T2 $H_{\text{norm}}$ | T3 Mean BC% | T3 Min BC% | T4 VC% | T4 BC% | `|Train - Test|` T2 BC (pp) | Test 5-Subset Std (pp) |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `8` | `random_frozen_seed1` | `57.80` | `26.5143` | `0.9628` | `9.8239` | `1.1343` | `48.00` | `24.3514` | `1.0243` | `0.4626` |
+| `8` | `greedy_ref` | `100.00` | `40.3686` | `0.9580` | `12.5082` | `4.8771` | `90.36` | `33.2057` | `0.2900` | `0.6118` |
+| `8` | `gen_aware` ($\lambda=5, \alpha=1$) | `100.00` | **`42.1829`** | `0.9426` | `11.0321` | **`6.5057`** | `55.24` | `17.8429` | `0.4271` | **`0.2283`** |
+| `16` | `random_frozen_seed1` | `61.54` | `29.6400` | `0.9591` | `8.0084` | `1.1343` | `56.60` | `26.9800` | `1.2114` | `0.3530` |
+| `16` | `greedy_ref` | `100.00` | `40.7629` | `0.9509` | `8.5682` | `1.7200` | `99.64` | `41.1171` | `0.4571` | `0.6456` |
+| `16` | `gen_aware` ($\lambda=5, \alpha=1$) | `100.00` | **`45.5029`** | `0.9506` | `7.2970` | `1.7200` | `99.56` | `39.3429` | **`0.0971`** | **`0.3169`** |
+| `32` | `random_frozen_seed1` | `87.90` | `36.6743` | `0.9521` | `6.8366` | `1.1343` | `74.88` | `31.1057` | `0.7800` | `0.6936` |
+| `32` | `greedy_ref` | `100.00` | `40.7771` | `0.9510` | `6.6196` | `1.1343` | `99.20` | `42.2314` | `0.4143` | `0.4963` |
+| `32` | `gen_aware` ($\lambda=5, \alpha=1$) | `99.92` | **`45.2200`** | `0.9521` | `6.1610` | `1.1343` | `92.56` | `36.0743` | `0.4414` | **`0.4713`** |
+| `64` | `random_frozen_seed1` | `98.10` | `37.5000` | `0.9490` | `7.5205` | `1.1343` | `81.04` | `34.4000` | `0.6986` | `0.6555` |
+| `64` | `greedy_ref` | `99.82` | **`42.0057`** | `0.9548` | `6.2164` | `1.1343` | `96.06` | `36.4057` | **`0.0314`** | `0.5534` |
+| `64` | `gen_aware` ($\lambda=5, \alpha=1$) | `99.76` | `41.3714` | `0.9435` | `6.4035` | `1.1343` | `94.44` | `33.4000` | `0.4157` | **`0.5460`** |
+
+![C432 Held-Out Fault Response](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/figures/c432_held_out_fault_response.png)
+
+![C432 Generalization Stability](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/figures/c432_generalization_stability.png)
+
+---
+
+## 4. Secondary Random Seed Variability Study (`seeds = 1..5`)
+
+Full per-seed and 5-seed aggregate rows are stored in [random_seed_variability.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/random_seed_variability.csv). On held-out `test`:
+
+| $G$ | Random 5-Seed T2 VC% (Mean $\pm$ Std) | Random 5-Seed T2 BC% (Mean $\pm$ Std) | Random 5-Seed T2 BC% `[Min, Max]` | `greedy_ref` T2 BC% | `gen_aware` T2 BC% |
+|---:|---|---|---|---:|---:|
+| `8` | `73.984 ± 13.1512` | `29.4389 ± 2.7928` | `[26.5143, 33.7114]` | `40.3686` | `42.1829` |
+| `16` | `81.012 ± 12.5723` | `32.9194 ± 3.2226` | `[29.6400, 37.3571]` | `40.7629` | `45.5029` |
+| `32` | `94.448 ± 4.0726` | `36.7914 ± 1.2126` | `[35.4200, 38.2000]` | `40.7771` | `45.2200` |
+| `64` | `97.312 ± 0.8738` | `37.7623 ± 1.6292` | `[36.5971, 40.6200]` | `42.0057` | `41.3714` |
+
+Random selection displays wide variance at $G = 8$ and $G = 16$ (`>12.5` pp std in `T2 VC%`), confirming that single-seed `seed=1` happens to sit at the lower end of the random draw (`26.51%` vs mean `29.44%` at $G=8$), while both deterministic selectors consistently exceed the entire 5-seed random envelope across all $G$.
+
+![Random Seed Variability](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/figures/c432_random_seed_variability.png)
+
+---
+
+## 5. Generic Yosys Synthesis Resource Comparison (`$scopeinfo` Excluded)
+
+Full cell-type distributions (`$_AND_`, `$_NAND_`, `$_MUX_`, `$_OR_`, etc.) with `original`, `activated`, `open`, and `activity_fixture` strictly separated are in [yosys_resource_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/yosys_resource_summary.csv). Baseline `c432_orig` synthesizes to `122` net logic cells (`0` `$scopeinfo`).
+
+| $G$ | Method | `_top` (Activated) Net Cells | `_open` (External Key) Net Cells (Ovh%) | `_activity_fixture` Net Cells (Ovh%) | `$scopeinfo` Excluded (`top / open / fix`) |
+|---:|---|---:|---|---|---|
+| `8` | `random_frozen_seed1` | `122` | `156` (`+27.87%`) | `157` (`+28.69%`) | `16 / 8 / 8` |
+| `8` | `greedy_ref` | `123` | `158` (`+29.51%`) | `163` (`+33.61%`) | `16 / 8 / 8` |
+| `8` | `gen_aware` | `122` | `156` (`+27.87%`) | `160` (`+31.15%`) | `16 / 8 / 8` |
+| `16` | `random_frozen_seed1` | `123` | `186` (`+52.46%`) | `198` (`+62.30%`) | `32 / 16 / 16` |
+| `16` | `greedy_ref` | `123` | `182` (`+49.18%`) | `193` (`+58.20%`) | `32 / 16 / 16` |
+| `16` | `gen_aware` | `122` | `184` (`+50.82%`) | `191` (`+56.56%`) | `32 / 16 / 16` |
+| `32` | `random_frozen_seed1` | `123` | `224` (`+83.61%`) | `237` (`+94.26%`) | `64 / 32 / 32` |
+| `32` | `greedy_ref` | `123` | `220` (`+80.33%`) | `241` (`+97.54%`) | `64 / 32 / 32` |
+| `32` | `gen_aware` | `123` | `225` (`+84.43%`) | `243` (`+99.18%`) | `64 / 32 / 32` |
+| `64` | `random_frozen_seed1` | `122` | `289` (`+136.89%`) | `320` (`+162.30%`) | `128 / 64 / 64` |
+| `64` | `greedy_ref` | `123` | `291` (`+138.52%`) | `337` (`+176.23%`) | `128 / 64 / 64` |
+| `64` | `gen_aware` | `123` | `295` (`+141.80%`) | `341` (`+179.51%`) | `128 / 64 / 64` |
+
+![Yosys Resource Comparison](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/figures/c432_yosys_resource_comparison.png)
+
+---
+
+## 6. Verification, Failures, Retries, Limitations, and Next Gaps
+
+1. **Runtime, Retries, and Failure Log (`281.328s` wall time in Task M + `51.703s` tuning):**
+   - See [execution_runtime_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/execution_runtime_summary.csv) and [run_task_m_eval.log](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_m_c432_comparison/logs/run_task_m_eval.log).
+   - Transient Windows `iverilog` `0xC0000005` driver exit crashes occurred during `greedy_ref g16 test` (`2` attempts, passed), `random_seed2 g8 test` (`2` attempts, passed), `random_seed3 g64 test` (`2` attempts, passed), and `random_seed5 g8 test` (`2` attempts, passed), in addition to the 3 reused Task L retries.
+   - **Unresolved Simulation Driver Failure:** `random_seed3 / c432_g16 / test` failed compilation (`FAIL_COMPILE`, `exit = 3221225477`, `3/3` retries exhausted with `0` Verilog diagnostics in [compile.log](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/novelty_v1/c432_task_m/sim/random_seed3/g16/test/compile.log)); all Python metrics for `random_seed3` are unaffected and intact.
+2. **Methodological Limitations:**
+   - **No Security Proof:** Functional corruption (`VC%`, `BC%`, `T3`, `T4`) and generalization stability do **not** establish cryptographic or SAT/ML/removal-attack resistance.
+   - **Single Benchmark Scope:** Results cover C432 only; larger circuits (`c880`, `c1908`) with more outputs (`26`, `25`) and deeper fan-out trees may yield different `gen_aware` trade-offs.
+   - **Objective Sensitivity:** Because `gen_aware` only regularized `T2` fold variance and PO entropy, `T4` partial-key and `T3` single-fault metrics dropped slightly at low $G$ relative to `greedy_ref`. Future ablations could inspect incorporating `T4` or worst-fold `min_k` terms if multi-pattern corruption is prioritized.
+3. **Remaining Implementation Gaps Before Phase 2:**
+   - Dataset splits (`10k/5k/5k`), tuning/evaluation, formal proofs, Yosys synthesis, and security evaluations (`SAT`/`brute-force`) for `c880` and `c1908` have **not** started and await user review of these C432 findings.
+
+
+################################################################################
+# FILE: finalized_methodology.md (results/task_m_c432_comparison/finalized_methodology.md)
+################################################################################
+
+# Task M — Finalized Comparative Methodology (Frozen Before Held-Out Evaluation)
+
+**Study Title:** Generalization-Aware Fault-Impact-Based Gate Selection for Input-Dependent Logic Locking  
+**Benchmark:** ISCAS-85 `c432` (`36` inputs, `7` outputs, `160` gates, `101` eligible 2-input logic gates)  
+**Freeze Artifact:** [task_m_frozen.json](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/config/task_m_frozen.json) (`test_set_accessed = false`)  
+**Workspace:** `novelty_v1/` (strictly isolated from canonical `generated/` and Task L outputs)
+
+---
+
+## 1. Resolution of Open Task L Decisions
+
+1. **Decision L-D1 — Fault-Impact Greedy Reference (`greedy_ref`):**
+   - Cleanly implemented in [selectors.py](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/selectors/selectors.py) as `select_greedy_ref`, separately labeled from the unavailable archived `c880_greedy_select.py` (which is **not** claimed to be reproduced).
+   - At each step $t = 1 \dots 64$, selects the candidate $g \in \text{pool} \setminus S_{t-1}$ maximizing cumulative **T2 all-bad Bit Corruption** $\text{BC}\%(S_{t-1} \cup \{g\}, D_{\text{train}})$ over the `10,000` training vectors. Ties within $\epsilon = 10^{-12}$ break deterministically by lowest canonical `source_gate_index`.
+2. **Decision L-D2 — Proposed Generalization-Aware Selector (`gen_aware`):**
+   - Implemented as `select_generalization_aware` in [selectors.py](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/selectors/selectors.py).
+   - Partitions `train` (`10,000` vectors) into $K = 5$ sequential disjoint folds of `2,000` vectors each and optimizes at step $t = 1 \dots 64$:
+     $$J_{\lambda,\alpha}(S') = \mu_{\text{BC}}(S') - \lambda \, \sigma_{\text{BC}}(S') + \alpha \, H_{\text{norm}}(S')$$
+     where $\mu_{\text{BC}}$ and $\sigma_{\text{BC}}$ are the mean and population standard deviation of fold-level `T2 BC%`, and $H_{\text{norm}} \in [0,1]$ is normalized Shannon entropy of cumulative per-output bit corruption across all `7` primary outputs.
+   - **Pre-Registered Validation Selection Rule:** Evaluated over $\lambda \in \{0.5, 2.0, 5.0\} \times \alpha \in \{1.0, 5.0, 10.0\}$ exclusively using `train` + `val` (`5,000` vectors; `test_vectors.mem` never loaded):
+     $$\text{ValObj}(\lambda, \alpha) = \frac{1}{4}\sum_{G \in \{8,16,32,64\}} \Big[\text{BC}_{\text{val}}(G) - |\text{BC}_{\text{train}}(G) - \text{BC}_{\text{val}}(G)| + 5.0 \, H_{\text{norm,val}}(G)\Big]$$
+   - **Frozen Hyperparameters Selected on Validation (`51.703s`):** $\lambda^* = 5.0$, $\alpha^* = 1.0$, achieving $\text{ValObj} = 47.952029$ (compared to `greedy_ref` $\text{ValObj} = 45.229502$).
+3. **Decision L-D3 — Benchmark Matrix Boundary:**
+   - Scope strictly limited to **C432** in Task M; scaling to `c880` and `c1908` awaits Task M review.
+
+---
+
+## 2. Frozen Comparative Matrix & Reuse Policy
+
+- **Primary Methods ($G \in \{8, 16, 32, 64\}$, nested $S_8 \subset S_{16} \subset S_{32} \subset S_{64}$):**
+  1. `random_frozen_seed1`: Reuses verified Task L C432 datasets, `48/48` sequential RTL functional simulations, `14/14` Yosys formal proofs, `13/13` generic Yosys syntheses, and fault metrics without re-running completed Task L experiments.
+  2. `greedy_ref`: Newly generated variants under `novelty_v1/generated/greedy_ref/c432/`.
+  3. `gen_aware` ($\lambda=5.0, \alpha=1.0$): Newly generated variants under `novelty_v1/generated/gen_aware/c432/`.
+- **Secondary Variability Study:** `random_seed2`, `random_seed3`, `random_seed4`, `random_seed5` generated with `gatelock:select:c432:{seed}` under `novelty_v1/generated/random_seed{2..5}/c432/`, evaluated in Python on `train`/`val`/`test` and cross-checked with sequential Icarus RTL simulation on `test`.
+
+---
+
+## 3. Verification, Resource, and Interpretation Protocols
+
+- **Datasets:** Strictly `10,000` `train`, `5,000` `val`, `5,000` `test` + `20,000` frozen `historical_baseline` (`11/11` Task L integrity checks reused and re-verified).
+- **Functional Equivalence & RTL Cross-Check:** Every comparative variant must pass sequential (`--jobs 1`) Icarus `T1`–`T4` packed RTL simulation (`T1 = 0` mismatches) with exact integer `MATCH` against `model_corruption.py` (with bounded retries logged for any transient Windows `iverilog` `0xC0000005` driver exit crashes) and Yosys `sat -verify -prove mismatch 0` for `open_bench`, `activated`, and `single_fault_fixture`.
+- **Generic Yosys Synthesis:** Runs `hierarchy -check -top <top>; proc; flatten; opt -full; synth -top <top>; stat`, excluding `$scopeinfo` metadata from net logic-cell counts and separating `original`, `open`, `activated (_top)`, and `activity_fixture` views.
+- **Scope Disclaimer:** Fault-response metrics (`VC%`, `BC%`, `T3`, `T4`, output entropy, subset variation, generalization gaps) quantify output corruption and stability, **not** resistance against SAT, structural, removal, or brute-force attacks.
+
+
+################################################################################
+# FILE: comparison_configuration_manifest.csv (results/task_m_c432_comparison/comparison_configuration_manifest.csv)
+################################################################################
+
+method_id,role,provenance,parameters,splits_used_for_selection,splits_used_for_tuning,held_out_test_access,g_values,artifact_root
+random_frozen_seed1,Primary Baseline (Frozen),Frozen Task A-J canonical selection (reused from Task L),seed=1; rng=gatelock:select:c432:1,none (input-independent),none,evaluation_only,"8,16,32,64","generated/c432/g{08,16,32,64}"
+greedy_ref,Reference Baseline (Clean Implementation),New Task M implementation (separate from unavailable archived c880_greedy_select.py),objective=incremental_t2_bc_pct; tie_break=min_source_gate_index,"train (10,000)","none (lambda=0.0, alpha=0.0)",evaluation_only (after freeze),"8,16,32,64","novelty_v1/generated/greedy_ref/c432/g{08,16,32,64}"
+gen_aware,Proposed Method,New Task M implementation (5-fold variance & PO-entropy regularized incremental selector),k_folds=5; lambda=5.0; alpha=1.0; tie_break=min_source_gate_index,"train (10,000 in 5x2k folds)","val (5,000; grid={0.5,2,5}x{1,5,10})",evaluation_only (after freeze),"8,16,32,64","novelty_v1/generated/gen_aware/c432/g{08,16,32,64}"
+random_seed2,Secondary Variability Study,Fresh random seed using baseline shuffle scheme,seed=2; rng=gatelock:select:c432:2,none (input-independent),none,evaluation_only,"8,16,32,64","novelty_v1/generated/random_seed2/c432/g{08,16,32,64}"
+random_seed3,Secondary Variability Study,Fresh random seed using baseline shuffle scheme,seed=3; rng=gatelock:select:c432:3,none (input-independent),none,evaluation_only,"8,16,32,64","novelty_v1/generated/random_seed3/c432/g{08,16,32,64}"
+random_seed4,Secondary Variability Study,Fresh random seed using baseline shuffle scheme,seed=4; rng=gatelock:select:c432:4,none (input-independent),none,evaluation_only,"8,16,32,64","novelty_v1/generated/random_seed4/c432/g{08,16,32,64}"
+random_seed5,Secondary Variability Study,Fresh random seed using baseline shuffle scheme,seed=5; rng=gatelock:select:c432:5,none (input-independent),none,evaluation_only,"8,16,32,64","novelty_v1/generated/random_seed5/c432/g{08,16,32,64}"
+
+
+################################################################################
+# FILE: dataset_integrity.csv (results/task_m_c432_comparison/dataset_integrity.csv)
+################################################################################
+
+check_id,scope,description,expected,observed,status
+DS-CNT-01,train,Train vector count == 10000 and width == 36,10000,10000,PASS
+DS-CNT-02,val,Validation vector count == 5000 and width == 36,5000,5000,PASS
+DS-CNT-03,test,Held-out test vector count == 5000 and width == 36,5000,5000,PASS
+DS-UNQ-01,train,Train internal uniqueness (unique == total),10000,10000,PASS
+DS-UNQ-02,val,Validation internal uniqueness (unique == total),5000,5000,PASS
+DS-UNQ-03,test,Held-out test internal uniqueness (unique == total),5000,5000,PASS
+DS-UNQ-04,combined_new,Combined new dataset uniqueness (train U val U test == 20000),20000,20000,PASS
+DS-DISJ-01,train_vs_val,Pairwise disjointness: |train intersect val| == 0,0,0,PASS
+DS-DISJ-02,train_vs_test,Pairwise disjointness: |train intersect test| == 0,0,0,PASS
+DS-DISJ-03,val_vs_test,Pairwise disjointness: |val intersect test| == 0,0,0,PASS
+DS-DISJ-04,new_vs_historical,Disjointness from frozen historical vectors.mem: |(train U val U test) intersect historical| == 0,0,0,PASS
+
+
+################################################################################
+# FILE: comparative_metrics.csv (results/task_m_c432_comparison/comparative_metrics.csv)
+################################################################################
+
+method,benchmark,g,split,vector_count,t1_status,t2_vc_pct,t2_bc_pct,t2_active_pos,t2_po_bc_std_pct,t2_po_norm_entropy,t2_vc_subset5_std_pct,t2_bc_subset5_std_pct,t3_mean_vc_pct,t3_mean_bc_pct,t3_min_bc_pct,t3_max_bc_pct,t3_zero_impact_gates,t3_mean_bc_subset5_std_pct,t4_vc_pct,t4_bc_pct,t4_pattern_hex,evidence_source
+random_frozen_seed1,c432,8,train,10000,PASS,57.08,25.49,7/7,9.1505,0.9634,1.1587,0.6263,21.775,9.3996,1.1214,18.2543,0,0.2118,46.59,23.0843,0x9d03,reused_from_task_l
+random_frozen_seed1,c432,8,val,5000,PASS,56.58,25.5914,7/7,9.0884,0.9647,2.2275,1.093,21.8125,9.5754,1.0971,18.8171,0,0.3069,46.38,23.5229,0x9d03,reused_from_task_l
+random_frozen_seed1,c432,8,test,5000,PASS,57.8,26.5143,7/7,9.5572,0.9628,1.3928,0.4626,22.36,9.8239,1.1343,19.3286,0,0.2268,48.0,24.3514,0x9d03,reused_from_task_l
+random_frozen_seed1,c432,8,historical_baseline,20000,PASS,57.465,25.97,7/7,9.4883,0.962,,,22.0287,9.6028,1.1864,18.6979,0,,46.91,23.5593,0x9d03,reused_from_task_l
+random_frozen_seed1,c432,16,train,10000,PASS,60.22,28.4286,7/7,10.644,0.9598,0.5972,0.4762,18.0919,7.7211,1.1214,18.2543,0,0.1824,55.9,26.0386,0x1a5c4b65,reused_from_task_l
+random_frozen_seed1,c432,16,val,5000,PASS,59.96,28.7657,7/7,10.6329,0.9613,1.9438,0.7852,18.0113,7.7646,1.0971,18.8171,0,0.1617,55.42,26.1486,0x1a5c4b65,reused_from_task_l
+random_frozen_seed1,c432,16,test,5000,PASS,61.54,29.64,7/7,11.1459,0.9591,1.0984,0.353,18.4788,8.0084,1.1343,19.3286,0,0.1466,56.6,26.98,0x1a5c4b65,reused_from_task_l
+random_frozen_seed1,c432,16,historical_baseline,20000,PASS,61.06,29.1779,7/7,11.167,0.958,,,18.31,7.8854,1.1864,18.6979,0,,56.66,26.5986,0x1a5c4b65,reused_from_task_l
+random_frozen_seed1,c432,32,train,10000,PASS,87.96,35.8943,7/7,13.8739,0.9522,0.2332,0.3445,16.835,6.6537,1.1214,18.2543,0,0.1123,74.08,30.0557,0x3036eb3cce08dc73,reused_from_task_l
+random_frozen_seed1,c432,32,val,5000,PASS,87.12,35.9514,7/7,13.9475,0.9524,1.4689,0.3329,16.8206,6.7145,1.0971,18.8171,0,0.1209,73.16,30.2686,0x3036eb3cce08dc73,reused_from_task_l
+random_frozen_seed1,c432,32,test,5000,PASS,87.9,36.6743,7/7,14.1224,0.9521,1.3008,0.6936,17.0063,6.8366,1.1343,19.3286,0,0.1076,74.88,31.1057,0x3036eb3cce08dc73,reused_from_task_l
+random_frozen_seed1,c432,32,historical_baseline,20000,PASS,87.815,36.2286,7/7,13.9867,0.9521,,,16.9569,6.7654,1.1864,18.6979,0,,74.04,30.3021,0x3036eb3cce08dc73,reused_from_task_l
+random_frozen_seed1,c432,64,train,10000,PASS,97.76,36.8014,7/7,14.6414,0.9488,0.5426,0.3216,18.9291,7.2766,1.1214,18.4357,0,0.1112,80.66,33.4843,0x8a0daff37188898388328929a07b4929,reused_from_task_l
+random_frozen_seed1,c432,64,val,5000,PASS,97.68,36.9543,7/7,14.783,0.9486,0.4167,0.4814,18.8938,7.3197,1.0971,18.8514,0,0.1187,79.76,33.3429,0x8a0daff37188898388328929a07b4929,reused_from_task_l
+random_frozen_seed1,c432,64,test,5000,PASS,98.1,37.5,7/7,14.8161,0.949,0.3847,0.6555,19.2175,7.5205,1.1343,19.3771,0,0.1218,81.04,34.4,0x8a0daff37188898388328929a07b4929,reused_from_task_l
+random_frozen_seed1,c432,64,historical_baseline,20000,PASS,97.605,37.1679,7/7,14.7109,0.9489,,,19.1243,7.4241,1.1864,18.9179,0,,81.085,33.925,0x8a0daff37188898388328929a07b4929,reused_from_task_l
+greedy_ref,c432,8,train,10000,PASS,100.0,40.6586,7/7,15.2458,0.9556,0.0,0.2083,42.4288,12.2325,4.9857,18.4571,0,0.1317,90.97,33.4686,0x9d03,new_task_m
+greedy_ref,c432,8,val,5000,PASS,100.0,40.3143,7/7,15.1531,0.9557,0.0,0.431,42.135,12.1689,5.3114,18.62,0,0.1861,90.8,33.0486,0x9d03,new_task_m
+greedy_ref,c432,8,test,5000,PASS,100.0,40.3686,7/7,14.6663,0.958,0.0,0.6118,42.7275,12.5082,4.8771,19.3086,0,0.1097,90.36,33.2057,0x9d03,new_task_m
+greedy_ref,c432,8,historical_baseline,20000,PASS,100.0,40.3929,7/7,14.8898,0.9569,,,42.5219,12.359,4.9286,18.935,0,,91.115,33.3614,0x9d03,new_task_m
+greedy_ref,c432,16,train,10000,PASS,100.0,41.22,7/7,16.1079,0.9502,0.0,0.2266,27.8863,8.4032,1.6529,18.4571,0,0.0823,99.49,40.7214,0x1a5c4b65,new_task_m
+greedy_ref,c432,16,val,5000,PASS,100.0,40.6914,7/7,15.8899,0.9509,0.0,0.4412,27.725,8.4143,1.52,18.62,0,0.1622,99.54,40.68,0x1a5c4b65,new_task_m
+greedy_ref,c432,16,test,5000,PASS,100.0,40.7629,7/7,15.745,0.9509,0.0,0.6456,28.0637,8.5682,1.72,19.3086,0,0.1149,99.64,41.1171,0x1a5c4b65,new_task_m
+greedy_ref,c432,16,historical_baseline,20000,PASS,100.0,40.9143,7/7,15.7912,0.9512,,,27.9413,8.483,1.5329,18.935,0,,99.39,40.7036,0x1a5c4b65,new_task_m
+greedy_ref,c432,32,train,10000,PASS,100.0,41.1914,7/7,16.0809,0.9503,0.0,0.2294,20.3453,6.4627,1.1214,18.4571,0,0.0711,99.37,42.0943,0x3036eb3cce08dc73,new_task_m
+greedy_ref,c432,32,val,5000,PASS,100.0,40.4771,7/7,15.8612,0.9508,0.0,0.3785,20.28,6.4915,1.0971,18.62,0,0.0945,99.4,41.9943,0x3036eb3cce08dc73,new_task_m
+greedy_ref,c432,32,test,5000,PASS,100.0,40.7771,7/7,15.7253,0.951,0.0,0.4963,20.5719,6.6196,1.1343,19.3086,0,0.1097,99.2,42.2314,0x3036eb3cce08dc73,new_task_m
+greedy_ref,c432,32,historical_baseline,20000,PASS,100.0,41.0586,7/7,15.8917,0.951,,,20.4377,6.5474,1.1864,18.935,0,,99.33,42.4407,0x3036eb3cce08dc73,new_task_m
+greedy_ref,c432,64,train,10000,PASS,99.77,41.9743,7/7,15.3046,0.9542,0.0748,0.2264,17.3486,6.0709,1.1214,18.4571,0,0.0883,96.17,35.9314,0x8a0daff37188898388328929a07b4929,new_task_m
+greedy_ref,c432,64,val,5000,PASS,99.78,41.9657,7/7,15.0538,0.9556,0.0748,0.5173,17.3544,6.1,1.0971,18.62,0,0.0935,96.46,36.2,0x8a0daff37188898388328929a07b4929,new_task_m
+greedy_ref,c432,64,test,5000,PASS,99.82,42.0057,7/7,15.1135,0.9548,0.04,0.5534,17.5572,6.2164,1.1343,19.3086,0,0.1103,96.06,36.4057,0x8a0daff37188898388328929a07b4929,new_task_m
+greedy_ref,c432,64,historical_baseline,20000,PASS,99.805,41.935,7/7,15.1844,0.9543,,,17.4549,6.1438,1.1864,18.935,0,,96.305,36.0664,0x8a0daff37188898388328929a07b4929,new_task_m
+gen_aware,c432,8,train,10000,PASS,100.0,42.61,7/7,19.3437,0.9403,0.0,0.1692,39.3937,10.7811,6.24,17.8243,0,0.0789,54.4,17.4714,0x9d03,new_task_m
+gen_aware,c432,8,val,5000,PASS,100.0,42.0257,7/7,18.8768,0.9423,0.0,0.4214,39.13,10.7625,6.2057,17.7457,0,0.1618,52.58,17.3971,0x9d03,new_task_m
+gen_aware,c432,8,test,5000,PASS,100.0,42.1829,7/7,18.7437,0.9426,0.0,0.2283,39.7075,11.0321,6.5057,17.3657,0,0.1032,55.24,17.8429,0x9d03,new_task_m
+gen_aware,c432,8,historical_baseline,20000,PASS,100.0,42.3364,7/7,19.1093,0.9409,,,39.4094,10.9015,6.47,17.7821,0,,53.58,17.2336,0x9d03,new_task_m
+gen_aware,c432,16,train,10000,PASS,100.0,45.6,7/7,18.1675,0.9488,0.0,0.087,25.2644,7.1888,1.6529,17.8243,0,0.0475,99.34,39.0029,0x1a5c4b65,new_task_m
+gen_aware,c432,16,val,5000,PASS,100.0,45.3686,7/7,17.7593,0.951,0.0,0.6581,25.2037,7.2107,1.52,17.7457,0,0.1412,99.48,39.2743,0x1a5c4b65,new_task_m
+gen_aware,c432,16,test,5000,PASS,100.0,45.5029,7/7,17.7538,0.9506,0.0,0.3169,25.4312,7.297,1.72,17.3657,0,0.0544,99.56,39.3429,0x1a5c4b65,new_task_m
+gen_aware,c432,16,historical_baseline,20000,PASS,100.0,45.3493,7/7,17.8538,0.9499,,,25.2975,7.2613,1.5329,17.7821,0,,99.37,39.0707,0x1a5c4b65,new_task_m
+gen_aware,c432,32,train,10000,PASS,99.96,45.6614,7/7,17.9193,0.9498,0.049,0.0508,19.8425,6.0053,1.1214,17.8243,0,0.0638,91.98,35.4071,0x3036eb3cce08dc73,new_task_m
+gen_aware,c432,32,val,5000,PASS,99.96,45.3371,7/7,17.4346,0.9523,0.049,0.2245,19.9475,6.0886,1.0971,17.7457,0,0.0606,91.84,35.1971,0x3036eb3cce08dc73,new_task_m
+gen_aware,c432,32,test,5000,PASS,99.92,45.22,7/7,17.2872,0.9521,0.0748,0.4713,20.0787,6.161,1.1343,17.3657,0,0.0591,92.56,36.0743,0x3036eb3cce08dc73,new_task_m
+gen_aware,c432,32,historical_baseline,20000,PASS,99.95,45.385,7/7,17.5419,0.9511,,,19.9692,6.1078,1.1864,17.7821,0,,91.64,35.5379,0x3036eb3cce08dc73,new_task_m
+gen_aware,c432,64,train,10000,PASS,99.9,41.7871,7/7,17.6259,0.9418,0.0707,0.0661,17.8566,6.216,1.1214,17.8243,0,0.0743,94.08,33.4286,0x8a0daff37188898388328929a07b4929,new_task_m
+gen_aware,c432,64,val,5000,PASS,99.7,41.5314,7/7,17.4358,0.9426,0.1673,0.2214,17.925,6.2661,1.0971,17.7457,0,0.0964,93.6,32.8371,0x8a0daff37188898388328929a07b4929,new_task_m
+gen_aware,c432,64,test,5000,PASS,99.76,41.3714,7/7,17.1707,0.9435,0.08,0.546,18.1166,6.4035,1.1343,17.3657,0,0.0939,94.44,33.4,0x8a0daff37188898388328929a07b4929,new_task_m
+gen_aware,c432,64,historical_baseline,20000,PASS,99.84,41.6286,7/7,17.332,0.9429,,,18.015,6.3288,1.1864,17.7821,0,,93.97,33.2457,0x8a0daff37188898388328929a07b4929,new_task_m
+
+
+################################################################################
+# FILE: generalization_summary.csv (results/task_m_c432_comparison/generalization_summary.csv)
+################################################################################
+
+method,benchmark,g,metric,train_val,val_val,test_val,historical_20k_val,gap_train_minus_test,abs_gap_train_test,gap_val_minus_test,abs_gap_val_test,gap_train_minus_val,evidence_source
+random_frozen_seed1,c432,8,t2_vc_pct,57.08,56.58,57.8,57.465,-0.72,0.72,-1.22,1.22,0.5,reused_from_task_l
+random_frozen_seed1,c432,8,t2_bc_pct,25.49,25.5914,26.5143,25.97,-1.0243,1.0243,-0.9229,0.9229,-0.1014,reused_from_task_l
+random_frozen_seed1,c432,8,t3_mean_vc_pct,21.775,21.8125,22.36,22.0287,-0.585,0.585,-0.5475,0.5475,-0.0375,reused_from_task_l
+random_frozen_seed1,c432,8,t3_mean_bc_pct,9.3996,9.5754,9.8239,9.6028,-0.4243,0.4243,-0.2486,0.2486,-0.1757,reused_from_task_l
+random_frozen_seed1,c432,8,t4_vc_pct,46.59,46.38,48.0,46.91,-1.41,1.41,-1.62,1.62,0.21,reused_from_task_l
+random_frozen_seed1,c432,8,t4_bc_pct,23.0843,23.5229,24.3514,23.5593,-1.2671,1.2671,-0.8286,0.8286,-0.4386,reused_from_task_l
+random_frozen_seed1,c432,16,t2_vc_pct,60.22,59.96,61.54,61.06,-1.32,1.32,-1.58,1.58,0.26,reused_from_task_l
+random_frozen_seed1,c432,16,t2_bc_pct,28.4286,28.7657,29.64,29.1779,-1.2114,1.2114,-0.8743,0.8743,-0.3371,reused_from_task_l
+random_frozen_seed1,c432,16,t3_mean_vc_pct,18.0919,18.0113,18.4788,18.31,-0.3869,0.3869,-0.4675,0.4675,0.0806,reused_from_task_l
+random_frozen_seed1,c432,16,t3_mean_bc_pct,7.7211,7.7646,8.0084,7.8854,-0.2873,0.2873,-0.2437,0.2437,-0.0436,reused_from_task_l
+random_frozen_seed1,c432,16,t4_vc_pct,55.9,55.42,56.6,56.66,-0.7,0.7,-1.18,1.18,0.48,reused_from_task_l
+random_frozen_seed1,c432,16,t4_bc_pct,26.0386,26.1486,26.98,26.5986,-0.9414,0.9414,-0.8314,0.8314,-0.11,reused_from_task_l
+random_frozen_seed1,c432,32,t2_vc_pct,87.96,87.12,87.9,87.815,0.06,0.06,-0.78,0.78,0.84,reused_from_task_l
+random_frozen_seed1,c432,32,t2_bc_pct,35.8943,35.9514,36.6743,36.2286,-0.78,0.78,-0.7229,0.7229,-0.0571,reused_from_task_l
+random_frozen_seed1,c432,32,t3_mean_vc_pct,16.835,16.8206,17.0063,16.9569,-0.1713,0.1713,-0.1856,0.1856,0.0144,reused_from_task_l
+random_frozen_seed1,c432,32,t3_mean_bc_pct,6.6537,6.7145,6.8366,6.7654,-0.1829,0.1829,-0.1221,0.1221,-0.0608,reused_from_task_l
+random_frozen_seed1,c432,32,t4_vc_pct,74.08,73.16,74.88,74.04,-0.8,0.8,-1.72,1.72,0.92,reused_from_task_l
+random_frozen_seed1,c432,32,t4_bc_pct,30.0557,30.2686,31.1057,30.3021,-1.05,1.05,-0.8371,0.8371,-0.2129,reused_from_task_l
+random_frozen_seed1,c432,64,t2_vc_pct,97.76,97.68,98.1,97.605,-0.34,0.34,-0.42,0.42,0.08,reused_from_task_l
+random_frozen_seed1,c432,64,t2_bc_pct,36.8014,36.9543,37.5,37.1679,-0.6986,0.6986,-0.5457,0.5457,-0.1529,reused_from_task_l
+random_frozen_seed1,c432,64,t3_mean_vc_pct,18.9291,18.8938,19.2175,19.1243,-0.2884,0.2884,-0.3238,0.3238,0.0353,reused_from_task_l
+random_frozen_seed1,c432,64,t3_mean_bc_pct,7.2766,7.3197,7.5205,7.4241,-0.244,0.244,-0.2008,0.2008,-0.0431,reused_from_task_l
+random_frozen_seed1,c432,64,t4_vc_pct,80.66,79.76,81.04,81.085,-0.38,0.38,-1.28,1.28,0.9,reused_from_task_l
+random_frozen_seed1,c432,64,t4_bc_pct,33.4843,33.3429,34.4,33.925,-0.9157,0.9157,-1.0571,1.0571,0.1414,reused_from_task_l
+greedy_ref,c432,8,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_m
+greedy_ref,c432,8,t2_bc_pct,40.6586,40.3143,40.3686,40.3929,0.29,0.29,-0.0543,0.0543,0.3443,new_task_m
+greedy_ref,c432,8,t2_po_norm_entropy,0.9556,0.9557,0.958,0.9569,-0.0024,0.0024,-0.0023,0.0023,-0.0001,new_task_m
+greedy_ref,c432,8,t3_mean_vc_pct,42.4288,42.135,42.7275,42.5219,-0.2987,0.2987,-0.5925,0.5925,0.2938,new_task_m
+greedy_ref,c432,8,t3_mean_bc_pct,12.2325,12.1689,12.5082,12.359,-0.2757,0.2757,-0.3393,0.3393,0.0636,new_task_m
+greedy_ref,c432,8,t4_vc_pct,90.97,90.8,90.36,91.115,0.61,0.61,0.44,0.44,0.17,new_task_m
+greedy_ref,c432,8,t4_bc_pct,33.4686,33.0486,33.2057,33.3614,0.2629,0.2629,-0.1571,0.1571,0.42,new_task_m
+greedy_ref,c432,16,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_m
+greedy_ref,c432,16,t2_bc_pct,41.22,40.6914,40.7629,40.9143,0.4571,0.4571,-0.0714,0.0714,0.5286,new_task_m
+greedy_ref,c432,16,t2_po_norm_entropy,0.9502,0.9509,0.9509,0.9512,-0.0007,0.0007,0.0,0.0,-0.0007,new_task_m
+greedy_ref,c432,16,t3_mean_vc_pct,27.8863,27.725,28.0637,27.9413,-0.1775,0.1775,-0.3387,0.3387,0.1612,new_task_m
+greedy_ref,c432,16,t3_mean_bc_pct,8.4032,8.4143,8.5682,8.483,-0.165,0.165,-0.1539,0.1539,-0.0111,new_task_m
+greedy_ref,c432,16,t4_vc_pct,99.49,99.54,99.64,99.39,-0.15,0.15,-0.1,0.1,-0.05,new_task_m
+greedy_ref,c432,16,t4_bc_pct,40.7214,40.68,41.1171,40.7036,-0.3957,0.3957,-0.4371,0.4371,0.0414,new_task_m
+greedy_ref,c432,32,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_m
+greedy_ref,c432,32,t2_bc_pct,41.1914,40.4771,40.7771,41.0586,0.4143,0.4143,-0.3,0.3,0.7143,new_task_m
+greedy_ref,c432,32,t2_po_norm_entropy,0.9503,0.9508,0.951,0.951,-0.0007,0.0007,-0.0003,0.0003,-0.0004,new_task_m
+greedy_ref,c432,32,t3_mean_vc_pct,20.3453,20.28,20.5719,20.4377,-0.2266,0.2266,-0.2919,0.2919,0.0653,new_task_m
+greedy_ref,c432,32,t3_mean_bc_pct,6.4627,6.4915,6.6196,6.5474,-0.1569,0.1569,-0.1281,0.1281,-0.0288,new_task_m
+greedy_ref,c432,32,t4_vc_pct,99.37,99.4,99.2,99.33,0.17,0.17,0.2,0.2,-0.03,new_task_m
+greedy_ref,c432,32,t4_bc_pct,42.0943,41.9943,42.2314,42.4407,-0.1371,0.1371,-0.2371,0.2371,0.1,new_task_m
+greedy_ref,c432,64,t2_vc_pct,99.77,99.78,99.82,99.805,-0.05,0.05,-0.04,0.04,-0.01,new_task_m
+greedy_ref,c432,64,t2_bc_pct,41.9743,41.9657,42.0057,41.935,-0.0314,0.0314,-0.04,0.04,0.0086,new_task_m
+greedy_ref,c432,64,t2_po_norm_entropy,0.9542,0.9556,0.9548,0.9543,-0.0006,0.0006,0.0008,0.0008,-0.0015,new_task_m
+greedy_ref,c432,64,t3_mean_vc_pct,17.3486,17.3544,17.5572,17.4549,-0.2086,0.2086,-0.2028,0.2028,-0.0058,new_task_m
+greedy_ref,c432,64,t3_mean_bc_pct,6.0709,6.1,6.2164,6.1438,-0.1455,0.1455,-0.1165,0.1165,-0.029,new_task_m
+greedy_ref,c432,64,t4_vc_pct,96.17,96.46,96.06,96.305,0.11,0.11,0.4,0.4,-0.29,new_task_m
+greedy_ref,c432,64,t4_bc_pct,35.9314,36.2,36.4057,36.0664,-0.4743,0.4743,-0.2057,0.2057,-0.2686,new_task_m
+gen_aware,c432,8,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_m
+gen_aware,c432,8,t2_bc_pct,42.61,42.0257,42.1829,42.3364,0.4271,0.4271,-0.1571,0.1571,0.5843,new_task_m
+gen_aware,c432,8,t2_po_norm_entropy,0.9403,0.9423,0.9426,0.9409,-0.0024,0.0024,-0.0003,0.0003,-0.0021,new_task_m
+gen_aware,c432,8,t3_mean_vc_pct,39.3937,39.13,39.7075,39.4094,-0.3137,0.3137,-0.5775,0.5775,0.2637,new_task_m
+gen_aware,c432,8,t3_mean_bc_pct,10.7811,10.7625,11.0321,10.9015,-0.2511,0.2511,-0.2696,0.2696,0.0186,new_task_m
+gen_aware,c432,8,t4_vc_pct,54.4,52.58,55.24,53.58,-0.84,0.84,-2.66,2.66,1.82,new_task_m
+gen_aware,c432,8,t4_bc_pct,17.4714,17.3971,17.8429,17.2336,-0.3714,0.3714,-0.4457,0.4457,0.0743,new_task_m
+gen_aware,c432,16,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_m
+gen_aware,c432,16,t2_bc_pct,45.6,45.3686,45.5029,45.3493,0.0971,0.0971,-0.1343,0.1343,0.2314,new_task_m
+gen_aware,c432,16,t2_po_norm_entropy,0.9488,0.951,0.9506,0.9499,-0.0018,0.0018,0.0004,0.0004,-0.0022,new_task_m
+gen_aware,c432,16,t3_mean_vc_pct,25.2644,25.2037,25.4312,25.2975,-0.1669,0.1669,-0.2275,0.2275,0.0606,new_task_m
+gen_aware,c432,16,t3_mean_bc_pct,7.1888,7.2107,7.297,7.2613,-0.1081,0.1081,-0.0862,0.0862,-0.0219,new_task_m
+gen_aware,c432,16,t4_vc_pct,99.34,99.48,99.56,99.37,-0.22,0.22,-0.08,0.08,-0.14,new_task_m
+gen_aware,c432,16,t4_bc_pct,39.0029,39.2743,39.3429,39.0707,-0.34,0.34,-0.0686,0.0686,-0.2714,new_task_m
+gen_aware,c432,32,t2_vc_pct,99.96,99.96,99.92,99.95,0.04,0.04,0.04,0.04,0.0,new_task_m
+gen_aware,c432,32,t2_bc_pct,45.6614,45.3371,45.22,45.385,0.4414,0.4414,0.1171,0.1171,0.3243,new_task_m
+gen_aware,c432,32,t2_po_norm_entropy,0.9498,0.9523,0.9521,0.9511,-0.0022,0.0022,0.0002,0.0002,-0.0024,new_task_m
+gen_aware,c432,32,t3_mean_vc_pct,19.8425,19.9475,20.0787,19.9692,-0.2362,0.2362,-0.1312,0.1312,-0.105,new_task_m
+gen_aware,c432,32,t3_mean_bc_pct,6.0053,6.0886,6.161,6.1078,-0.1557,0.1557,-0.0724,0.0724,-0.0833,new_task_m
+gen_aware,c432,32,t4_vc_pct,91.98,91.84,92.56,91.64,-0.58,0.58,-0.72,0.72,0.14,new_task_m
+gen_aware,c432,32,t4_bc_pct,35.4071,35.1971,36.0743,35.5379,-0.6671,0.6671,-0.8771,0.8771,0.21,new_task_m
+gen_aware,c432,64,t2_vc_pct,99.9,99.7,99.76,99.84,0.14,0.14,-0.06,0.06,0.2,new_task_m
+gen_aware,c432,64,t2_bc_pct,41.7871,41.5314,41.3714,41.6286,0.4157,0.4157,0.16,0.16,0.2557,new_task_m
+gen_aware,c432,64,t2_po_norm_entropy,0.9418,0.9426,0.9435,0.9429,-0.0017,0.0017,-0.0009,0.0009,-0.0008,new_task_m
+gen_aware,c432,64,t3_mean_vc_pct,17.8566,17.925,18.1166,18.015,-0.26,0.26,-0.1916,0.1916,-0.0684,new_task_m
+gen_aware,c432,64,t3_mean_bc_pct,6.216,6.2661,6.4035,6.3288,-0.1875,0.1875,-0.1374,0.1374,-0.0501,new_task_m
+gen_aware,c432,64,t4_vc_pct,94.08,93.6,94.44,93.97,-0.36,0.36,-0.84,0.84,0.48,new_task_m
+gen_aware,c432,64,t4_bc_pct,33.4286,32.8371,33.4,33.2457,0.0286,0.0286,-0.5629,0.5629,0.5914,new_task_m
+
+
+################################################################################
+# FILE: random_seed_variability.csv (results/task_m_c432_comparison/random_seed_variability.csv)
+################################################################################
+
+row_type,seed,g,split,t1_status,t2_vc_pct,t2_bc_pct,t2_po_norm_entropy,t3_mean_bc_pct,t4_vc_pct,t4_bc_pct,evidence_source
+per_seed,1,8,train,PASS,57.08,25.49,0.9634,9.3996,46.59,23.0843,reused_from_task_l
+per_seed,1,8,val,PASS,56.58,25.5914,0.9647,9.5754,46.38,23.5229,reused_from_task_l
+per_seed,1,8,test,PASS,57.8,26.5143,0.9628,9.8239,48.0,24.3514,reused_from_task_l
+per_seed,1,16,train,PASS,60.22,28.4286,0.9598,7.7211,55.9,26.0386,reused_from_task_l
+per_seed,1,16,val,PASS,59.96,28.7657,0.9613,7.7646,55.42,26.1486,reused_from_task_l
+per_seed,1,16,test,PASS,61.54,29.64,0.9591,8.0084,56.6,26.98,reused_from_task_l
+per_seed,1,32,train,PASS,87.96,35.8943,0.9522,6.6537,74.08,30.0557,reused_from_task_l
+per_seed,1,32,val,PASS,87.12,35.9514,0.9524,6.7145,73.16,30.2686,reused_from_task_l
+per_seed,1,32,test,PASS,87.9,36.6743,0.9521,6.8366,74.88,31.1057,reused_from_task_l
+per_seed,1,64,train,PASS,97.76,36.8014,0.9488,7.2766,80.66,33.4843,reused_from_task_l
+per_seed,1,64,val,PASS,97.68,36.9543,0.9486,7.3197,79.76,33.3429,reused_from_task_l
+per_seed,1,64,test,PASS,98.1,37.5,0.949,7.5205,81.04,34.4,reused_from_task_l
+per_seed,2,8,train,PASS,91.98,29.4143,0.907,8.2934,54.46,22.6543,new_task_m
+per_seed,2,8,val,PASS,92.24,29.3971,0.9063,8.3529,54.18,23.0371,new_task_m
+per_seed,2,8,test,PASS,91.72,29.8514,0.909,8.4911,54.82,23.1886,new_task_m
+per_seed,2,16,train,PASS,94.56,31.9,0.9105,7.9308,71.78,30.6871,new_task_m
+per_seed,2,16,val,PASS,94.1,32.0114,0.909,7.9741,70.58,30.4,new_task_m
+per_seed,2,16,test,PASS,94.44,32.5057,0.9117,8.2416,73.66,31.9229,new_task_m
+per_seed,2,32,train,PASS,97.31,35.2843,0.9604,7.8725,73.31,27.1386,new_task_m
+per_seed,2,32,val,PASS,97.04,35.4571,0.9587,7.9071,72.88,26.8971,new_task_m
+per_seed,2,32,test,PASS,97.28,35.8314,0.9602,8.1537,73.96,27.7857,new_task_m
+per_seed,2,64,train,PASS,97.72,36.5286,0.9485,7.632,93.26,38.58,new_task_m
+per_seed,2,64,val,PASS,97.58,36.8057,0.9477,7.6421,93.16,39.2114,new_task_m
+per_seed,2,64,test,PASS,97.78,37.0771,0.9491,7.8993,93.7,39.3943,new_task_m
+per_seed,3,8,train,PASS,70.98,29.12,0.9083,8.4682,51.98,23.1243,new_task_m
+per_seed,3,8,val,PASS,70.04,28.9171,0.9082,8.3868,52.0,23.0571,new_task_m
+per_seed,3,8,test,PASS,71.64,29.7143,0.9091,8.7957,53.56,24.1743,new_task_m
+per_seed,3,16,train,PASS,76.26,29.6886,0.9103,7.8618,60.3,22.13,new_task_m
+per_seed,3,16,val,PASS,75.92,29.78,0.9106,7.845,60.64,22.0971,new_task_m
+per_seed,3,16,test,PASS,76.68,30.24,0.9122,8.1598,59.32,21.94,new_task_m
+per_seed,3,32,train,PASS,96.11,37.4886,0.9471,7.557,96.47,37.2114,new_task_m
+per_seed,3,32,val,PASS,95.94,37.1686,0.9482,7.5873,96.26,36.7114,new_task_m
+per_seed,3,32,test,PASS,96.94,37.8314,0.9483,7.7213,96.26,36.8257,new_task_m
+per_seed,3,64,train,PASS,95.85,36.5943,0.9485,7.5343,96.35,42.3857,new_task_m
+per_seed,3,64,val,PASS,95.82,36.3571,0.9491,7.5893,96.34,42.8543,new_task_m
+per_seed,3,64,test,PASS,96.68,37.0171,0.9495,7.7529,96.68,43.2657,new_task_m
+per_seed,4,8,train,PASS,80.94,32.87,0.9627,8.1266,59.28,23.8186,new_task_m
+per_seed,4,8,val,PASS,80.22,32.4429,0.9649,8.1304,59.04,23.9971,new_task_m
+per_seed,4,8,test,PASS,81.78,33.7114,0.9626,8.4179,60.9,24.9743,new_task_m
+per_seed,4,16,train,PASS,85.95,36.3957,0.9482,8.381,69.73,28.49,new_task_m
+per_seed,4,16,val,PASS,85.04,36.0457,0.9496,8.4059,69.62,28.88,new_task_m
+per_seed,4,16,test,PASS,86.5,37.3571,0.9471,8.7037,70.88,29.8371,new_task_m
+per_seed,4,32,train,PASS,92.18,37.12,0.9472,7.9735,66.55,28.31,new_task_m
+per_seed,4,32,val,PASS,91.9,37.1571,0.9475,7.9931,66.4,28.3829,new_task_m
+per_seed,4,32,test,PASS,93.0,38.2,0.9461,8.3047,67.72,29.2057,new_task_m
+per_seed,4,64,train,PASS,95.76,39.84,0.9412,7.6487,83.33,35.2171,new_task_m
+per_seed,4,64,val,PASS,95.8,39.92,0.9414,7.6745,83.34,35.7057,new_task_m
+per_seed,4,64,test,PASS,96.1,40.62,0.9416,7.9005,83.18,35.9429,new_task_m
+per_seed,5,8,train,PASS,66.37,26.5943,0.8889,7.3159,49.9,22.8014,new_task_m
+per_seed,5,8,val,PASS,65.58,26.7543,0.8846,7.3318,48.98,22.7629,new_task_m
+per_seed,5,8,test,PASS,66.98,27.4029,0.8864,7.6629,51.34,23.9057,new_task_m
+per_seed,5,16,train,PASS,85.92,34.49,0.9609,7.1507,70.78,26.7771,new_task_m
+per_seed,5,16,val,PASS,86.46,35.3714,0.9596,7.1816,70.04,26.7743,new_task_m
+per_seed,5,16,test,PASS,85.9,34.8543,0.9633,7.4673,71.42,27.44,new_task_m
+per_seed,5,32,train,PASS,97.14,34.7229,0.9563,7.5719,87.82,29.6843,new_task_m
+per_seed,5,32,val,PASS,97.06,35.18,0.9554,7.5923,87.78,29.6971,new_task_m
+per_seed,5,32,test,PASS,97.12,35.42,0.9567,7.8353,87.86,30.34,new_task_m
+per_seed,5,64,train,PASS,97.61,35.9214,0.9494,7.4349,96.71,38.7329,new_task_m
+per_seed,5,64,val,PASS,97.6,36.3286,0.9489,7.467,97.1,39.2314,new_task_m
+per_seed,5,64,test,PASS,97.9,36.5971,0.9491,7.6573,97.18,39.4314,new_task_m
+5seed_mean,1..5,8,train,PASS,73.47,28.6977,0.9261,8.3207,52.442,23.0966,aggregated_1_to_5
+5seed_std,1..5,8,train,PASS,13.4505,2.8642,0.0346,0.7473,4.7894,0.4486,aggregated_1_to_5
+5seed_min,1..5,8,train,PASS,57.08,25.49,0.8889,7.3159,46.59,22.6543,aggregated_1_to_5
+5seed_max,1..5,8,train,PASS,91.98,32.87,0.9634,9.3996,59.28,23.8186,aggregated_1_to_5
+5seed_mean,1..5,8,val,PASS,72.932,28.6206,0.9257,8.3555,52.116,23.2754,aggregated_1_to_5
+5seed_std,1..5,8,val,PASS,13.7452,2.6439,0.0368,0.8043,4.8722,0.4871,aggregated_1_to_5
+5seed_min,1..5,8,val,PASS,56.58,25.5914,0.8846,7.3318,46.38,22.7629,aggregated_1_to_5
+5seed_max,1..5,8,val,PASS,92.24,32.4429,0.9649,9.5754,59.04,23.9971,aggregated_1_to_5
+5seed_mean,1..5,8,test,PASS,73.984,29.4389,0.926,8.6383,53.724,24.1189,aggregated_1_to_5
+5seed_std,1..5,8,test,PASS,13.1512,2.7928,0.0348,0.783,4.7742,0.6519,aggregated_1_to_5
+5seed_min,1..5,8,test,PASS,57.8,26.5143,0.8864,7.6629,48.0,23.1886,aggregated_1_to_5
+5seed_max,1..5,8,test,PASS,91.72,33.7114,0.9628,9.8239,60.9,24.9743,aggregated_1_to_5
+5seed_mean,1..5,16,train,PASS,80.582,32.1806,0.9379,7.8091,65.698,26.8246,aggregated_1_to_5
+5seed_std,1..5,16,train,PASS,13.0957,3.2965,0.0256,0.4433,7.1452,3.1762,aggregated_1_to_5
+5seed_min,1..5,16,train,PASS,60.22,28.4286,0.9103,7.1507,55.9,22.13,aggregated_1_to_5
+5seed_max,1..5,16,train,PASS,94.56,36.3957,0.9609,8.381,71.78,30.6871,aggregated_1_to_5
+5seed_mean,1..5,16,val,PASS,80.296,32.3948,0.938,7.8342,65.26,26.86,aggregated_1_to_5
+5seed_std,1..5,16,val,PASS,13.0743,3.2536,0.0262,0.4408,6.8617,3.1548,aggregated_1_to_5
+5seed_min,1..5,16,val,PASS,59.96,28.7657,0.909,7.1816,55.42,22.0971,aggregated_1_to_5
+5seed_max,1..5,16,val,PASS,94.1,36.0457,0.9613,8.4059,70.58,30.4,aggregated_1_to_5
+5seed_mean,1..5,16,test,PASS,81.012,32.9194,0.9387,8.1162,66.376,27.624,aggregated_1_to_5
+5seed_std,1..5,16,test,PASS,12.5723,3.2226,0.0251,0.4459,7.8125,3.7462,aggregated_1_to_5
+5seed_min,1..5,16,test,PASS,61.54,29.64,0.9117,7.4673,56.6,21.94,aggregated_1_to_5
+5seed_max,1..5,16,test,PASS,94.44,37.3571,0.9633,8.7037,73.66,31.9229,aggregated_1_to_5
+5seed_mean,1..5,32,train,PASS,94.14,36.102,0.9526,7.5257,79.646,30.48,aggregated_1_to_5
+5seed_std,1..5,32,train,PASS,4.03,1.1803,0.0058,0.5206,12.1706,3.937,aggregated_1_to_5
+5seed_min,1..5,32,train,PASS,87.96,34.7229,0.9471,6.6537,66.55,27.1386,aggregated_1_to_5
+5seed_max,1..5,32,train,PASS,97.31,37.4886,0.9604,7.9735,96.47,37.2114,aggregated_1_to_5
+5seed_mean,1..5,32,val,PASS,93.812,36.1828,0.9524,7.5589,79.296,30.3914,aggregated_1_to_5
+5seed_std,1..5,32,val,PASS,4.2993,0.9363,0.0048,0.5061,12.2971,3.7644,aggregated_1_to_5
+5seed_min,1..5,32,val,PASS,87.12,35.18,0.9475,6.7145,66.4,26.8971,aggregated_1_to_5
+5seed_max,1..5,32,val,PASS,97.06,37.1686,0.9587,7.9931,96.26,36.7114,aggregated_1_to_5
+5seed_mean,1..5,32,test,PASS,94.448,36.7914,0.9527,7.7703,80.136,31.0526,aggregated_1_to_5
+5seed_std,1..5,32,test,PASS,4.0726,1.2126,0.0058,0.5725,11.6143,3.4613,aggregated_1_to_5
+5seed_min,1..5,32,test,PASS,87.9,35.42,0.9461,6.8366,67.72,27.7857,aggregated_1_to_5
+5seed_max,1..5,32,test,PASS,97.28,38.2,0.9602,8.3047,96.26,36.8257,aggregated_1_to_5
+5seed_mean,1..5,64,train,PASS,96.94,37.1371,0.9473,7.5053,90.062,37.68,aggregated_1_to_5
+5seed_std,1..5,64,train,PASS,1.0381,1.5461,0.0034,0.1539,7.5445,3.4544,aggregated_1_to_5
+5seed_min,1..5,64,train,PASS,95.76,35.9214,0.9412,7.2766,80.66,33.4843,aggregated_1_to_5
+5seed_max,1..5,64,train,PASS,97.76,39.84,0.9494,7.6487,96.71,42.3857,aggregated_1_to_5
+5seed_mean,1..5,64,val,PASS,96.896,37.2731,0.9471,7.5385,89.94,38.0691,aggregated_1_to_5
+5seed_std,1..5,64,val,PASS,0.9921,1.5048,0.0033,0.1456,7.9023,3.6564,aggregated_1_to_5
+5seed_min,1..5,64,val,PASS,95.8,36.3286,0.9414,7.3197,79.76,33.3429,aggregated_1_to_5
+5seed_max,1..5,64,val,PASS,97.68,39.92,0.9491,7.6745,97.1,42.8543,aggregated_1_to_5
+5seed_mean,1..5,64,test,PASS,97.312,37.7623,0.9477,7.7461,90.356,38.4869,aggregated_1_to_5
+5seed_std,1..5,64,test,PASS,0.8738,1.6292,0.0034,0.1629,7.6816,3.4542,aggregated_1_to_5
+5seed_min,1..5,64,test,PASS,96.1,36.5971,0.9416,7.5205,81.04,34.4,aggregated_1_to_5
+5seed_max,1..5,64,test,PASS,98.1,40.62,0.9495,7.9005,97.18,43.2657,aggregated_1_to_5
+
+
+################################################################################
+# FILE: functional_verification_summary.csv (results/task_m_c432_comparison/functional_verification_summary.csv)
+################################################################################
+
+method,config,split,test,vector_count,rtl_status,compile_exit,compile_attempts,sim_exit,rtl_mismatch_vectors_sum,rtl_mismatch_bits_sum,py_mismatch_vectors_sum,py_mismatch_bits_sum,python_rtl_match,compile_seconds,sim_seconds,evidence_source,sim_log
+random_frozen_seed1,c432_g8,train,T1,10000,PASS,0,1,0,0,0,0,0,MATCH,0.219,2.25,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g08/train/sim.log
+random_frozen_seed1,c432_g8,train,T2,10000,PASS,0,1,0,5708,17843,5708,17843,MATCH,0.219,2.25,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g08/train/sim.log
+random_frozen_seed1,c432_g8,train,T3,10000,PASS,0,1,0,17420,52638,17420,52638,MATCH,0.219,2.25,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g08/train/sim.log
+random_frozen_seed1,c432_g8,train,T4,10000,PASS,0,1,0,4659,16159,4659,16159,MATCH,0.219,2.25,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g08/train/sim.log
+random_frozen_seed1,c432_g8,val,T1,5000,PASS,0,2,0,0,0,0,0,MATCH,1.421,1.219,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g08/val/sim.log
+random_frozen_seed1,c432_g8,val,T2,5000,PASS,0,2,0,2829,8957,2829,8957,MATCH,1.421,1.219,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g08/val/sim.log
+random_frozen_seed1,c432_g8,val,T3,5000,PASS,0,2,0,8725,26811,8725,26811,MATCH,1.421,1.219,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g08/val/sim.log
+random_frozen_seed1,c432_g8,val,T4,5000,PASS,0,2,0,2319,8233,2319,8233,MATCH,1.421,1.219,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g08/val/sim.log
+random_frozen_seed1,c432_g8,test,T1,5000,PASS,0,3,0,0,0,0,0,MATCH,2.423,1.203,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g08/test/sim.log
+random_frozen_seed1,c432_g8,test,T2,5000,PASS,0,3,0,2890,9280,2890,9280,MATCH,2.423,1.203,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g08/test/sim.log
+random_frozen_seed1,c432_g8,test,T3,5000,PASS,0,3,0,8944,27507,8944,27507,MATCH,2.423,1.203,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g08/test/sim.log
+random_frozen_seed1,c432_g8,test,T4,5000,PASS,0,3,0,2400,8523,2400,8523,MATCH,2.423,1.203,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g08/test/sim.log
+random_frozen_seed1,c432_g16,train,T1,10000,PASS,0,1,0,0,0,0,0,MATCH,0.187,3.797,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g16/train/sim.log
+random_frozen_seed1,c432_g16,train,T2,10000,PASS,0,1,0,6022,19900,6022,19900,MATCH,0.187,3.797,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g16/train/sim.log
+random_frozen_seed1,c432_g16,train,T3,10000,PASS,0,1,0,28947,86476,28947,86476,MATCH,0.187,3.797,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g16/train/sim.log
+random_frozen_seed1,c432_g16,train,T4,10000,PASS,0,1,0,5590,18227,5590,18227,MATCH,0.187,3.797,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g16/train/sim.log
+random_frozen_seed1,c432_g16,val,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.219,1.938,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g16/val/sim.log
+random_frozen_seed1,c432_g16,val,T2,5000,PASS,0,1,0,2998,10068,2998,10068,MATCH,0.219,1.938,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g16/val/sim.log
+random_frozen_seed1,c432_g16,val,T3,5000,PASS,0,1,0,14409,43482,14409,43482,MATCH,0.219,1.938,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g16/val/sim.log
+random_frozen_seed1,c432_g16,val,T4,5000,PASS,0,1,0,2771,9152,2771,9152,MATCH,0.219,1.938,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g16/val/sim.log
+random_frozen_seed1,c432_g16,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.172,1.937,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g16/test/sim.log
+random_frozen_seed1,c432_g16,test,T2,5000,PASS,0,1,0,3077,10374,3077,10374,MATCH,0.172,1.937,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g16/test/sim.log
+random_frozen_seed1,c432_g16,test,T3,5000,PASS,0,1,0,14783,44847,14783,44847,MATCH,0.172,1.937,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g16/test/sim.log
+random_frozen_seed1,c432_g16,test,T4,5000,PASS,0,1,0,2830,9443,2830,9443,MATCH,0.172,1.937,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g16/test/sim.log
+random_frozen_seed1,c432_g32,train,T1,10000,PASS,0,3,0,0,0,0,0,MATCH,2.453,8.469,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g32/train/sim.log
+random_frozen_seed1,c432_g32,train,T2,10000,PASS,0,3,0,8796,25126,8796,25126,MATCH,2.453,8.469,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g32/train/sim.log
+random_frozen_seed1,c432_g32,train,T3,10000,PASS,0,3,0,53872,149042,53872,149042,MATCH,2.453,8.469,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g32/train/sim.log
+random_frozen_seed1,c432_g32,train,T4,10000,PASS,0,3,0,7408,21039,7408,21039,MATCH,2.453,8.469,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g32/train/sim.log
+random_frozen_seed1,c432_g32,val,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.188,4.266,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g32/val/sim.log
+random_frozen_seed1,c432_g32,val,T2,5000,PASS,0,1,0,4356,12583,4356,12583,MATCH,0.188,4.266,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g32/val/sim.log
+random_frozen_seed1,c432_g32,val,T3,5000,PASS,0,1,0,26913,75202,26913,75202,MATCH,0.188,4.266,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g32/val/sim.log
+random_frozen_seed1,c432_g32,val,T4,5000,PASS,0,1,0,3658,10594,3658,10594,MATCH,0.188,4.266,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g32/val/sim.log
+random_frozen_seed1,c432_g32,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.218,4.219,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g32/test/sim.log
+random_frozen_seed1,c432_g32,test,T2,5000,PASS,0,1,0,4395,12836,4395,12836,MATCH,0.218,4.219,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g32/test/sim.log
+random_frozen_seed1,c432_g32,test,T3,5000,PASS,0,1,0,27210,76570,27210,76570,MATCH,0.218,4.219,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g32/test/sim.log
+random_frozen_seed1,c432_g32,test,T4,5000,PASS,0,1,0,3744,10887,3744,10887,MATCH,0.218,4.219,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g32/test/sim.log
+random_frozen_seed1,c432_g64,train,T1,10000,PASS,0,1,0,0,0,0,0,MATCH,0.266,22.812,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g64/train/sim.log
+random_frozen_seed1,c432_g64,train,T2,10000,PASS,0,1,0,9776,25761,9776,25761,MATCH,0.266,22.812,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g64/train/sim.log
+random_frozen_seed1,c432_g64,train,T3,10000,PASS,0,1,0,121146,325991,121146,325991,MATCH,0.266,22.812,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g64/train/sim.log
+random_frozen_seed1,c432_g64,train,T4,10000,PASS,0,1,0,8066,23439,8066,23439,MATCH,0.266,22.812,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g64/train/sim.log
+random_frozen_seed1,c432_g64,val,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.204,11.406,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g64/val/sim.log
+random_frozen_seed1,c432_g64,val,T2,5000,PASS,0,1,0,4884,12934,4884,12934,MATCH,0.204,11.406,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g64/val/sim.log
+random_frozen_seed1,c432_g64,val,T3,5000,PASS,0,1,0,60460,163961,60460,163961,MATCH,0.204,11.406,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g64/val/sim.log
+random_frozen_seed1,c432_g64,val,T4,5000,PASS,0,1,0,3988,11670,3988,11670,MATCH,0.204,11.406,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g64/val/sim.log
+random_frozen_seed1,c432_g64,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.203,11.375,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g64/test/sim.log
+random_frozen_seed1,c432_g64,test,T2,5000,PASS,0,1,0,4905,13125,4905,13125,MATCH,0.203,11.375,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g64/test/sim.log
+random_frozen_seed1,c432_g64,test,T3,5000,PASS,0,1,0,61496,168460,61496,168460,MATCH,0.203,11.375,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g64/test/sim.log
+random_frozen_seed1,c432_g64,test,T4,5000,PASS,0,1,0,4052,12040,4052,12040,MATCH,0.203,11.375,reused_from_task_l,results/novelty_v1/c432_pilot/sim/g64/test/sim.log
+greedy_ref,c432_g8,train,T1,10000,PASS,0,1,0,0,0,0,0,MATCH,0.188,2.235,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g08/train/sim.log
+greedy_ref,c432_g8,train,T2,10000,PASS,0,1,0,10000,28461,10000,28461,MATCH,0.188,2.235,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g08/train/sim.log
+greedy_ref,c432_g8,train,T3,10000,PASS,0,1,0,33943,68502,33943,68502,MATCH,0.188,2.235,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g08/train/sim.log
+greedy_ref,c432_g8,train,T4,10000,PASS,0,1,0,9097,23428,9097,23428,MATCH,0.188,2.235,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g08/train/sim.log
+greedy_ref,c432_g8,val,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.141,1.125,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g08/val/sim.log
+greedy_ref,c432_g8,val,T2,5000,PASS,0,1,0,5000,14110,5000,14110,MATCH,0.141,1.125,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g08/val/sim.log
+greedy_ref,c432_g8,val,T3,5000,PASS,0,1,0,16854,34073,16854,34073,MATCH,0.141,1.125,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g08/val/sim.log
+greedy_ref,c432_g8,val,T4,5000,PASS,0,1,0,4540,11567,4540,11567,MATCH,0.141,1.125,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g08/val/sim.log
+greedy_ref,c432_g8,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.141,1.11,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g08/test/sim.log
+greedy_ref,c432_g8,test,T2,5000,PASS,0,1,0,5000,14129,5000,14129,MATCH,0.141,1.11,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g08/test/sim.log
+greedy_ref,c432_g8,test,T3,5000,PASS,0,1,0,17091,35023,17091,35023,MATCH,0.141,1.11,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g08/test/sim.log
+greedy_ref,c432_g8,test,T4,5000,PASS,0,1,0,4518,11622,4518,11622,MATCH,0.141,1.11,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g08/test/sim.log
+greedy_ref,c432_g16,train,T1,10000,PASS,0,1,0,0,0,0,0,MATCH,0.156,3.75,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g16/train/sim.log
+greedy_ref,c432_g16,train,T2,10000,PASS,0,1,0,10000,28854,10000,28854,MATCH,0.156,3.75,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g16/train/sim.log
+greedy_ref,c432_g16,train,T3,10000,PASS,0,1,0,44618,94116,44618,94116,MATCH,0.156,3.75,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g16/train/sim.log
+greedy_ref,c432_g16,train,T4,10000,PASS,0,1,0,9949,28505,9949,28505,MATCH,0.156,3.75,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g16/train/sim.log
+greedy_ref,c432_g16,val,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.25,2.031,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g16/val/sim.log
+greedy_ref,c432_g16,val,T2,5000,PASS,0,1,0,5000,14242,5000,14242,MATCH,0.25,2.031,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g16/val/sim.log
+greedy_ref,c432_g16,val,T3,5000,PASS,0,1,0,22180,47120,22180,47120,MATCH,0.25,2.031,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g16/val/sim.log
+greedy_ref,c432_g16,val,T4,5000,PASS,0,1,0,4977,14238,4977,14238,MATCH,0.25,2.031,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g16/val/sim.log
+greedy_ref,c432_g16,test,T1,5000,PASS,0,2,0,0,0,0,0,MATCH,1.312,1.969,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g16/test/sim.log
+greedy_ref,c432_g16,test,T2,5000,PASS,0,2,0,5000,14267,5000,14267,MATCH,1.312,1.969,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g16/test/sim.log
+greedy_ref,c432_g16,test,T3,5000,PASS,0,2,0,22451,47982,22451,47982,MATCH,1.312,1.969,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g16/test/sim.log
+greedy_ref,c432_g16,test,T4,5000,PASS,0,2,0,4982,14391,4982,14391,MATCH,1.312,1.969,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g16/test/sim.log
+greedy_ref,c432_g32,train,T1,10000,PASS,0,1,0,0,0,0,0,MATCH,0.188,8.047,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g32/train/sim.log
+greedy_ref,c432_g32,train,T2,10000,PASS,0,1,0,10000,28834,10000,28834,MATCH,0.188,8.047,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g32/train/sim.log
+greedy_ref,c432_g32,train,T3,10000,PASS,0,1,0,65105,144765,65105,144765,MATCH,0.188,8.047,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g32/train/sim.log
+greedy_ref,c432_g32,train,T4,10000,PASS,0,1,0,9937,29466,9937,29466,MATCH,0.188,8.047,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g32/train/sim.log
+greedy_ref,c432_g32,val,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.171,3.969,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g32/val/sim.log
+greedy_ref,c432_g32,val,T2,5000,PASS,0,1,0,5000,14167,5000,14167,MATCH,0.171,3.969,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g32/val/sim.log
+greedy_ref,c432_g32,val,T3,5000,PASS,0,1,0,32448,72705,32448,72705,MATCH,0.171,3.969,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g32/val/sim.log
+greedy_ref,c432_g32,val,T4,5000,PASS,0,1,0,4970,14698,4970,14698,MATCH,0.171,3.969,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g32/val/sim.log
+greedy_ref,c432_g32,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.172,4.0,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g32/test/sim.log
+greedy_ref,c432_g32,test,T2,5000,PASS,0,1,0,5000,14272,5000,14272,MATCH,0.172,4.0,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g32/test/sim.log
+greedy_ref,c432_g32,test,T3,5000,PASS,0,1,0,32915,74140,32915,74140,MATCH,0.172,4.0,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g32/test/sim.log
+greedy_ref,c432_g32,test,T4,5000,PASS,0,1,0,4960,14781,4960,14781,MATCH,0.172,4.0,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g32/test/sim.log
+greedy_ref,c432_g64,train,T1,10000,PASS,0,1,0,0,0,0,0,MATCH,0.187,19.531,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g64/train/sim.log
+greedy_ref,c432_g64,train,T2,10000,PASS,0,1,0,9977,29382,9977,29382,MATCH,0.187,19.531,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g64/train/sim.log
+greedy_ref,c432_g64,train,T3,10000,PASS,0,1,0,111031,271977,111031,271977,MATCH,0.187,19.531,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g64/train/sim.log
+greedy_ref,c432_g64,train,T4,10000,PASS,0,1,0,9617,25152,9617,25152,MATCH,0.187,19.531,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g64/train/sim.log
+greedy_ref,c432_g64,val,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.187,9.672,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g64/val/sim.log
+greedy_ref,c432_g64,val,T2,5000,PASS,0,1,0,4989,14688,4989,14688,MATCH,0.187,9.672,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g64/val/sim.log
+greedy_ref,c432_g64,val,T3,5000,PASS,0,1,0,55534,136639,55534,136639,MATCH,0.187,9.672,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g64/val/sim.log
+greedy_ref,c432_g64,val,T4,5000,PASS,0,1,0,4823,12670,4823,12670,MATCH,0.187,9.672,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g64/val/sim.log
+greedy_ref,c432_g64,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.203,9.922,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g64/test/sim.log
+greedy_ref,c432_g64,test,T2,5000,PASS,0,1,0,4991,14702,4991,14702,MATCH,0.203,9.922,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g64/test/sim.log
+greedy_ref,c432_g64,test,T3,5000,PASS,0,1,0,56183,139248,56183,139248,MATCH,0.203,9.922,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g64/test/sim.log
+greedy_ref,c432_g64,test,T4,5000,PASS,0,1,0,4803,12742,4803,12742,MATCH,0.203,9.922,new_task_m,results/novelty_v1/c432_task_m/sim/greedy_ref/g64/test/sim.log
+gen_aware,c432_g8,train,T1,10000,PASS,0,1,0,0,0,0,0,MATCH,0.141,2.031,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g08/train/sim.log
+gen_aware,c432_g8,train,T2,10000,PASS,0,1,0,10000,29827,10000,29827,MATCH,0.141,2.031,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g08/train/sim.log
+gen_aware,c432_g8,train,T3,10000,PASS,0,1,0,31515,60374,31515,60374,MATCH,0.141,2.031,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g08/train/sim.log
+gen_aware,c432_g8,train,T4,10000,PASS,0,1,0,5440,12230,5440,12230,MATCH,0.141,2.031,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g08/train/sim.log
+gen_aware,c432_g8,val,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.171,1.141,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g08/val/sim.log
+gen_aware,c432_g8,val,T2,5000,PASS,0,1,0,5000,14709,5000,14709,MATCH,0.171,1.141,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g08/val/sim.log
+gen_aware,c432_g8,val,T3,5000,PASS,0,1,0,15652,30135,15652,30135,MATCH,0.171,1.141,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g08/val/sim.log
+gen_aware,c432_g8,val,T4,5000,PASS,0,1,0,2629,6089,2629,6089,MATCH,0.171,1.141,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g08/val/sim.log
+gen_aware,c432_g8,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.156,1.078,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g08/test/sim.log
+gen_aware,c432_g8,test,T2,5000,PASS,0,1,0,5000,14764,5000,14764,MATCH,0.156,1.078,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g08/test/sim.log
+gen_aware,c432_g8,test,T3,5000,PASS,0,1,0,15883,30890,15883,30890,MATCH,0.156,1.078,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g08/test/sim.log
+gen_aware,c432_g8,test,T4,5000,PASS,0,1,0,2762,6245,2762,6245,MATCH,0.156,1.078,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g08/test/sim.log
+gen_aware,c432_g16,train,T1,10000,PASS,0,1,0,0,0,0,0,MATCH,0.156,3.266,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g16/train/sim.log
+gen_aware,c432_g16,train,T2,10000,PASS,0,1,0,10000,31920,10000,31920,MATCH,0.156,3.266,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g16/train/sim.log
+gen_aware,c432_g16,train,T3,10000,PASS,0,1,0,40423,80515,40423,80515,MATCH,0.156,3.266,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g16/train/sim.log
+gen_aware,c432_g16,train,T4,10000,PASS,0,1,0,9934,27302,9934,27302,MATCH,0.156,3.266,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g16/train/sim.log
+gen_aware,c432_g16,val,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.172,1.719,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g16/val/sim.log
+gen_aware,c432_g16,val,T2,5000,PASS,0,1,0,5000,15879,5000,15879,MATCH,0.172,1.719,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g16/val/sim.log
+gen_aware,c432_g16,val,T3,5000,PASS,0,1,0,20163,40380,20163,40380,MATCH,0.172,1.719,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g16/val/sim.log
+gen_aware,c432_g16,val,T4,5000,PASS,0,1,0,4974,13746,4974,13746,MATCH,0.172,1.719,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g16/val/sim.log
+gen_aware,c432_g16,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.156,1.75,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g16/test/sim.log
+gen_aware,c432_g16,test,T2,5000,PASS,0,1,0,5000,15926,5000,15926,MATCH,0.156,1.75,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g16/test/sim.log
+gen_aware,c432_g16,test,T3,5000,PASS,0,1,0,20345,40863,20345,40863,MATCH,0.156,1.75,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g16/test/sim.log
+gen_aware,c432_g16,test,T4,5000,PASS,0,1,0,4978,13770,4978,13770,MATCH,0.156,1.75,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g16/test/sim.log
+gen_aware,c432_g32,train,T1,10000,PASS,0,1,0,0,0,0,0,MATCH,0.156,6.937,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g32/train/sim.log
+gen_aware,c432_g32,train,T2,10000,PASS,0,1,0,9996,31963,9996,31963,MATCH,0.156,6.937,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g32/train/sim.log
+gen_aware,c432_g32,train,T3,10000,PASS,0,1,0,63496,134519,63496,134519,MATCH,0.156,6.937,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g32/train/sim.log
+gen_aware,c432_g32,train,T4,10000,PASS,0,1,0,9198,24785,9198,24785,MATCH,0.156,6.937,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g32/train/sim.log
+gen_aware,c432_g32,val,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.188,3.563,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g32/val/sim.log
+gen_aware,c432_g32,val,T2,5000,PASS,0,1,0,4998,15868,4998,15868,MATCH,0.188,3.563,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g32/val/sim.log
+gen_aware,c432_g32,val,T3,5000,PASS,0,1,0,31916,68192,31916,68192,MATCH,0.188,3.563,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g32/val/sim.log
+gen_aware,c432_g32,val,T4,5000,PASS,0,1,0,4592,12319,4592,12319,MATCH,0.188,3.563,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g32/val/sim.log
+gen_aware,c432_g32,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.172,3.562,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g32/test/sim.log
+gen_aware,c432_g32,test,T2,5000,PASS,0,1,0,4996,15827,4996,15827,MATCH,0.172,3.562,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g32/test/sim.log
+gen_aware,c432_g32,test,T3,5000,PASS,0,1,0,32126,69003,32126,69003,MATCH,0.172,3.562,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g32/test/sim.log
+gen_aware,c432_g32,test,T4,5000,PASS,0,1,0,4628,12626,4628,12626,MATCH,0.172,3.562,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g32/test/sim.log
+gen_aware,c432_g64,train,T1,10000,PASS,0,1,0,0,0,0,0,MATCH,0.171,19.266,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g64/train/sim.log
+gen_aware,c432_g64,train,T2,10000,PASS,0,1,0,9990,29251,9990,29251,MATCH,0.171,19.266,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g64/train/sim.log
+gen_aware,c432_g64,train,T3,10000,PASS,0,1,0,114282,278478,114282,278478,MATCH,0.171,19.266,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g64/train/sim.log
+gen_aware,c432_g64,train,T4,10000,PASS,0,1,0,9408,23400,9408,23400,MATCH,0.171,19.266,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g64/train/sim.log
+gen_aware,c432_g64,val,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.172,9.656,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g64/val/sim.log
+gen_aware,c432_g64,val,T2,5000,PASS,0,1,0,4985,14536,4985,14536,MATCH,0.172,9.656,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g64/val/sim.log
+gen_aware,c432_g64,val,T3,5000,PASS,0,1,0,57360,140361,57360,140361,MATCH,0.172,9.656,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g64/val/sim.log
+gen_aware,c432_g64,val,T4,5000,PASS,0,1,0,4680,11493,4680,11493,MATCH,0.172,9.656,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g64/val/sim.log
+gen_aware,c432_g64,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.187,10.547,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g64/test/sim.log
+gen_aware,c432_g64,test,T2,5000,PASS,0,1,0,4988,14480,4988,14480,MATCH,0.187,10.547,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g64/test/sim.log
+gen_aware,c432_g64,test,T3,5000,PASS,0,1,0,57973,143438,57973,143438,MATCH,0.187,10.547,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g64/test/sim.log
+gen_aware,c432_g64,test,T4,5000,PASS,0,1,0,4722,11690,4722,11690,MATCH,0.187,10.547,new_task_m,results/novelty_v1/c432_task_m/sim/gen_aware/g64/test/sim.log
+random_seed2,c432_g8,test,T1,5000,PASS,0,2,0,0,0,0,0,MATCH,1.782,1.625,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g08/test/sim.log
+random_seed2,c432_g8,test,T2,5000,PASS,0,2,0,4586,10448,4586,10448,MATCH,1.782,1.625,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g08/test/sim.log
+random_seed2,c432_g8,test,T3,5000,PASS,0,2,0,11868,23775,11868,23775,MATCH,1.782,1.625,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g08/test/sim.log
+random_seed2,c432_g8,test,T4,5000,PASS,0,2,0,2741,8116,2741,8116,MATCH,1.782,1.625,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g08/test/sim.log
+random_seed2,c432_g16,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.157,2.093,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g16/test/sim.log
+random_seed2,c432_g16,test,T2,5000,PASS,0,1,0,4722,11377,4722,11377,MATCH,0.157,2.093,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g16/test/sim.log
+random_seed2,c432_g16,test,T3,5000,PASS,0,1,0,20150,46153,20150,46153,MATCH,0.157,2.093,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g16/test/sim.log
+random_seed2,c432_g16,test,T4,5000,PASS,0,1,0,3683,11173,3683,11173,MATCH,0.157,2.093,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g16/test/sim.log
+random_seed2,c432_g32,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.172,4.937,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g32/test/sim.log
+random_seed2,c432_g32,test,T2,5000,PASS,0,1,0,4864,12541,4864,12541,MATCH,0.172,4.937,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g32/test/sim.log
+random_seed2,c432_g32,test,T3,5000,PASS,0,1,0,35841,91321,35841,91321,MATCH,0.172,4.937,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g32/test/sim.log
+random_seed2,c432_g32,test,T4,5000,PASS,0,1,0,3698,9725,3698,9725,MATCH,0.172,4.937,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g32/test/sim.log
+random_seed2,c432_g64,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.25,11.078,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g64/test/sim.log
+random_seed2,c432_g64,test,T2,5000,PASS,0,1,0,4889,12977,4889,12977,MATCH,0.25,11.078,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g64/test/sim.log
+random_seed2,c432_g64,test,T3,5000,PASS,0,1,0,64240,176945,64240,176945,MATCH,0.25,11.078,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g64/test/sim.log
+random_seed2,c432_g64,test,T4,5000,PASS,0,1,0,4685,13788,4685,13788,MATCH,0.25,11.078,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed2/g64/test/sim.log
+random_seed3,c432_g8,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.188,1.203,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g08/test/sim.log
+random_seed3,c432_g8,test,T2,5000,PASS,0,1,0,3582,10400,3582,10400,MATCH,0.188,1.203,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g08/test/sim.log
+random_seed3,c432_g8,test,T3,5000,PASS,0,1,0,8351,24628,8351,24628,MATCH,0.188,1.203,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g08/test/sim.log
+random_seed3,c432_g8,test,T4,5000,PASS,0,1,0,2678,8461,2678,8461,MATCH,0.188,1.203,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g08/test/sim.log
+random_seed3,c432_g16,test,T1,5000,FAIL_COMPILE,3221225477,3,,UNPARSED,UNPARSED,0,0,CHECK_PARSE,3.376,0.0,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g16/test/sim.log
+random_seed3,c432_g16,test,T2,5000,FAIL_COMPILE,3221225477,3,,UNPARSED,UNPARSED,3834,10584,CHECK_PARSE,3.376,0.0,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g16/test/sim.log
+random_seed3,c432_g16,test,T3,5000,FAIL_COMPILE,3221225477,3,,UNPARSED,UNPARSED,15631,45695,CHECK_PARSE,3.376,0.0,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g16/test/sim.log
+random_seed3,c432_g16,test,T4,5000,FAIL_COMPILE,3221225477,3,,UNPARSED,UNPARSED,2966,7679,CHECK_PARSE,3.376,0.0,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g16/test/sim.log
+random_seed3,c432_g32,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.235,5.125,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g32/test/sim.log
+random_seed3,c432_g32,test,T2,5000,PASS,0,1,0,4847,13241,4847,13241,MATCH,0.235,5.125,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g32/test/sim.log
+random_seed3,c432_g32,test,T3,5000,PASS,0,1,0,35140,86478,35140,86478,MATCH,0.235,5.125,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g32/test/sim.log
+random_seed3,c432_g32,test,T4,5000,PASS,0,1,0,4813,12889,4813,12889,MATCH,0.235,5.125,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g32/test/sim.log
+random_seed3,c432_g64,test,T1,5000,PASS,0,2,0,0,0,0,0,MATCH,1.594,12.922,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g64/test/sim.log
+random_seed3,c432_g64,test,T2,5000,PASS,0,2,0,4834,12956,4834,12956,MATCH,1.594,12.922,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g64/test/sim.log
+random_seed3,c432_g64,test,T3,5000,PASS,0,2,0,66129,173665,66129,173665,MATCH,1.594,12.922,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g64/test/sim.log
+random_seed3,c432_g64,test,T4,5000,PASS,0,2,0,4834,15143,4834,15143,MATCH,1.594,12.922,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed3/g64/test/sim.log
+random_seed4,c432_g8,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.188,1.235,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g08/test/sim.log
+random_seed4,c432_g8,test,T2,5000,PASS,0,1,0,4089,11799,4089,11799,MATCH,0.188,1.235,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g08/test/sim.log
+random_seed4,c432_g8,test,T3,5000,PASS,0,1,0,8195,23570,8195,23570,MATCH,0.188,1.235,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g08/test/sim.log
+random_seed4,c432_g8,test,T4,5000,PASS,0,1,0,3045,8741,3045,8741,MATCH,0.188,1.235,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g08/test/sim.log
+random_seed4,c432_g16,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.219,2.25,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g16/test/sim.log
+random_seed4,c432_g16,test,T2,5000,PASS,0,1,0,4325,13075,4325,13075,MATCH,0.219,2.25,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g16/test/sim.log
+random_seed4,c432_g16,test,T3,5000,PASS,0,1,0,16851,48741,16851,48741,MATCH,0.219,2.25,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g16/test/sim.log
+random_seed4,c432_g16,test,T4,5000,PASS,0,1,0,3544,10443,3544,10443,MATCH,0.219,2.25,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g16/test/sim.log
+random_seed4,c432_g32,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.203,4.875,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g32/test/sim.log
+random_seed4,c432_g32,test,T2,5000,PASS,0,1,0,4650,13370,4650,13370,MATCH,0.203,4.875,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g32/test/sim.log
+random_seed4,c432_g32,test,T3,5000,PASS,0,1,0,32031,93013,32031,93013,MATCH,0.203,4.875,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g32/test/sim.log
+random_seed4,c432_g32,test,T4,5000,PASS,0,1,0,3386,10222,3386,10222,MATCH,0.203,4.875,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g32/test/sim.log
+random_seed4,c432_g64,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.234,12.203,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g64/test/sim.log
+random_seed4,c432_g64,test,T2,5000,PASS,0,1,0,4805,14217,4805,14217,MATCH,0.234,12.203,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g64/test/sim.log
+random_seed4,c432_g64,test,T3,5000,PASS,0,1,0,60732,176972,60732,176972,MATCH,0.234,12.203,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g64/test/sim.log
+random_seed4,c432_g64,test,T4,5000,PASS,0,1,0,4159,12580,4159,12580,MATCH,0.234,12.203,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed4/g64/test/sim.log
+random_seed5,c432_g8,test,T1,5000,PASS,0,2,0,0,0,0,0,MATCH,1.344,1.297,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g08/test/sim.log
+random_seed5,c432_g8,test,T2,5000,PASS,0,2,0,3349,9591,3349,9591,MATCH,1.344,1.297,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g08/test/sim.log
+random_seed5,c432_g8,test,T3,5000,PASS,0,2,0,7732,21456,7732,21456,MATCH,1.344,1.297,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g08/test/sim.log
+random_seed5,c432_g8,test,T4,5000,PASS,0,2,0,2567,8367,2567,8367,MATCH,1.344,1.297,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g08/test/sim.log
+random_seed5,c432_g16,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.188,2.438,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g16/test/sim.log
+random_seed5,c432_g16,test,T2,5000,PASS,0,1,0,4295,12199,4295,12199,MATCH,0.188,2.438,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g16/test/sim.log
+random_seed5,c432_g16,test,T3,5000,PASS,0,1,0,14869,41817,14869,41817,MATCH,0.188,2.438,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g16/test/sim.log
+random_seed5,c432_g16,test,T4,5000,PASS,0,1,0,3571,9604,3571,9604,MATCH,0.188,2.438,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g16/test/sim.log
+random_seed5,c432_g32,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.203,4.984,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g32/test/sim.log
+random_seed5,c432_g32,test,T2,5000,PASS,0,1,0,4856,12397,4856,12397,MATCH,0.203,4.984,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g32/test/sim.log
+random_seed5,c432_g32,test,T3,5000,PASS,0,1,0,34366,87755,34366,87755,MATCH,0.203,4.984,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g32/test/sim.log
+random_seed5,c432_g32,test,T4,5000,PASS,0,1,0,4393,10619,4393,10619,MATCH,0.203,4.984,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g32/test/sim.log
+random_seed5,c432_g64,test,T1,5000,PASS,0,1,0,0,0,0,0,MATCH,0.265,12.938,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g64/test/sim.log
+random_seed5,c432_g64,test,T2,5000,PASS,0,1,0,4895,12809,4895,12809,MATCH,0.265,12.938,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g64/test/sim.log
+random_seed5,c432_g64,test,T3,5000,PASS,0,1,0,62797,171523,62797,171523,MATCH,0.265,12.938,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g64/test/sim.log
+random_seed5,c432_g64,test,T4,5000,PASS,0,1,0,4859,13801,4859,13801,MATCH,0.265,12.938,new_task_m,results/novelty_v1/c432_task_m/sim/random_seed5/g64/test/sim.log
+
+
+################################################################################
+# FILE: formal_verification_summary.csv (results/task_m_c432_comparison/formal_verification_summary.csv)
+################################################################################
+
+method,config,check_type,case,status,exit_code,seconds,evidence_source,log_path
+baseline_orig,c432_orig,original_reference,c432_original_reference,PASS_EQUIVALENT,0,0.219,reused_from_task_l,results/novelty_v1/c432_pilot/formal/c432_original_reference/yosys.log
+baseline_orig,c432_orig,original_generated,c432_original_generated,PASS_EQUIVALENT,0,0.172,reused_from_task_l,results/novelty_v1/c432_pilot/formal/c432_original_generated/yosys.log
+random_frozen_seed1,c432_g8,open_bench,c432_g8_open_bench,PASS_EQUIVALENT,0,0.187,reused_from_task_l,results/novelty_v1/c432_pilot/formal/c432_g8_open_bench/yosys.log
+random_frozen_seed1,c432_g8,activated,c432_g8_activated,PASS_EQUIVALENT,0,0.219,reused_from_task_l,results/novelty_v1/c432_pilot/formal/c432_g8_activated/yosys.log
+random_frozen_seed1,c432_g8,single_fault_fixture,c432_g8_single_fault_fixture,PASS_EQUIVALENT,0,0.547,reused_from_task_l,results/novelty_v1/c432_pilot/formal/c432_g8_single_fault_fixture/yosys.log
+random_frozen_seed1,c432_g16,open_bench,c432_g16_open_bench,PASS_EQUIVALENT,0,0.203,reused_from_task_l,results/novelty_v1/c432_pilot/formal/c432_g16_open_bench/yosys.log
+random_frozen_seed1,c432_g16,activated,c432_g16_activated,PASS_EQUIVALENT,0,0.234,reused_from_task_l,results/novelty_v1/c432_pilot/formal/c432_g16_activated/yosys.log
+random_frozen_seed1,c432_g16,single_fault_fixture,c432_g16_single_fault_fixture,PASS_EQUIVALENT,0,1.093,reused_from_task_l,results/novelty_v1/c432_pilot/formal/c432_g16_single_fault_fixture/yosys.log
+random_frozen_seed1,c432_g32,open_bench,c432_g32_open_bench,PASS_EQUIVALENT,0,0.234,reused_from_task_l,results/novelty_v1/c432_pilot/formal/c432_g32_open_bench/yosys.log
+random_frozen_seed1,c432_g32,activated,c432_g32_activated,PASS_EQUIVALENT,0,0.25,reused_from_task_l,results/novelty_v1/c432_pilot/formal/c432_g32_activated/yosys.log
+random_frozen_seed1,c432_g32,single_fault_fixture,c432_g32_single_fault_fixture,PASS_EQUIVALENT,0,2.734,reused_from_task_l,results/novelty_v1/c432_pilot/formal/c432_g32_single_fault_fixture/yosys.log
+random_frozen_seed1,c432_g64,open_bench,c432_g64_open_bench,PASS_EQUIVALENT,0,0.297,reused_from_task_l,results/novelty_v1/c432_pilot/formal/c432_g64_open_bench/yosys.log
+random_frozen_seed1,c432_g64,activated,c432_g64_activated,PASS_EQUIVALENT,0,0.312,reused_from_task_l,results/novelty_v1/c432_pilot/formal/c432_g64_activated/yosys.log
+random_frozen_seed1,c432_g64,single_fault_fixture,c432_g64_single_fault_fixture,PASS_EQUIVALENT,0,8.297,reused_from_task_l,results/novelty_v1/c432_pilot/formal/c432_g64_single_fault_fixture/yosys.log
+greedy_ref,c432_g8,open_bench,greedy_ref_c432_g8_open_bench,PASS_EQUIVALENT,0,0.25,new_task_m,results/novelty_v1/c432_task_m/formal/greedy_ref/c432_g8_open_bench/yosys.log
+greedy_ref,c432_g8,activated,greedy_ref_c432_g8_activated,PASS_EQUIVALENT,0,0.265,new_task_m,results/novelty_v1/c432_task_m/formal/greedy_ref/c432_g8_activated/yosys.log
+greedy_ref,c432_g8,single_fault_fixture,greedy_ref_c432_g8_single_fault_fixture,PASS_EQUIVALENT,0,0.672,new_task_m,results/novelty_v1/c432_task_m/formal/greedy_ref/c432_g8_single_fault_fixture/yosys.log
+greedy_ref,c432_g16,open_bench,greedy_ref_c432_g16_open_bench,PASS_EQUIVALENT,0,0.266,new_task_m,results/novelty_v1/c432_task_m/formal/greedy_ref/c432_g16_open_bench/yosys.log
+greedy_ref,c432_g16,activated,greedy_ref_c432_g16_activated,PASS_EQUIVALENT,0,0.281,new_task_m,results/novelty_v1/c432_task_m/formal/greedy_ref/c432_g16_activated/yosys.log
+greedy_ref,c432_g16,single_fault_fixture,greedy_ref_c432_g16_single_fault_fixture,PASS_EQUIVALENT,0,1.172,new_task_m,results/novelty_v1/c432_task_m/formal/greedy_ref/c432_g16_single_fault_fixture/yosys.log
+greedy_ref,c432_g32,open_bench,greedy_ref_c432_g32_open_bench,PASS_EQUIVALENT,0,0.328,new_task_m,results/novelty_v1/c432_task_m/formal/greedy_ref/c432_g32_open_bench/yosys.log
+greedy_ref,c432_g32,activated,greedy_ref_c432_g32_activated,PASS_EQUIVALENT,0,0.282,new_task_m,results/novelty_v1/c432_task_m/formal/greedy_ref/c432_g32_activated/yosys.log
+greedy_ref,c432_g32,single_fault_fixture,greedy_ref_c432_g32_single_fault_fixture,PASS_EQUIVALENT,0,3.438,new_task_m,results/novelty_v1/c432_task_m/formal/greedy_ref/c432_g32_single_fault_fixture/yosys.log
+greedy_ref,c432_g64,open_bench,greedy_ref_c432_g64_open_bench,PASS_EQUIVALENT,0,0.375,new_task_m,results/novelty_v1/c432_task_m/formal/greedy_ref/c432_g64_open_bench/yosys.log
+greedy_ref,c432_g64,activated,greedy_ref_c432_g64_activated,PASS_EQUIVALENT,0,0.344,new_task_m,results/novelty_v1/c432_task_m/formal/greedy_ref/c432_g64_activated/yosys.log
+greedy_ref,c432_g64,single_fault_fixture,greedy_ref_c432_g64_single_fault_fixture,PASS_EQUIVALENT,0,9.203,new_task_m,results/novelty_v1/c432_task_m/formal/greedy_ref/c432_g64_single_fault_fixture/yosys.log
+gen_aware,c432_g8,open_bench,gen_aware_c432_g8_open_bench,PASS_EQUIVALENT,0,0.235,new_task_m,results/novelty_v1/c432_task_m/formal/gen_aware/c432_g8_open_bench/yosys.log
+gen_aware,c432_g8,activated,gen_aware_c432_g8_activated,PASS_EQUIVALENT,0,0.282,new_task_m,results/novelty_v1/c432_task_m/formal/gen_aware/c432_g8_activated/yosys.log
+gen_aware,c432_g8,single_fault_fixture,gen_aware_c432_g8_single_fault_fixture,PASS_EQUIVALENT,0,0.562,new_task_m,results/novelty_v1/c432_task_m/formal/gen_aware/c432_g8_single_fault_fixture/yosys.log
+gen_aware,c432_g16,open_bench,gen_aware_c432_g16_open_bench,PASS_EQUIVALENT,0,0.297,new_task_m,results/novelty_v1/c432_task_m/formal/gen_aware/c432_g16_open_bench/yosys.log
+gen_aware,c432_g16,activated,gen_aware_c432_g16_activated,PASS_EQUIVALENT,0,0.265,new_task_m,results/novelty_v1/c432_task_m/formal/gen_aware/c432_g16_activated/yosys.log
+gen_aware,c432_g16,single_fault_fixture,gen_aware_c432_g16_single_fault_fixture,PASS_EQUIVALENT,0,1.157,new_task_m,results/novelty_v1/c432_task_m/formal/gen_aware/c432_g16_single_fault_fixture/yosys.log
+gen_aware,c432_g32,open_bench,gen_aware_c432_g32_open_bench,PASS_EQUIVALENT,0,0.266,new_task_m,results/novelty_v1/c432_task_m/formal/gen_aware/c432_g32_open_bench/yosys.log
+gen_aware,c432_g32,activated,gen_aware_c432_g32_activated,PASS_EQUIVALENT,0,0.297,new_task_m,results/novelty_v1/c432_task_m/formal/gen_aware/c432_g32_activated/yosys.log
+gen_aware,c432_g32,single_fault_fixture,gen_aware_c432_g32_single_fault_fixture,PASS_EQUIVALENT,0,2.844,new_task_m,results/novelty_v1/c432_task_m/formal/gen_aware/c432_g32_single_fault_fixture/yosys.log
+gen_aware,c432_g64,open_bench,gen_aware_c432_g64_open_bench,PASS_EQUIVALENT,0,0.328,new_task_m,results/novelty_v1/c432_task_m/formal/gen_aware/c432_g64_open_bench/yosys.log
+gen_aware,c432_g64,activated,gen_aware_c432_g64_activated,PASS_EQUIVALENT,0,0.343,new_task_m,results/novelty_v1/c432_task_m/formal/gen_aware/c432_g64_activated/yosys.log
+gen_aware,c432_g64,single_fault_fixture,gen_aware_c432_g64_single_fault_fixture,PASS_EQUIVALENT,0,8.75,new_task_m,results/novelty_v1/c432_task_m/formal/gen_aware/c432_g64_single_fault_fixture/yosys.log
+
+
+################################################################################
+# FILE: yosys_resource_summary.csv (results/task_m_c432_comparison/yosys_resource_summary.csv)
+################################################################################
+
+method,variant_id,circuit_role,benchmark,g,status,raw_total_cells,scopeinfo_cells_excluded,logic_cells,logic_delta_vs_orig,logic_overhead_pct,wires,wire_bits,ports,port_bits,seconds,cell_breakdown_json,evidence_source,log_path
+baseline_orig,c432_orig,baseline_original,c432,0,PASS,122,0,122,0,0.0,129,170,2,43,0.297,"{""$_AND_"": 46, ""$_NAND_"": 39, ""$_ORNOT_"": 22, ""$_OR_"": 15}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_orig/yosys.log
+random_frozen_seed1,c432_g8_top,activated_top_const_folded,c432,8,PASS,138,16,122,0,0.0,194,258,2,43,0.359,"{""$_AND_"": 45, ""$_NAND_"": 40, ""$_ORNOT_"": 22, ""$_OR_"": 15, ""$scopeinfo"": 16}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g8_top/yosys.log
+random_frozen_seed1,c432_g8_open,open_locked_external_keys,c432,8,PASS,164,8,156,34,27.87,186,242,3,59,0.375,"{""$_ANDNOT_"": 3, ""$_AND_"": 45, ""$_MUX_"": 7, ""$_NAND_"": 60, ""$_NOR_"": 3, ""$_NOT_"": 7, ""$_ORNOT_"": 15, ""$_OR_"": 16, ""$scopeinfo"": 8}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g8_open/yosys.log
+random_frozen_seed1,c432_g8_activity_fixture,parameterized_full_hardware,c432,8,PASS,165,8,157,35,28.69,171,243,3,75,0.391,"{""$_ANDNOT_"": 7, ""$_AND_"": 42, ""$_MUX_"": 15, ""$_NAND_"": 51, ""$_NOR_"": 6, ""$_NOT_"": 8, ""$_ORNOT_"": 17, ""$_OR_"": 11, ""$scopeinfo"": 8}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g8_activity_fixture/yosys.log
+random_frozen_seed1,c432_g16_top,activated_top_const_folded,c432,16,PASS,155,32,123,1,0.82,253,341,2,43,0.375,"{""$_ANDNOT_"": 2, ""$_AND_"": 45, ""$_NAND_"": 41, ""$_NOR_"": 1, ""$_ORNOT_"": 22, ""$_OR_"": 12, ""$scopeinfo"": 32}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g16_top/yosys.log
+random_frozen_seed1,c432_g16_open,open_locked_external_keys,c432,16,PASS,202,16,186,64,52.46,238,310,3,75,0.375,"{""$_ANDNOT_"": 6, ""$_AND_"": 53, ""$_MUX_"": 13, ""$_NAND_"": 69, ""$_NOR_"": 2, ""$_NOT_"": 13, ""$_ORNOT_"": 13, ""$_OR_"": 17, ""$scopeinfo"": 16}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g16_open/yosys.log
+random_frozen_seed1,c432_g16_activity_fixture,parameterized_full_hardware,c432,16,PASS,214,16,198,76,62.3,218,322,3,107,0.438,"{""$_ANDNOT_"": 10, ""$_AND_"": 48, ""$_MUX_"": 30, ""$_NAND_"": 60, ""$_NOR_"": 6, ""$_NOT_"": 18, ""$_ORNOT_"": 17, ""$_OR_"": 9, ""$scopeinfo"": 16}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g16_activity_fixture/yosys.log
+random_frozen_seed1,c432_g32_top,activated_top_const_folded,c432,32,PASS,187,64,123,1,0.82,378,514,2,43,0.36,"{""$_AND_"": 47, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 22, ""$_OR_"": 13, ""$scopeinfo"": 64}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g32_top/yosys.log
+random_frozen_seed1,c432_g32_open,open_locked_external_keys,c432,32,PASS,256,32,224,102,83.61,329,433,3,107,0.391,"{""$_ANDNOT_"": 3, ""$_AND_"": 55, ""$_MUX_"": 27, ""$_NAND_"": 67, ""$_NOR_"": 4, ""$_NOT_"": 27, ""$_ORNOT_"": 20, ""$_OR_"": 21, ""$scopeinfo"": 32}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g32_open/yosys.log
+random_frozen_seed1,c432_g32_activity_fixture,parameterized_full_hardware,c432,32,PASS,269,32,237,115,94.26,278,446,3,171,0.421,"{""$_ANDNOT_"": 22, ""$_AND_"": 30, ""$_MUX_"": 64, ""$_NAND_"": 59, ""$_NOR_"": 7, ""$_NOT_"": 32, ""$_ORNOT_"": 17, ""$_OR_"": 6, ""$scopeinfo"": 32}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g32_activity_fixture/yosys.log
+random_frozen_seed1,c432_g64_top,activated_top_const_folded,c432,64,PASS,250,128,122,0,0.0,631,863,2,43,0.438,"{""$_AND_"": 45, ""$_NAND_"": 40, ""$_ORNOT_"": 22, ""$_OR_"": 15, ""$scopeinfo"": 128}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g64_top/yosys.log
+random_frozen_seed1,c432_g64_open,open_locked_external_keys,c432,64,PASS,353,64,289,167,136.89,487,655,3,171,0.469,"{""$_ANDNOT_"": 4, ""$_AND_"": 58, ""$_MUX_"": 57, ""$_NAND_"": 60, ""$_NOR_"": 2, ""$_NOT_"": 58, ""$_ORNOT_"": 18, ""$_OR_"": 32, ""$scopeinfo"": 64}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g64_open/yosys.log
+random_frozen_seed1,c432_g64_activity_fixture,parameterized_full_hardware,c432,64,PASS,384,64,320,198,162.3,390,686,3,299,0.515,"{""$_ANDNOT_"": 19, ""$_AND_"": 31, ""$_MUX_"": 120, ""$_NAND_"": 41, ""$_NOR_"": 8, ""$_NOT_"": 66, ""$_ORNOT_"": 18, ""$_OR_"": 17, ""$scopeinfo"": 64}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g64_activity_fixture/yosys.log
+greedy_ref,c432_g8_top,activated_top_const_folded,c432,8,PASS,139,16,123,1,0.82,197,261,2,43,0.422,"{""$_ANDNOT_"": 1, ""$_AND_"": 46, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 23, ""$_OR_"": 12, ""$scopeinfo"": 16}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g8_top/yosys.log
+greedy_ref,c432_g8_open,open_locked_external_keys,c432,8,PASS,166,8,158,36,29.51,190,246,3,59,0.36,"{""$_ANDNOT_"": 3, ""$_AND_"": 50, ""$_MUX_"": 8, ""$_NAND_"": 57, ""$_NOR_"": 4, ""$_NOT_"": 8, ""$_ORNOT_"": 18, ""$_OR_"": 10, ""$scopeinfo"": 8}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g8_open/yosys.log
+greedy_ref,c432_g8_activity_fixture,parameterized_full_hardware,c432,8,PASS,171,8,163,41,33.61,179,251,3,75,0.422,"{""$_ANDNOT_"": 9, ""$_AND_"": 41, ""$_MUX_"": 14, ""$_NAND_"": 58, ""$_NOR_"": 6, ""$_NOT_"": 7, ""$_ORNOT_"": 15, ""$_OR_"": 13, ""$scopeinfo"": 8}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g8_activity_fixture/yosys.log
+greedy_ref,c432_g16_top,activated_top_const_folded,c432,16,PASS,155,32,123,1,0.82,259,347,2,43,0.437,"{""$_ANDNOT_"": 1, ""$_AND_"": 46, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 23, ""$_OR_"": 12, ""$scopeinfo"": 32}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g16_top/yosys.log
+greedy_ref,c432_g16_open,open_locked_external_keys,c432,16,PASS,198,16,182,60,49.18,240,312,3,75,0.39,"{""$_ANDNOT_"": 4, ""$_AND_"": 52, ""$_MUX_"": 14, ""$_NAND_"": 58, ""$_NOR_"": 3, ""$_NOT_"": 14, ""$_ORNOT_"": 20, ""$_OR_"": 17, ""$scopeinfo"": 16}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g16_open/yosys.log
+greedy_ref,c432_g16_activity_fixture,parameterized_full_hardware,c432,16,PASS,209,16,193,71,58.2,219,323,3,107,0.422,"{""$_ANDNOT_"": 15, ""$_AND_"": 45, ""$_MUX_"": 26, ""$_NAND_"": 57, ""$_NOR_"": 7, ""$_NOT_"": 13, ""$_ORNOT_"": 17, ""$_OR_"": 13, ""$scopeinfo"": 16}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g16_activity_fixture/yosys.log
+greedy_ref,c432_g32_top,activated_top_const_folded,c432,32,PASS,187,64,123,1,0.82,378,514,2,43,0.453,"{""$_ANDNOT_"": 1, ""$_AND_"": 46, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 23, ""$_OR_"": 12, ""$scopeinfo"": 64}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g32_top/yosys.log
+greedy_ref,c432_g32_open,open_locked_external_keys,c432,32,PASS,252,32,220,98,80.33,327,431,3,107,0.406,"{""$_ANDNOT_"": 5, ""$_AND_"": 53, ""$_MUX_"": 29, ""$_NAND_"": 61, ""$_NOR_"": 3, ""$_NOT_"": 29, ""$_ORNOT_"": 20, ""$_OR_"": 20, ""$scopeinfo"": 32}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g32_open/yosys.log
+greedy_ref,c432_g32_activity_fixture,parameterized_full_hardware,c432,32,PASS,273,32,241,119,97.54,284,452,3,171,0.484,"{""$_ANDNOT_"": 20, ""$_AND_"": 41, ""$_MUX_"": 59, ""$_NAND_"": 57, ""$_NOR_"": 4, ""$_NOT_"": 29, ""$_ORNOT_"": 17, ""$_OR_"": 14, ""$scopeinfo"": 32}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g32_activity_fixture/yosys.log
+greedy_ref,c432_g64_top,activated_top_const_folded,c432,64,PASS,251,128,123,1,0.82,626,858,2,43,0.484,"{""$_ANDNOT_"": 1, ""$_AND_"": 45, ""$_NAND_"": 41, ""$_NOR_"": 1, ""$_ORNOT_"": 23, ""$_OR_"": 12, ""$scopeinfo"": 128}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g64_top/yosys.log
+greedy_ref,c432_g64_open,open_locked_external_keys,c432,64,PASS,355,64,291,169,138.52,502,670,3,171,0.437,"{""$_ANDNOT_"": 5, ""$_AND_"": 58, ""$_MUX_"": 61, ""$_NAND_"": 47, ""$_NOR_"": 5, ""$_NOT_"": 63, ""$_ORNOT_"": 13, ""$_OR_"": 39, ""$scopeinfo"": 64}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g64_open/yosys.log
+greedy_ref,c432_g64_activity_fixture,parameterized_full_hardware,c432,64,PASS,401,64,337,215,176.23,420,716,3,299,0.641,"{""$_ANDNOT_"": 18, ""$_AND_"": 53, ""$_MUX_"": 113, ""$_NAND_"": 45, ""$_NOR_"": 16, ""$_NOT_"": 61, ""$_ORNOT_"": 7, ""$_OR_"": 24, ""$scopeinfo"": 64}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g64_activity_fixture/yosys.log
+gen_aware,c432_g8_top,activated_top_const_folded,c432,8,PASS,138,16,122,0,0.0,196,260,2,43,0.422,"{""$_ANDNOT_"": 3, ""$_AND_"": 44, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 22, ""$_OR_"": 12, ""$scopeinfo"": 16}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g8_top/yosys.log
+gen_aware,c432_g8_open,open_locked_external_keys,c432,8,PASS,164,8,156,34,27.87,186,242,3,59,0.406,"{""$_ANDNOT_"": 5, ""$_AND_"": 53, ""$_MUX_"": 7, ""$_NAND_"": 49, ""$_NOR_"": 1, ""$_NOT_"": 7, ""$_ORNOT_"": 20, ""$_OR_"": 14, ""$scopeinfo"": 8}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g8_open/yosys.log
+gen_aware,c432_g8_activity_fixture,parameterized_full_hardware,c432,8,PASS,168,8,160,38,31.15,174,246,3,75,0.406,"{""$_ANDNOT_"": 9, ""$_AND_"": 42, ""$_MUX_"": 14, ""$_NAND_"": 48, ""$_NOR_"": 1, ""$_NOT_"": 7, ""$_ORNOT_"": 24, ""$_OR_"": 15, ""$scopeinfo"": 8}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g8_activity_fixture/yosys.log
+gen_aware,c432_g16_top,activated_top_const_folded,c432,16,PASS,154,32,122,0,0.0,254,342,2,43,0.391,"{""$_ANDNOT_"": 3, ""$_AND_"": 44, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 22, ""$_OR_"": 12, ""$scopeinfo"": 32}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g16_top/yosys.log
+gen_aware,c432_g16_open,open_locked_external_keys,c432,16,PASS,200,16,184,62,50.82,240,312,3,75,0.406,"{""$_ANDNOT_"": 10, ""$_AND_"": 48, ""$_MUX_"": 16, ""$_NAND_"": 65, ""$_NOT_"": 16, ""$_ORNOT_"": 16, ""$_OR_"": 13, ""$scopeinfo"": 16}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g16_open/yosys.log
+gen_aware,c432_g16_activity_fixture,parameterized_full_hardware,c432,16,PASS,207,16,191,69,56.56,215,319,3,107,0.484,"{""$_ANDNOT_"": 18, ""$_AND_"": 36, ""$_MUX_"": 29, ""$_NAND_"": 64, ""$_NOR_"": 2, ""$_NOT_"": 14, ""$_ORNOT_"": 16, ""$_OR_"": 12, ""$scopeinfo"": 16}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g16_activity_fixture/yosys.log
+gen_aware,c432_g32_top,activated_top_const_folded,c432,32,PASS,187,64,123,1,0.82,378,514,2,43,0.406,"{""$_ANDNOT_"": 1, ""$_AND_"": 46, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 23, ""$_OR_"": 12, ""$scopeinfo"": 64}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g32_top/yosys.log
+gen_aware,c432_g32_open,open_locked_external_keys,c432,32,PASS,257,32,225,103,84.43,337,441,3,107,0.422,"{""$_ANDNOT_"": 8, ""$_AND_"": 53, ""$_MUX_"": 31, ""$_NAND_"": 60, ""$_NOR_"": 1, ""$_NOT_"": 31, ""$_ORNOT_"": 27, ""$_OR_"": 14, ""$scopeinfo"": 32}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g32_open/yosys.log
+gen_aware,c432_g32_activity_fixture,parameterized_full_hardware,c432,32,PASS,275,32,243,121,99.18,291,459,3,171,0.485,"{""$_ANDNOT_"": 32, ""$_AND_"": 34, ""$_MUX_"": 58, ""$_NAND_"": 58, ""$_NOR_"": 1, ""$_NOT_"": 32, ""$_ORNOT_"": 15, ""$_OR_"": 13, ""$scopeinfo"": 32}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g32_activity_fixture/yosys.log
+gen_aware,c432_g64_top,activated_top_const_folded,c432,64,PASS,251,128,123,1,0.82,626,858,2,43,0.454,"{""$_ANDNOT_"": 1, ""$_AND_"": 45, ""$_NAND_"": 41, ""$_NOR_"": 1, ""$_ORNOT_"": 23, ""$_OR_"": 12, ""$scopeinfo"": 128}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g64_top/yosys.log
+gen_aware,c432_g64_open,open_locked_external_keys,c432,64,PASS,359,64,295,173,141.8,504,672,3,171,0.485,"{""$_ANDNOT_"": 11, ""$_AND_"": 59, ""$_MUX_"": 61, ""$_NAND_"": 46, ""$_NOR_"": 4, ""$_NOT_"": 64, ""$_ORNOT_"": 5, ""$_OR_"": 45, ""$scopeinfo"": 64}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g64_open/yosys.log
+gen_aware,c432_g64_activity_fixture,parameterized_full_hardware,c432,64,PASS,405,64,341,219,179.51,422,718,3,299,0.563,"{""$_ANDNOT_"": 35, ""$_AND_"": 45, ""$_MUX_"": 108, ""$_NAND_"": 61, ""$_NOR_"": 5, ""$_NOT_"": 60, ""$_ORNOT_"": 16, ""$_OR_"": 11, ""$scopeinfo"": 64}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g64_activity_fixture/yosys.log
+
+
+################################################################################
+# FILE: execution_runtime_summary.csv (results/task_m_c432_comparison/execution_runtime_summary.csv)
+################################################################################
+
+stage,method,target,seconds,status
+freeze_check_pre,all,baseline_reference_manifest_68,0.016,PASS
+dataset_integrity_verify,all,c432_splits,0.093,PASS
+generate_isolated_variants,greedy_ref+gen_aware+random_seeds2_5,c432_g8_16_32_64,0.078,PASS
+python_fault_eval,greedy_ref,c432_g8_train,0.093,PASS
+python_fault_eval,greedy_ref,c432_g8_val,0.047,PASS
+python_fault_eval,greedy_ref,c432_g8_test,0.047,PASS
+python_fault_eval,greedy_ref,c432_g8_historical_baseline,0.109,PASS
+python_fault_eval,greedy_ref,c432_g16_train,0.141,PASS
+python_fault_eval,greedy_ref,c432_g16_val,0.047,PASS
+python_fault_eval,greedy_ref,c432_g16_test,0.078,PASS
+python_fault_eval,greedy_ref,c432_g16_historical_baseline,0.078,PASS
+python_fault_eval,greedy_ref,c432_g32_train,0.125,PASS
+python_fault_eval,greedy_ref,c432_g32_val,0.094,PASS
+python_fault_eval,greedy_ref,c432_g32_test,0.078,PASS
+python_fault_eval,greedy_ref,c432_g32_historical_baseline,0.109,PASS
+python_fault_eval,greedy_ref,c432_g64_train,0.235,PASS
+python_fault_eval,greedy_ref,c432_g64_val,0.156,PASS
+python_fault_eval,greedy_ref,c432_g64_test,0.172,PASS
+python_fault_eval,greedy_ref,c432_g64_historical_baseline,0.125,PASS
+python_fault_eval,gen_aware,c432_g8_train,0.094,PASS
+python_fault_eval,gen_aware,c432_g8_val,0.031,PASS
+python_fault_eval,gen_aware,c432_g8_test,0.047,PASS
+python_fault_eval,gen_aware,c432_g8_historical_baseline,0.078,PASS
+python_fault_eval,gen_aware,c432_g16_train,0.109,PASS
+python_fault_eval,gen_aware,c432_g16_val,0.063,PASS
+python_fault_eval,gen_aware,c432_g16_test,0.047,PASS
+python_fault_eval,gen_aware,c432_g16_historical_baseline,0.093,PASS
+python_fault_eval,gen_aware,c432_g32_train,0.125,PASS
+python_fault_eval,gen_aware,c432_g32_val,0.094,PASS
+python_fault_eval,gen_aware,c432_g32_test,0.078,PASS
+python_fault_eval,gen_aware,c432_g32_historical_baseline,0.094,PASS
+python_fault_eval,gen_aware,c432_g64_train,0.297,PASS
+python_fault_eval,gen_aware,c432_g64_val,0.219,PASS
+python_fault_eval,gen_aware,c432_g64_test,0.234,PASS
+python_fault_eval,gen_aware,c432_g64_historical_baseline,0.156,PASS
+python_fault_eval_sec_seed,random_seed2,c432_g8_train,0.063,PASS
+python_fault_eval_sec_seed,random_seed2,c432_g8_val,0.015,PASS
+python_fault_eval_sec_seed,random_seed2,c432_g8_test,0.047,PASS
+python_fault_eval_sec_seed,random_seed2,c432_g16_train,0.047,PASS
+python_fault_eval_sec_seed,random_seed2,c432_g16_val,0.016,PASS
+python_fault_eval_sec_seed,random_seed2,c432_g16_test,0.031,PASS
+python_fault_eval_sec_seed,random_seed2,c432_g32_train,0.047,PASS
+python_fault_eval_sec_seed,random_seed2,c432_g32_val,0.031,PASS
+python_fault_eval_sec_seed,random_seed2,c432_g32_test,0.031,PASS
+python_fault_eval_sec_seed,random_seed2,c432_g64_train,0.11,PASS
+python_fault_eval_sec_seed,random_seed2,c432_g64_val,0.047,PASS
+python_fault_eval_sec_seed,random_seed2,c432_g64_test,0.062,PASS
+python_fault_eval_sec_seed,random_seed3,c432_g8_train,0.047,PASS
+python_fault_eval_sec_seed,random_seed3,c432_g8_val,0.031,PASS
+python_fault_eval_sec_seed,random_seed3,c432_g8_test,0.016,PASS
+python_fault_eval_sec_seed,random_seed3,c432_g16_train,0.031,PASS
+python_fault_eval_sec_seed,random_seed3,c432_g16_val,0.031,PASS
+python_fault_eval_sec_seed,random_seed3,c432_g16_test,0.016,PASS
+python_fault_eval_sec_seed,random_seed3,c432_g32_train,0.047,PASS
+python_fault_eval_sec_seed,random_seed3,c432_g32_val,0.031,PASS
+python_fault_eval_sec_seed,random_seed3,c432_g32_test,0.031,PASS
+python_fault_eval_sec_seed,random_seed3,c432_g64_train,0.079,PASS
+python_fault_eval_sec_seed,random_seed3,c432_g64_val,0.062,PASS
+python_fault_eval_sec_seed,random_seed3,c432_g64_test,0.047,PASS
+python_fault_eval_sec_seed,random_seed4,c432_g8_train,0.031,PASS
+python_fault_eval_sec_seed,random_seed4,c432_g8_val,0.031,PASS
+python_fault_eval_sec_seed,random_seed4,c432_g8_test,0.016,PASS
+python_fault_eval_sec_seed,random_seed4,c432_g16_train,0.047,PASS
+python_fault_eval_sec_seed,random_seed4,c432_g16_val,0.031,PASS
+python_fault_eval_sec_seed,random_seed4,c432_g16_test,0.016,PASS
+python_fault_eval_sec_seed,random_seed4,c432_g32_train,0.047,PASS
+python_fault_eval_sec_seed,random_seed4,c432_g32_val,0.031,PASS
+python_fault_eval_sec_seed,random_seed4,c432_g32_test,0.031,PASS
+python_fault_eval_sec_seed,random_seed4,c432_g64_train,0.094,PASS
+python_fault_eval_sec_seed,random_seed4,c432_g64_val,0.047,PASS
+python_fault_eval_sec_seed,random_seed4,c432_g64_test,0.047,PASS
+python_fault_eval_sec_seed,random_seed5,c432_g8_train,0.047,PASS
+python_fault_eval_sec_seed,random_seed5,c432_g8_val,0.015,PASS
+python_fault_eval_sec_seed,random_seed5,c432_g8_test,0.016,PASS
+python_fault_eval_sec_seed,random_seed5,c432_g16_train,0.062,PASS
+python_fault_eval_sec_seed,random_seed5,c432_g16_val,0.016,PASS
+python_fault_eval_sec_seed,random_seed5,c432_g16_test,0.031,PASS
+python_fault_eval_sec_seed,random_seed5,c432_g32_train,0.047,PASS
+python_fault_eval_sec_seed,random_seed5,c432_g32_val,0.031,PASS
+python_fault_eval_sec_seed,random_seed5,c432_g32_test,0.016,PASS
+python_fault_eval_sec_seed,random_seed5,c432_g64_train,0.078,PASS
+python_fault_eval_sec_seed,random_seed5,c432_g64_val,0.047,PASS
+python_fault_eval_sec_seed,random_seed5,c432_g64_test,0.062,PASS
+icarus_packed_sim_seq,greedy_ref,c432_g8_train,2.454,PASS
+icarus_packed_sim_seq,greedy_ref,c432_g8_val,1.296,PASS
+icarus_packed_sim_seq,greedy_ref,c432_g8_test,1.297,PASS
+icarus_packed_sim_seq,greedy_ref,c432_g16_train,3.953,PASS
+icarus_packed_sim_seq,greedy_ref,c432_g16_val,2.313,PASS
+icarus_packed_sim_seq,greedy_ref,c432_g16_test,3.344,PASS
+icarus_packed_sim_seq,greedy_ref,c432_g32_train,8.281,PASS
+icarus_packed_sim_seq,greedy_ref,c432_g32_val,4.172,PASS
+icarus_packed_sim_seq,greedy_ref,c432_g32_test,4.187,PASS
+icarus_packed_sim_seq,greedy_ref,c432_g64_train,19.75,PASS
+icarus_packed_sim_seq,greedy_ref,c432_g64_val,9.907,PASS
+icarus_packed_sim_seq,greedy_ref,c432_g64_test,10.14,PASS
+icarus_packed_sim_seq,gen_aware,c432_g8_train,2.219,PASS
+icarus_packed_sim_seq,gen_aware,c432_g8_val,1.359,PASS
+icarus_packed_sim_seq,gen_aware,c432_g8_test,1.266,PASS
+icarus_packed_sim_seq,gen_aware,c432_g16_train,3.453,PASS
+icarus_packed_sim_seq,gen_aware,c432_g16_val,1.938,PASS
+icarus_packed_sim_seq,gen_aware,c432_g16_test,1.937,PASS
+icarus_packed_sim_seq,gen_aware,c432_g32_train,7.125,PASS
+icarus_packed_sim_seq,gen_aware,c432_g32_val,3.781,PASS
+icarus_packed_sim_seq,gen_aware,c432_g32_test,3.75,PASS
+icarus_packed_sim_seq,gen_aware,c432_g64_train,19.5,PASS
+icarus_packed_sim_seq,gen_aware,c432_g64_val,9.844,PASS
+icarus_packed_sim_seq,gen_aware,c432_g64_test,10.766,PASS
+icarus_packed_sim_seq,random_seed2,c432_g8_test,3.468,PASS
+icarus_packed_sim_seq,random_seed2,c432_g16_test,2.25,PASS
+icarus_packed_sim_seq,random_seed2,c432_g32_test,5.125,PASS
+icarus_packed_sim_seq,random_seed2,c432_g64_test,11.344,PASS
+icarus_packed_sim_seq,random_seed3,c432_g8_test,1.437,PASS
+icarus_packed_sim_seq,random_seed3,c432_g16_test,3.407,FAIL_COMPILE
+icarus_packed_sim_seq,random_seed3,c432_g32_test,5.406,PASS
+icarus_packed_sim_seq,random_seed3,c432_g64_test,14.547,PASS
+icarus_packed_sim_seq,random_seed4,c432_g8_test,1.453,PASS
+icarus_packed_sim_seq,random_seed4,c432_g16_test,2.515,PASS
+icarus_packed_sim_seq,random_seed4,c432_g32_test,5.125,PASS
+icarus_packed_sim_seq,random_seed4,c432_g64_test,12.485,PASS
+icarus_packed_sim_seq,random_seed5,c432_g8_test,2.672,PASS
+icarus_packed_sim_seq,random_seed5,c432_g16_test,2.672,PASS
+icarus_packed_sim_seq,random_seed5,c432_g32_test,5.235,PASS
+icarus_packed_sim_seq,random_seed5,c432_g64_test,13.218,PASS
+yosys_formal,greedy_ref,c432_g8_open_bench,0.25,PASS_EQUIVALENT
+yosys_formal,greedy_ref,c432_g8_activated,0.265,PASS_EQUIVALENT
+yosys_formal,greedy_ref,c432_g8_single_fault_fixture,0.672,PASS_EQUIVALENT
+yosys_formal,greedy_ref,c432_g16_open_bench,0.266,PASS_EQUIVALENT
+yosys_formal,greedy_ref,c432_g16_activated,0.281,PASS_EQUIVALENT
+yosys_formal,greedy_ref,c432_g16_single_fault_fixture,1.172,PASS_EQUIVALENT
+yosys_formal,greedy_ref,c432_g32_open_bench,0.328,PASS_EQUIVALENT
+yosys_formal,greedy_ref,c432_g32_activated,0.282,PASS_EQUIVALENT
+yosys_formal,greedy_ref,c432_g32_single_fault_fixture,3.438,PASS_EQUIVALENT
+yosys_formal,greedy_ref,c432_g64_open_bench,0.375,PASS_EQUIVALENT
+yosys_formal,greedy_ref,c432_g64_activated,0.344,PASS_EQUIVALENT
+yosys_formal,greedy_ref,c432_g64_single_fault_fixture,9.203,PASS_EQUIVALENT
+yosys_formal,gen_aware,c432_g8_open_bench,0.235,PASS_EQUIVALENT
+yosys_formal,gen_aware,c432_g8_activated,0.282,PASS_EQUIVALENT
+yosys_formal,gen_aware,c432_g8_single_fault_fixture,0.562,PASS_EQUIVALENT
+yosys_formal,gen_aware,c432_g16_open_bench,0.297,PASS_EQUIVALENT
+yosys_formal,gen_aware,c432_g16_activated,0.265,PASS_EQUIVALENT
+yosys_formal,gen_aware,c432_g16_single_fault_fixture,1.157,PASS_EQUIVALENT
+yosys_formal,gen_aware,c432_g32_open_bench,0.266,PASS_EQUIVALENT
+yosys_formal,gen_aware,c432_g32_activated,0.297,PASS_EQUIVALENT
+yosys_formal,gen_aware,c432_g32_single_fault_fixture,2.844,PASS_EQUIVALENT
+yosys_formal,gen_aware,c432_g64_open_bench,0.328,PASS_EQUIVALENT
+yosys_formal,gen_aware,c432_g64_activated,0.343,PASS_EQUIVALENT
+yosys_formal,gen_aware,c432_g64_single_fault_fixture,8.75,PASS_EQUIVALENT
+yosys_synth,greedy_ref,c432_g8_top,0.422,PASS
+yosys_synth,greedy_ref,c432_g8_open,0.36,PASS
+yosys_synth,greedy_ref,c432_g8_activity_fixture,0.422,PASS
+yosys_synth,greedy_ref,c432_g16_top,0.437,PASS
+yosys_synth,greedy_ref,c432_g16_open,0.39,PASS
+yosys_synth,greedy_ref,c432_g16_activity_fixture,0.422,PASS
+yosys_synth,greedy_ref,c432_g32_top,0.453,PASS
+yosys_synth,greedy_ref,c432_g32_open,0.406,PASS
+yosys_synth,greedy_ref,c432_g32_activity_fixture,0.484,PASS
+yosys_synth,greedy_ref,c432_g64_top,0.484,PASS
+yosys_synth,greedy_ref,c432_g64_open,0.437,PASS
+yosys_synth,greedy_ref,c432_g64_activity_fixture,0.641,PASS
+yosys_synth,gen_aware,c432_g8_top,0.422,PASS
+yosys_synth,gen_aware,c432_g8_open,0.406,PASS
+yosys_synth,gen_aware,c432_g8_activity_fixture,0.406,PASS
+yosys_synth,gen_aware,c432_g16_top,0.391,PASS
+yosys_synth,gen_aware,c432_g16_open,0.406,PASS
+yosys_synth,gen_aware,c432_g16_activity_fixture,0.484,PASS
+yosys_synth,gen_aware,c432_g32_top,0.406,PASS
+yosys_synth,gen_aware,c432_g32_open,0.422,PASS
+yosys_synth,gen_aware,c432_g32_activity_fixture,0.485,PASS
+yosys_synth,gen_aware,c432_g64_top,0.454,PASS
+yosys_synth,gen_aware,c432_g64_open,0.485,PASS
+yosys_synth,gen_aware,c432_g64_activity_fixture,0.563,PASS
+freeze_check_post,all,baseline_reference_manifest_68,0.032,PASS
+
+
+################################################################################
+# SUMMARY: baseline_integrity.csv
+################################################################################
+
+Total rows: 136 | pre_execution MATCH: 68/68 | post_execution MATCH: 68/68
+
+
+################################################################################
+# FIGURES (4)
+################################################################################
+
+- results/task_m_c432_comparison/figures/c432_generalization_stability.png (90883 bytes)
+- results/task_m_c432_comparison/figures/c432_held_out_fault_response.png (238885 bytes)
+- results/task_m_c432_comparison/figures/c432_random_seed_variability.png (88628 bytes)
+- results/task_m_c432_comparison/figures/c432_yosys_resource_comparison.png (94980 bytes)

@@ -1,0 +1,30 @@
+['xsim', 'tb_c432_g8', '-tclbatch', 'waves.tcl', '-wdb', 'sample.wdb', '-testplusarg', 'vectors=C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\generated\\c432\\vectors.mem']
+executable=C:\Users\thali\Vivado\2023.2\bin\xsim.bat initialization=C:\Users\thali\Vivado\2023.2\settings64.bat cwd=C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\results\simulation\corrected-xsim\tb_c432_g8
+ECHO is off.
+ECHO is off.
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_c432_g8/xsim_script.tcl
+# xsim {tb_c432_g8} -testplusarg vectors=C:\Users\thali\OneDrive\Desktop\Hardware_Security_Trust\GateLock_Base_Paper\generated\c432\vectors.mem -wdb {sample.wdb} -autoloadwcfg -tclbatch {waves.tcl}
+Time resolution is 1 ps
+source waves.tcl
+## open_vcd sample.vcd
+## log_vcd [get_objects {/tb_c432_g8/x /tb_c432_g8/golden /tb_c432_g8/good /tb_c432_g8/bad}]
+## run 16 ns
+WARNING: File C:Users referenced from process on C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/generated/c432/g08/tb_c432_g8.sv at line 37 cannot be opened for reading. Please ensure that this file is available in the current working directory or parent directory of xsim.dir location specified via -xsimdir switch.
+Fatal: Missing or invalid vector 0
+Time: 0 ps  Iteration: 0  Process: /tb_c432_g8/Initial37_1  Scope: tb_c432_g8.Block47_3  File: C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/generated/c432/g08/tb_c432_g8.sv Line: 49
+$finish called at time : 0 fs
+## close_vcd
+## run all
+Fatal: X/Z for test 0 data xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Time: 1 ns  Iteration: 0  Process: /tb_c432_g8/tally  Scope: tb_c432_g8.tally  File: C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/generated/c432/g08/tb_c432_g8.sv Line: 21
+$finish called at time : 1 ns
+## quit
+INFO: [Common 17-206] Exiting xsim at Fri Nov 27 15:21:54 2026...

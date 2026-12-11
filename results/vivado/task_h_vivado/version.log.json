@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vivado",
+    "-version"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\vivado.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\vivado\\task_h_vivado",
+  "started_utc": "2026-11-28T18:16:35.381370+00:00",
+  "seconds": 5.078,
+  "timeout_s": 90,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "d7db7e1400e37172646c497d7e6979817805558f483234490ff1a0d8942fbce8"
+}

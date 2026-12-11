@@ -1,0 +1,2 @@
+PASS: 43 proofs, 12 scalar T1 suites, 432 packed metrics, 494 cross-checks, 27 Vivado configurations, status artifacts, source hashes and documentation links.
+Full scalar T1-T4 runs: {'PASS': 3, 'TIMEOUT': 9}

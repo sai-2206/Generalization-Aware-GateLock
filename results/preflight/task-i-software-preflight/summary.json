@@ -1,0 +1,104 @@
+{
+  "evaluation_mode": "software_only",
+  "overall_status": "PASS",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "python_executable": "S:\\HST\\gatelock_env312\\Scripts\\python.exe",
+  "packages": {
+    "python-sat": "1.9.dev25",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "tools": {
+    "vivado": {
+      "status": "SKIPPED",
+      "exit": null,
+      "banner": "",
+      "reason": "Intentionally skipped (software-only evaluation scope)"
+    },
+    "xvlog": {
+      "status": "SKIPPED",
+      "exit": null,
+      "banner": "",
+      "reason": "Intentionally skipped (software-only evaluation scope)"
+    },
+    "xelab": {
+      "status": "SKIPPED",
+      "exit": null,
+      "banner": "",
+      "reason": "Intentionally skipped (software-only evaluation scope)"
+    },
+    "xsim": {
+      "status": "SKIPPED",
+      "exit": null,
+      "banner": "",
+      "reason": "Intentionally skipped (software-only evaluation scope)"
+    },
+    "yosys": {
+      "status": "PASS",
+      "exit": 0,
+      "banner": "Yosys 0.71+140 (git sha1 0aea618d4, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)"
+    },
+    "iverilog": {
+      "status": "PASS",
+      "exit": 0,
+      "banner": "Icarus Verilog version 14.0 (devel) (s20260301-1296-ga2f4a3ac1-dirty)"
+    },
+    "vvp": {
+      "status": "PASS",
+      "exit": 0,
+      "banner": "Icarus Verilog runtime version 14.0 (devel) (s20260301-1296-ga2f4a3ac1-dirty)"
+    },
+    "formal_equal": {
+      "status": "PASS",
+      "exit": 0,
+      "pass": true
+    },
+    "formal_unequal": {
+      "status": "PASS",
+      "exit": 0,
+      "pass": true
+    },
+    "icarus_smoke": {
+      "status": "PASS",
+      "compile_exit": 0,
+      "simulation_exit": 0,
+      "pass": true
+    },
+    "xsim_smoke": {
+      "status": "SKIPPED",
+      "compile_exit": null,
+      "elaborate_exit": null,
+      "simulation_exit": null,
+      "pass": null,
+      "reason": "Intentionally skipped (software-only evaluation scope)"
+    },
+    "target_part": {
+      "status": "SKIPPED",
+      "pass": null,
+      "reason": "Intentionally skipped (software-only evaluation scope)"
+    }
+  },
+  "benchmarks": {
+    "c1908": {
+      "inputs": 33,
+      "outputs": 25,
+      "assignments": 880,
+      "eligible": 378,
+      "sha256": "f6c7486ae9a5395da829bceb13ef92c7c40648fde42ed8b0cb040944b44f3266"
+    },
+    "c432": {
+      "inputs": 36,
+      "outputs": 7,
+      "assignments": 160,
+      "eligible": 101,
+      "sha256": "4da2c4c5bdba581ca26aa235d8748359526e75802b9dc75dff902ef592aaf941"
+    },
+    "c880": {
+      "inputs": 60,
+      "outputs": 26,
+      "assignments": 383,
+      "eligible": 255,
+      "sha256": "976ed283e32eb30e634cb88cea00e91461f3629bf89f17ef2c42a2c479fdfaa1"
+    }
+  }
+}

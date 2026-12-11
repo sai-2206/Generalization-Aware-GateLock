@@ -1,0 +1,1001 @@
+================================================================================
+TASK O REVIEW BUNDLE — Final Experimental Audit, Results Consolidation & Project Closure
+================================================================================
+
+
+################################################################################
+# FILE: audit_summary.json (results/task_o_final_closure/logs/audit_summary.json)
+################################################################################
+
+{
+  "audited_utc": "2026-11-29T14:32:33.094583+00:00",
+  "audit_seconds": 0.031,
+  "baseline_freeze": "68/68",
+  "validation_checks": 9,
+  "primary_configs_complete": "36/36",
+  "total_rtl_py_match": "620/624",
+  "formal_equiv": "114/114",
+  "yosys_synth": "111/111"
+}
+
+
+################################################################################
+# FILE: TASK_O_REPORT.md (results/task_o_final_closure/TASK_O_REPORT.md)
+################################################################################
+
+# TASK O — Final Experimental Evidence Audit, Consolidation & Project Closure Report
+
+**Date:** 2026-11-29  
+**Evaluation Deadline:** December 4, 2026  
+**Project Title:** GateLock Base-Paper Reproduction & Generalization-Aware Fault-Impact-Based Gate Selection for Input-Dependent Logic Locking  
+**Workspace Mode:** Software-only (`Python 3.12.10`, `Yosys 0.71+140`, `Icarus Verilog / VVP 14.0 devel`; Vivado/XSim skipped)
+
+---
+
+## 1. Executive Summary & Readiness Assessment
+
+Task O completed the final read-only experimental evidence audit across Tasks J, L, M, and N, reconciled all numerical metrics across primary artifacts, generated 8 multi-format (`PNG 300 dpi`, `PDF`, `SVG`) publication figures, and packaged the academic closure documentation for the **December 4, 2026** research paper, presentation, and live software demonstration.
+
+### Final Audit & Verification Scorecard
+
+| Audit Dimension | Expected Scope | Verified Outcome | Artifact |
+|---|---|---|---|
+| **Baseline Reference Integrity** | `68` canonical Task J baseline files | **`68/68 MATCH`** | [baseline_reference_manifest.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_j_baseline_closure/baseline_reference_manifest.csv) |
+| **Task J $\leftrightarrow$ Task N Historical Match** | `12` (`bench, G`) historical baseline configs (`T2 VC/BC, T3 mean BC`) | **`12/12 MATCH`** (`<= 0.001 pp`) | [final_evidence_validation.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_evidence_validation.csv) |
+| **Dataset Integrity & Separation** | `c432, c880, c1908` (`10k/5k/5k` + vs historical `20k`) | **`33/33 PASS`** (`0` overlap) | [dataset_integrity.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_n_full_comparison/dataset_integrity.csv) |
+| **Held-Out Isolation & Freeze Policy** | Task M tuning (`c432_val_tuning.csv`) -> Task N transfer | **`test_set_accessed=False`** ($\lambda=5.0, \alpha=1.0$) | [task_m_frozen.json](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/config/task_m_frozen.json) |
+| **Primary Comparative Matrix** | `3` benchmarks $\times$ `3` methods $\times$ `4` $G$ | **`36/36 VERIFIED_COMPLETE`** | [full_comparison_manifest.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_n_full_comparison/full_comparison_manifest.csv) |
+| **Functional RTL & Python Cross-Check** | Sequential `--jobs 1` Icarus `T1`–`T4` vs `model_corruption.py` | **`432/432` primary; `188/192` secondary (`620/624` total)** | [final_verification_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_verification_summary.csv) |
+| **Yosys Formal Equivalence (`sat -verify`)** | `6` `orig` ref/gen + `36` $\times$ `3` locked miters | **`114/114 PASS_EQUIVALENT`** | [formal_verification_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_n_full_comparison/formal_verification_summary.csv) |
+| **Yosys Generic Synthesis (`$scopeinfo` excl.)** | `3` `_orig` + `36` $\times$ (`_top`, `_open`, `_activity_fixture`) | **`111/111 PASS`** (`raw - $scopeinfo = logic`) | [final_resource_comparison.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_resource_comparison.csv) |
+
+### Readiness Verdict for December 4, 2026
+
+| Deliverable Track | Readiness | Condition / Action Before Defense |
+|---|---|---|
+| **IEEE Research Paper** | **READY** | Cite only claims in [supported_research_claims.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/supported_research_claims.md); keep `pp` and relative `%` distinct; do not claim SAT/attack resistance from fault metrics. |
+| **Final Presentation** | **READY** | Use vector/high-DPI `fig01`–`fig08` and verified tables from [recommended_paper_figures_and_tables.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/recommended_paper_figures_and_tables.md). |
+| **Software-Only Live Demo** | **READY** | Follow [software_demonstration_guide.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/software_demonstration_guide.md) (uses sequential `--jobs 1` and pre-frozen artifacts in `< 5` min). |
+
+---
+
+## 2. Preserved Discrepancies & Unresolved Execution Failure
+
+No unsuccessful experiments or historical defects were concealed:
+1. **Unresolved Secondary Driver Failure (`c432 / random_seed3 / g16 / test`):** `iverilog -g2012` exited `3221225477` (`0xC0000005`, `0` Verilog errors) across `3/3` attempts (`4` CSV rows `T1`–`T4` recorded as `FAIL_COMPILE` / `CHECK_PARSE`). Across all three benchmarks, `23/156` sequential Icarus calls triggered `0xC0000005` retries (`21` passed after retry; `1` failed). All `620` executed RTL checks (`100%` of `vvp` runs) matched Python bit-for-bit.
+2. **Historical Baseline Audit Caveats Preserved (Task J):** Historical `TASK_H_REPORT.md` prose mismatches `24/27` designs vs verified raw `.rpt` files; `results/status.csv` is stale; `TASK_E_REPORT.md` contains a `c432` PI count typo (`27` vs `36`); `sat-01` `dips` counts termination calls (`dip_trace_len + 1`); `bf-01` omits small-cell accounting columns; `32/64/128`-bit brute-force and the 9 literature comparative attacks remain untested.
+
+---
+
+## 3. Consistent vs. Benchmark-Dependent Conclusions
+
+- **Consistent Across `c432`, `c880`, and `c1908`:** Both deterministic fault-impact selectors (`greedy_ref` and `gen_aware`) decisively outperform `random_frozen_seed1` and the `5`-seed random `[min, max]` range across all `12` `(bench, G)` pairs (`+3.87 pp` to `+64.76 pp` held-out `T2 BC%`, `+10.32%` to `+439.60%` relative), elevate output-cone dispersion $H_{\text{norm}}$ on multi-output circuits (`c880`, `c1908`), and pass `100%` activation/formal/synthesis verification (`_top` folds to `-1.46%` to `+0.98%` of `_orig`).
+- **Benchmark-Dependent:** `gen_aware` ($\lambda=5.0, \alpha=1.0$) delivers meaningful gains over `greedy_ref` on compact 7-output `c432` (`+1.81` to `+4.74 pp` at `G=8..32` and lower 5-subset dispersion across all `G`), whereas on wider `c880` (`26` POs) and `c1908` (`25` POs) natural output averaging reduces fold variance so `T2 BC%` converges within `±0.45 pp`. Meanwhile, `T4` fixed-pattern corruption reverses across circuits (`greedy_ref` higher on `c432`, `gen_aware` higher by `+7.70 pp` on `c1908` at `G=64`).
+
+---
+
+## 4. Complete Task O Package Index
+
+All 16 closure deliverables reside under [results/task_o_final_closure/](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/):
+- **Audit & Status CSVs:** [final_evidence_validation.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_evidence_validation.csv), [final_project_status.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_project_status.csv), [final_verification_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_verification_summary.csv), [final_artifact_manifest.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_artifact_manifest.csv)
+- **Consolidated Result CSVs:** [final_comparative_results.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_comparative_results.csv), [final_generalization_results.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_generalization_results.csv), [final_resource_comparison.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_resource_comparison.csv)
+- **Academic Documentation:** [baseline_vs_novelty_summary.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/baseline_vs_novelty_summary.md), [novelty_methodology_summary.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/novelty_methodology_summary.md), [final_achievements_and_limitations.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_achievements_and_limitations.md), [supported_research_claims.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/supported_research_claims.md), [software_demonstration_guide.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/software_demonstration_guide.md), [recommended_paper_figures_and_tables.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/recommended_paper_figures_and_tables.md)
+- **Figures & Review Bundle:** `fig01`–`fig08` (`PNG`, `PDF`, `SVG`) under [figures](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/figures) and [TASK_O_REVIEW_BUNDLE.txt](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/TASK_O_REVIEW_BUNDLE.txt).
+
+*Stopping here prior to IEEE manuscript or presentation authoring as requested.*
+
+
+################################################################################
+# FILE: final_evidence_validation.csv (results/task_o_final_closure/final_evidence_validation.csv)
+################################################################################
+
+check_id,category,scope,expected,observed,status,notes
+AUD-FREEZE-01,Baseline Integrity,68 canonical baseline artifacts (Task J manifest),68/68 MATCH,68/68 MATCH,PASS,SHA-256 and file sizes verified before Phase O2-O4 packaging
+AUD-BASE-01,Cross-Task Metric Reconciliation,"Task J baseline_results_summary.csv vs Task N historical_baseline (12 configs: T2 VC/BC, T3 mean BC)",12/12 exact match (within 0.001 pp rounding),12/12 match,PASS,Note: Task J T4 col averages all 4 SV T4 patterns; novelty CSVs report the seeded random T4 pattern consistently
+AUD-DATA-01,Dataset Integrity & Separation,"C432, C880, C1908 train(10k)/val(5k)/test(5k) uniqueness and zero-overlap checks",33/33 PASS + C432 split SHA match,33/33 PASS; c432_sha_match=True,PASS,Train/Val/Test mutually disjoint and disjoint from frozen generated/<bench>/vectors.mem
+AUD-METH-01,Methodology & Leakage Audit,Task M validation tuning (c432_val_tuning.csv) -> task_m_frozen.json -> Task N task_n_selections.json,test_set_accessed=False; lambda=5.0; alpha=1.0 identical across C432/C880/C1908,test_accessed=False; lam=5.0; alpha=1.0,PASS,Same ValObj formula applied across all 10 Task M grid/greedy candidates; no held-out retuning in Task N
+AUD-PRIM-01,Primary Matrix Verification,36 primary configurations (3 benchmarks x 3 methods x 4 G),36/36 VERIFIED_COMPLETE,36/36 VERIFIED_COMPLETE,PASS,"Each config has 4 Python splits, 12/12 RTL-Py match, 3/3 formal proofs, 3/3 Yosys synth runs"
+AUD-FUNC-01,Functional & RTL Cross-Check,Sequential (--jobs 1) Icarus T1-T4 vs Python model_corruption,432/432 primary PASS+MATCH; 188/192 secondary PASS+MATCH (1 unresolved driver failure preserved),432/432 primary; 188/192 secondary; total=620/624,PASS_WITH_DOCUMENTED_FAILURE,Preserved failure: c432 / random_seed3 / g16 / test (4 rows T1-T4) FAIL_COMPILE exit 3221225477 (3/3 attempts)
+AUD-FORM-01,Formal Equivalence (Yosys SAT),"6 original_reference/generated + 36x3 (open_bench, activated, single_fault_fixture)",114/114 PASS_EQUIVALENT,114/114 PASS_EQUIVALENT,PASS,sat -verify -prove mismatch 0 across all primary designs
+AUD-SYNT-01,Generic Synthesis ($scopeinfo Audit),"3 baseline_orig + 36x3 (_top, _open, _activity_fixture)",111/111 PASS and raw - scopeinfo == logic_cells,111/111 PASS; arithmetic_identity=True,PASS,"Original, activated (_top), open, and activity_fixture kept strictly separated"
+AUD-DOC-01,Historical Inconsistency Audit,"Task J flagged artifacts (TASK_H_REPORT.md 24/27 mismatch, stale results/status.csv, TASK_E_REPORT.md PI typo, sat-01 dips quirk, bf-01 C17)",All historical flaws documented without modifying historical artifacts,Preserved & superseded in Task J/O closure tables,PASS_DOCUMENTED,Vivado/XSim intentionally skipped under software-only scope; fault metrics never conflated with security proof
+
+
+################################################################################
+# FILE: final_project_status.csv (results/task_o_final_closure/final_project_status.csv)
+################################################################################
+
+phase_id,title,status,verification_metric,primary_evidence
+Tasks A-H,Base-Paper Architecture & Reproduction (Stages 1-9),COMPLETE_WITH_HISTORICAL_CAVEATS,68/68 frozen artifacts MATCH; Stages 1-8.2a/8.3 VERIFIED; Stage 9 raw Vivado verified (TASK_H_REPORT.md prose inconsistent),results/task_j_baseline_closure/TASK_J_REPORT.md
+Task I,Software-Only Environment Migration & Validation,VERIFIED_PASS,"Python 3.12.10, Yosys 0.71+140, Icarus/VVP 14.0; Vivado/XSim SKIPPED; --jobs 1 rule established",results/task_i_migration/TASK_I_REPORT.md
+Task J,Baseline Evidence Audit & Reference Freeze,VERIFIED_PASS,68/68 SHA-256 digests frozen; Yosys $scopeinfo exclusion rule defined,results/task_j_baseline_closure/baseline_reference_manifest.csv
+Task K,Novelty Preparation & Component Audit,VERIFIED_PASS,Reusable read-only APIs inventoried; c880_greedy_select.py confirmed absent (ARCHIVE ONLY),results/task_k_novelty_preparation/TASK_K_REPORT.md
+Task L,Novelty Methodology Spec & C432 Baseline Pilot,VERIFIED_PASS,11/11 C432 dataset checks; 48/48 RTL-Py match; 14/14 formal; 13/13 Yosys synth,results/task_l_novelty_pilot/TASK_L_REPORT.md
+Task M,C432 Comparative Implementation & Evaluation,COMPLETE_WITH_1_SEC_FAIL,"Tuning (val only, 51.7s): lam=5.0, alpha=1.0; 144/144 primary RTL-Py; 38/38 formal; 37/37 synth; c432 seed3 g16 test FAIL_COMPILE",results/task_m_c432_comparison/TASK_M_REPORT.md
+Task N,"Full 3-Benchmark Evaluation (C432, C880, C1908)",COMPLETE_WITH_1_PRESERVED_FAIL,36/36 primary configs complete; 33/33 dataset; 620/624 RTL-Py (432/432 primary); 114/114 formal; 111/111 synth,results/task_n_full_comparison/TASK_N_REPORT.md
+Task O,"Final Evidence Audit, Figures & Closure Package",VERIFIED_COMPLETE,All 16 closure deliverables + 8 PNG/PDF/SVG figures generated; 68/68 baseline artifacts intact,results/task_o_final_closure/TASK_O_REPORT.md
+
+
+################################################################################
+# FILE: final_verification_summary.csv (results/task_o_final_closure/final_verification_summary.csv)
+################################################################################
+
+benchmark,dataset_checks,primary_rtl_py_match,secondary_rtl_py_match,total_rtl_py_match,iverilog_retried_runs,iverilog_unresolved_failures,formal_equiv_pass,yosys_synth_pass,logged_step_seconds_sum,overall_benchmark_status
+c432,11/11,144/144,60/64,204/208,8,1,38/38,37/37,279.35,COMPLETE_ALL_PRIMARY
+c880,11/11,144/144,64/64,208/208,9,0,38/38,37/37,542.17,COMPLETE_ALL_PRIMARY
+c1908,11/11,144/144,64/64,208/208,6,0,38/38,37/37,715.53,COMPLETE_ALL_PRIMARY
+ALL_TOTAL,33/33,432/432,188/192,620/624,23,1,114/114,111/111,1537.05,36/36_PRIMARY_VERIFIED; 1_SEC_FAIL
+
+
+################################################################################
+# FILE: baseline_vs_novelty_summary.md (results/task_o_final_closure/baseline_vs_novelty_summary.md)
+################################################################################
+
+# Base-Paper Baseline vs. Comparative Methodologies Summary
+
+**Project:** GateLock Base-Paper Reproduction & Generalization-Aware Gate Selection Novelty Study  
+**Scope:** Software-only comparative synthesis across `c432`, `c880`, and `c1908` ($G \in \{8, 16, 32, 64\}$)
+
+---
+
+## 1. Side-by-Side Methodology Comparison
+
+| Dimension | Base-Paper Reproduction (`random_frozen_seed1`) | Greedy Reference (`greedy_ref`) | Proposed Generalization-Aware (`gen_aware`) |
+|---|---|---|---|
+| **Origin & Status** | Canonical Task A–J baseline (`seed=1`, frozen) | New clean `novelty_v1` implementation (distinct from unavailable archived `c880_greedy_select.py`) | New `novelty_v1` methodology tuned strictly on C432 `val` & frozen across `c432, c880, c1908` |
+| **Eligible Gate Pool** | 2-input `{AND, NAND, OR, NOR, XOR, XNOR}` via `bench.candidates()` | Identical (`c432`: `101`, `c880`: `255`, `c1908`: `378`) | Identical |
+| **Locking Hardware Architecture** | `locked_<kind>.sv` + `gl_key2.sv` (4-bit LUT per locked gate, $2G$ external keys, $4G$ memory bits) | Identical | Identical |
+| **Nested Prefix Property** | Nested shuffle (`S_8 ⊂ S_16 ⊂ S_32 ⊂ S_64`) | Inherently nested incremental selection (`t=1..64`) | Inherently nested incremental selection (`t=1..64`) |
+| **Data Usage Policy** | Input-independent PRNG (`gatelock:select:<bench>:1`) | `train_vectors.mem` (`10,000` vectors) only | `train` (`10,000` as `5 × 2,000` folds); C432 `val` (`5,000`) used once to freeze $(\lambda, \alpha) = (5.0, 1.0)$; `test` held out |
+| **Selection Criterion** | Uniform random permutation | $\max_g \text{T2 BC}\%(S_{t-1} \cup \{g\}, D_{\text{train}})$ | $\max_g [\mu_{\text{BC}} - \lambda \sigma_{\text{BC}} + \alpha H_{\text{norm}}(\text{PO})]$ |
+| **Deterministic Tie-Breaking** | Deterministic PRNG seed | Lowest canonical `source_gate_index` ($\epsilon = 10^{-12}$) | Lowest canonical `source_gate_index` ($\epsilon = 10^{-12}$) |
+
+---
+
+## 2. Quantitative Summary on Held-Out Test ($N = 5,000$ Vectors)
+
+Exact percentage-point (`pp`) differences are reported separately from relative percentage (`%`) differences in [final_comparative_results.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_comparative_results.csv).
+
+### 2.1 T2 All-Bad Bit Corruption (`T2 BC%`) vs. Frozen Random (`seed = 1`)
+
+| Benchmark | $G$ | `random_seed1` | `greedy_ref` (`pp diff` / `rel %`) | `gen_aware` (`pp diff` / `rel %`) | `gen_aware` vs `greedy_ref` (`pp` / `rel %`) |
+|---|---:|---:|---|---|---|
+| `c432` | `8` | `26.5143%` | `40.3686%` (`+13.8543 pp` / `+52.25%`) | `42.1829%` (`+15.6686 pp` / `+59.09%`) | `+1.8143 pp` / `+4.49%` |
+| `c432` | `16` | `29.6400%` | `40.7629%` (`+11.1229 pp` / `+37.53%`) | `45.5029%` (`+15.8629 pp` / `+53.52%`) | `+4.7400 pp` / `+11.63%` |
+| `c432` | `32` | `36.6743%` | `40.7771%` (`+4.1028 pp` / `+11.19%`) | `45.2200%` (`+8.5457 pp` / `+23.30%`) | `+4.4429 pp` / `+10.90%` |
+| `c432` | `64` | `37.5000%` | `42.0057%` (`+4.5057 pp` / `+12.02%`) | `41.3714%` (`+3.8714 pp` / `+10.32%`) | `-0.6343 pp` / `-1.51%` |
+| `c880` | `8` | `12.0262%` | `33.4431%` (`+21.4169 pp` / `+178.09%`) | `33.4431%` (`+21.4169 pp` / `+178.09%`) | `0.0000 pp` / `0.00%` |
+| `c880` | `16` | `8.9077%` | `48.0662%` (`+39.1585 pp` / `+439.60%`) | `47.9115%` (`+39.0038 pp` / `+437.87%`) | `-0.1547 pp` / `-0.32%` |
+| `c880` | `32` | `15.3223%` | `53.7669%` (`+38.4446 pp` / `+250.91%`) | `53.6992%` (`+38.3769 pp` / `+250.46%`) | `-0.0677 pp` / `-0.13%` |
+| `c880` | `64` | `28.5954%` | `54.5492%` (`+25.9538 pp` / `+90.76%`) | `54.9954%` (`+26.4000 pp` / `+92.32%`) | `+0.4462 pp` / `+0.82%` |
+| `c1908` | `8` | `20.8984%` | `36.1352%` (`+15.2368 pp` / `+72.91%`) | `36.1064%` (`+15.2080 pp` / `+72.77%`) | `-0.0288 pp` / `-0.08%` |
+| `c1908` | `16` | `23.0920%` | `68.0248%` (`+44.9328 pp` / `+194.58%`) | `68.0272%` (`+44.9352 pp` / `+194.59%`) | `+0.0024 pp` / `0.00%` |
+| `c1908` | `32` | `30.9496%` | `95.7144%` (`+64.7648 pp` / `+209.26%`) | `95.6800%` (`+64.7304 pp` / `+209.15%`) | `-0.0344 pp` / `-0.04%` |
+| `c1908` | `64` | `38.2768%` | `95.5544%` (`+57.2776 pp` / `+149.64%`) | `95.5904%` (`+57.3136 pp` / `+149.73%`) | `+0.0360 pp` / `+0.04%` |
+
+### 2.2 Resource & Secondary Metric Comparison (`T3`, `T4`, Subset Std, Yosys)
+- **Resource Overhead (`_open` vs `_orig`, `$scopeinfo` excluded):** `gen_aware` uses `156–295` logic cells (`+27.87%` to `+141.80%`) on `c432`, `270–419` (`+5.06%` to `+63.04%`) on `c880`, and `224–347` (`+9.27%` to `+69.27%`) on `c1908` — closely aligned with `greedy_ref` and `random_frozen_seed1` (and lower than `random_frozen_seed1`'s `+82.93%` at `c1908 G=64`).
+- **T4 Fixed Pattern Trade-Off:** On `c432`, `greedy_ref` outperforms `gen_aware` across all $G$ (`+1.77` to `+15.36 pp`), whereas on `c1908`, `gen_aware` outperforms `greedy_ref` across all $G$ (`+1.10` to `+7.70 pp`), highlighting benchmark-dependent sensitivity to fixed partial keys.
+- **Generalization Stability:** On `c432`, `gen_aware` lowers held-out 5-subset `T2 BC%` std across all $G$ (`0.2283–0.5460 pp` vs `greedy_ref` `0.4963–0.6456 pp`). On `c880` and `c1908`, natural multi-output averaging already keeps `|train - test|` tiny (`<= 0.23 pp`) across all methods.
+
+
+################################################################################
+# FILE: novelty_methodology_summary.md (results/task_o_final_closure/novelty_methodology_summary.md)
+################################################################################
+
+# Project Architecture, Workflow, and Novelty Methodology Summary
+
+**Study Title:** Generalization-Aware Fault-Impact-Based Gate Selection for Input-Dependent Logic Locking  
+**Workspace:** `S:\HST\GateLock_Antigravity\GateLock_Base_Paper` (`novelty_v1/` isolated from canonical frozen baseline)
+
+---
+
+## 1. Overall System Architecture & Two-Layer Separation
+
+1. **Frozen Canonical GateLock Baseline (`benchmarks/`, `rtl/`, `scripts/`, `generated/`, `manifests/`, `security/`):**
+   - Implements ISCAS-85 netlist parsing (`scripts/bench.py`), six universal 2-input locked gates (`rtl/gates/locked_{and,nand,or,nor,xor,xnor}.sv`), 2-row input-addressed LUT key memory (`rtl/memory/gl_key2.sv`, correct programming `INIT = 4'b1100`), bit-parallel Python fault evaluator (`scripts/model_corruption.py`), packed RTL testbench (`scripts/sim_packed.py`), and `68` SHA-256-frozen reference artifacts tracked in [baseline_reference_manifest.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_j_baseline_closure/baseline_reference_manifest.csv).
+2. **Isolated Novelty Evaluation Layer (`novelty_v1/`):**
+   - Imports frozen helpers **read-only** via `novelty_v1/pipeline/eval_common.py` and `novelty_v1/pipeline/generate_variants.py`.
+   - Enforces automated pre/post baseline freeze verification via [check_baseline_freeze.py](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/novelty_v1/pipeline/check_baseline_freeze.py).
+   - Stores disjoint datasets under `novelty_v1/datasets/<bench>/`, selectors under `novelty_v1/selectors/`, generated RTL/BENCH under `novelty_v1/generated/`, and immutable stage results under `results/task_{l,m,n,o}_*/`.
+
+---
+
+## 2. End-to-End Experimental Workflow
+
+```text
+benchmarks/original/{c432,c880,c1908}.bench
+   │
+   ├─► dataset_gen.py ──► train (10,000) | val (5,000) | test (5,000)  [verified disjoint + disjoint from historical 20k]
+   │
+   ├─► selectors.py (train only)
+   │      ├── Method 1: random_frozen_seed1 (+ secondary seeds 2..5)
+   │      ├── Method 2: greedy_ref (incremental T2 BC%, tie-break source_gate_index)
+   │      └── Method 3: gen_aware (5-fold variance + PO-entropy regularized T2 BC%)
+   │
+   ├─► tune_c432_val.py (train + val ONLY, test locked) ──► freezes (lambda=5.0, alpha=1.0) in task_m_frozen.json
+   │
+   ├─► generate_variants.py ──► novelty_v1/generated/{method}/{bench}/g{08,16,32,64}/ (_open, _top, _activity_fixture, _locked.bench)
+   │
+   └─► Evaluation & Verification Suite:
+          ├── Python bit-parallel T1-T4, PO dispersion, 5-subset std, generalization gaps
+          ├── Sequential Icarus Verilog (--jobs 1, max 3 retries on 0xC0000005) cross-checked against Python
+          ├── Yosys SAT formal equivalence (open_bench, activated, single_fault_fixture)
+          └── Yosys generic synthesis (synth -top <top>; stat; $scopeinfo excluded)
+```
+
+---
+
+## 3. Technical Specification of the Proposed Novelty
+
+Conventional greedy gate selection maximizes empirical fault impact on a fixed training corpus $D_{\text{train}}$ without accounting for sub-sample variance or output-cone concentration. Given a netlist with $n_{\text{po}}$ primary outputs and $K = 5$ contiguous disjoint subsets $\{D_{\text{train}}^{(1)}, \dots, D_{\text{train}}^{(5)}\}$ of the `10,000`-vector training split (`2,000` vectors each), `select_generalization_aware` constructs a nested subset hierarchy $S_8 \subset S_{16} \subset S_{32} \subset S_{64}$ by greedily adding at step $t \in \{1,\dots,64\}$ the candidate gate $g \in \text{pool} \setminus S_{t-1}$ maximizing:
+
+$$J_{\lambda, \alpha}(S') = \mu_{\text{BC}}(S') - \lambda \, \sigma_{\text{BC}}(S') + \alpha \, H_{\text{norm}}(S')$$
+
+where for all-bad key injection ($K_{\text{bad}} = \{4\text{'b}0011\}^t$):
+- $\mu_{\text{BC}}(S') = \frac{1}{5} \sum_{k=1}^{5} \text{BC}\%(S', D_{\text{train}}^{(k)})$ equals full-training T2 bit corruption,
+- $\sigma_{\text{BC}}(S') = \sqrt{\frac{1}{5} \sum_{k=1}^{5} (\text{BC}_k - \mu_{\text{BC}})^2}$ penalizes across-fold corruption sensitivity, and
+- $H_{\text{norm}}(S') = -\sum_{j=1}^{n_{\text{po}}} \frac{p_j \ln p_j}{\ln n_{\text{po}}} \in [0, 1]$ (with $p_j$ = fraction of corrupted output bits on primary output $j$, summing fold counts without extra pass overhead) encourages multi-output dispersion.
+
+Ties within $\epsilon = 10^{-12}$ break deterministically by lowest `source_gate_index`. Hyperparameters $(\lambda^*, \alpha^*) = (5.0, 1.0)$ were selected over $\lambda \in \{0.5, 2.0, 5.0\} \times \alpha \in \{1.0, 5.0, 10.0\}$ using only `c432` `train` + `val` via:
+$$\text{ValObj} = \frac{1}{4}\sum_{G \in \{8,16,32,64\}} \Big[\text{BC}_{\text{val}}(G) - |\text{BC}_{\text{train}}(G) - \text{BC}_{\text{val}}(G)| + 5.0 \, H_{\text{norm,val}}(G)\Big]$$
+and transferred frozen to `c880` and `c1908` prior to any held-out `test` evaluation.
+
+
+################################################################################
+# FILE: final_achievements_and_limitations.md (results/task_o_final_closure/final_achievements_and_limitations.md)
+################################################################################
+
+# Final Verified Achievements and Methodological Limitations
+
+**Date:** 2026-11-29  
+**Audit Coverage:** Base-Paper Reproduction (Tasks A–J), Environment Migration (Task I), Novelty Study (Tasks K–O)
+
+---
+
+## 1. Consolidated Verified Achievements
+
+1. **Software-Only Environment & Toolchain Integrity (Tasks I & O):**
+   - Verified `Python 3.12.10` (`python-sat`, `matplotlib`, `numpy`), `Yosys 0.71+140`, and `Icarus Verilog / VVP 14.0 devel` initialized deterministically via [setup_environment.bat](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/setup_environment.bat).
+   - Preserved all `68/68` canonical baseline SHA-256 digests unchanged across Tasks J, K, L, M, N, and O ([final_evidence_validation.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_evidence_validation.csv)).
+2. **Base-Paper Reproduction Reconciled Across All Benchmarks (Task J):**
+   - Confirmed exact `12/12` agreement (`T2 VC%`, `T2 BC%`, `T3 mean BC%`) between Task J's historical `baseline_results_summary.csv` and Task N's fresh `historical_baseline` (`20,000` vectors) re-evaluation (`AUD-BASE-01`).
+   - Verified baseline Stage 1–8.2a functional, formal (`43/43`), `sat-01` fixed-key (`12/12 UNSAT_FIXED_KEY`), `bf-01` $G=8$ (`65,536/65,536` keys rejected), and `theory-02` calculations with full provenance.
+3. **Clean Train / Validation / Held-Out Test Infrastructure (`33/33 PASS`):**
+   - Generated disjoint `10,000` train / `5,000` val / `5,000` test datasets for `c432`, `c880`, and `c1908` with `0` collisions, `0` inter-split overlap, and `0` overlap against frozen `generated/<bench>/vectors.mem`.
+   - Enforced zero held-out test leakage during `gen_aware` parameter tuning (`task_m_frozen.json`, `test_set_accessed = false`).
+4. **Full 36-Configuration Comparative Matrix Verified Complete (`36/36`):**
+   - **`432/432`** primary sequential Icarus RTL functional checks (`T1`–`T4` across `train, val, test`) passed and matched Python `model_corruption.py` bit-for-bit (`0` activation mismatches in `T1`).
+   - **`114/114`** Yosys SAT formal equivalence checks (`original_reference`, `original_generated`, `open_bench`, `activated`, `single_fault_fixture`) passed `PASS_EQUIVALENT`.
+   - **`111/111`** generic Yosys synthesis runs passed with `$scopeinfo` metadata separated (`raw_total_cells - scopeinfo_cells == logic_cells` verified across all `111` rows) and architectural views (`_orig`, `_top`, `_open`, `_activity_fixture`) kept strictly distinct.
+   - **`188/192`** secondary random seed (`2..5`) held-out `test` RTL-to-Python cross-checks passed (`64/64` on `c880`, `64/64` on `c1908`, `60/64` on `c432`).
+5. **Substantive Empirical Findings:**
+   - Demonstrated consistent, multi-benchmark superiority of deterministic fault-impact selection over `random_frozen_seed1` and the 5-seed random envelope (`T2 BC%` reaching `45.50%` on `c432`, `55.00%` on `c880`, and `95.71%` on `c1908`).
+   - Revealed clear, honest cross-benchmark behavior differences: `gen_aware` escapes greedy's plateau on `c432` ($+4.74$ pp at `G=16`, $+4.44$ pp at `G=32$) and lowers held-out subset variance, whereas on wider `c880` (`26` POs) and `c1908` (`25` POs) both methods converge closely in `T2 BC%` while inverting their `T4` fixed-pattern ranking (`greedy_ref` higher on `c432`, `gen_aware` higher by $+7.70$ pp on `c1908` at `G=64`).
+
+---
+
+## 2. Consolidated Limitations and Unresolved Issues
+
+1. **Unresolved Secondary Simulation Driver Failure (`c432 / random_seed3 / g16 / test`):**
+   - `iverilog -g2012` crashed on Windows driver exit (`exit = 3221225477` / `0xC0000005`, `0` syntax diagnostics) across `3/3` retries (`4` CSV rows `T1`–`T4` marked `FAIL_COMPILE` / `CHECK_PARSE`). Across Tasks L–N, `23` of `156` sequential Icarus invocations needed bounded retries (`21` passed after retry on `c432/c880/c1908`; `1` remained unresolved). All `620` completed RTL runs (`100%` of `vvp` runs) matched Python exactly.
+2. **Sample Sizes and Descriptive Statistics Only:**
+   - Results reflect fixed `10k/5k/5k` Monte Carlo samples (`N = 5,000` test yields $\sim \pm 1.39\%$ worst-case binomial 95% CI) and `5` random seeds (`1..5`); descriptive `mean ± std` and `pp` differences are reported without formal hypothesis-testing p-values.
+3. **Zero-Shot Parameter Transfer ($\lambda = 5.0, \alpha = 1.0$):**
+   - Hyperparameters tuned on 7-output `c432` were frozen unchanged for `c880` (`26` POs) and `c1908` (`25` POs). Because larger output counts lower 5-fold $\sigma_{\text{BC}}$ naturally, $\lambda = 5.0$ had much weaker differentiation on `c880`/`c1908` than on `c432`.
+4. **Absence of Comparative Novelty Security Experiments & Unarchived Legacy Greedy Script:**
+   - No SAT, App-SAT, Double-DIP, removal, or brute-force security experiments were executed on `greedy_ref` or `gen_aware`; fault-response metrics alone do not prove attack resistance.
+   - `greedy_ref` is a clean reference implementation distinct from the unavailable archived `c880_greedy_select.py`.
+5. **Software-Only Generic Yosys Synthesis vs. Physical FPGA:**
+   - Generic `synth -top` cell counts (`$scopeinfo` excluded) capture technology-independent Boolean complexity, not Artix-7 LUT packing, critical-path routing delay, or dynamic power (`TASK_H_REPORT.md` historical prose mismatch remains flagged `INCONSISTENT` vs verified Task H raw `.rpt` files).
+6. **Baseline Historical Audit Caveats Preserved From Task J:**
+   - `sat-01` proves fixed-key UNSAT only (plus `dips = dip_trace + 1`); `bf-01` leaves small-cell CSV accounting columns blank and covers `c17` via unit tests; 9 literature attacks in `docs/attack_analysis.md` and `32/64/128`-bit brute-force remain untested.
+
+
+################################################################################
+# FILE: supported_research_claims.md (results/task_o_final_closure/supported_research_claims.md)
+################################################################################
+
+# Supported Research Claims vs. Disallowed Claims
+
+**Purpose:** Explicit epistemic boundary guide for the final IEEE paper, presentation slides, and oral defense.
+
+---
+
+## 1. Claims Supported by Experimental Evidence
+
+| Claim ID | Supported Academic Statement | Primary Supporting Evidence |
+|---|---|---|
+| **SC-01** | Both implemented deterministic fault-impact selectors (`greedy_ref` and `gen_aware`) achieve higher held-out `T2` bit corruption than `random_frozen_seed1` and the `5`-seed random `[min, max]` range across all `12` `(benchmark, G)` pairs (`c432, c880, c1908` $\times$ `G=8,16,32,64`). | [final_comparative_results.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_comparative_results.csv), [fig01_t2_bit_corruption.png](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/figures/fig01_t2_bit_corruption.png), [fig06_random_seed_variability.png](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/figures/fig06_random_seed_variability.png) |
+| **SC-02** | On `c432`, incorporating 5-fold variance and PO-entropy regularization (`gen_aware`, $\lambda=5.0, \alpha=1.0$, tuned on `val` only) escapes greedy's `G=8..32` plateau, raising held-out `T2 BC%` by `+1.81 pp` (`G=8`), `+4.74 pp` (`G=16`), and `+4.44 pp` (`G=32`), and lowering held-out 5-subset `T2 BC%` standard deviation across all `G` (`0.2283–0.5460 pp` vs `greedy_ref` `0.4963–0.6456 pp`). | [final_comparative_results.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_comparative_results.csv), [final_generalization_results.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_generalization_results.csv) |
+| **SC-03** | Zero-shot transfer of C432-tuned $(\lambda=5.0, \alpha=1.0)$ to `c880` and `c1908` yields nearly identical `T2 BC%` to `greedy_ref` (`±0.45 pp` on `c880`, `±0.04 pp` on `c1908`) while reaching `+7.70 pp` higher `T4` fixed-pattern `BC%` at `c1908 G=64` (`52.82%` vs `45.12%`). | [final_comparative_results.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_comparative_results.csv), [fig05_t3_t4_comparison.png](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/figures/fig05_t3_t4_comparison.png) |
+| **SC-04** | Every one of the `36` primary configurations (`c432, c880, c1908` $\times$ `3` methods $\times$ `4` `G`) preserves exact golden functionality (`T1 = 0` mismatches across `20,000` new vectors per benchmark), achieves `432/432` Python-to-RTL match under sequential Icarus simulation, and passes `108/108` locked Yosys SAT equivalence proofs (`114/114` including `orig`). | [final_verification_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_verification_summary.csv), [full_comparison_manifest.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_n_full_comparison/full_comparison_manifest.csv) |
+| **SC-05** | Separating `_top`, `_open`, and `_activity_fixture` in generic Yosys synthesis (`$scopeinfo` excluded) shows activated `_top` folds to `-1.46%` to `+0.98%` of `_orig` cells, while unlocked `_open` relative overhead amortizes with circuit complexity (`+141.80%` on `c432` vs `+63.04%` on `c880` and `+69.27%` on `c1908` for `gen_aware` at `G=64`). | [final_resource_comparison.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_resource_comparison.csv), [fig07_yosys_logic_cells.png](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/figures/fig07_yosys_logic_cells.png), [fig08_yosys_resource_overhead.png](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/figures/fig08_yosys_resource_overhead.png) |
+
+---
+
+## 2. Claims That MUST NOT Be Made
+
+| Disallowed Claim | Why Prohibited by Verified Evidence |
+|---|---|
+| *"Generalization-aware selection improves cryptographic security or resists SAT / App-SAT / Double-DIP / ML attacks."* | Fault-response metrics (`VC%`, `BC%`, `T3`, `T4`, generalization gap) measure functional corruption under fixed/inverted key patterns only; no key-recovery attacks were executed on `greedy_ref` or `gen_aware`, and baseline `sat-01` only tested fixed-key UNSAT on `open` BENCH. |
+| *"Generalization-aware selection universally outperforms greedy selection across all benchmarks and test modes."* | `greedy_ref` slightly beat `gen_aware` at `c432 G=64` (`T2 BC%`: `42.01%` vs `41.37%`) and beat `gen_aware` across all `G` on `c432` `T4 BC%` and `G=8..32` `T3 mean BC%`; on `c880` and `c1908`, `T2 BC%` differences are `< 0.5 pp`. |
+| *"The improvement is statistically significant at $p < 0.05$."* | Only descriptive metrics over finite `10k/5k/5k` PRNG splits and `5` random seeds (`1..5`) were computed; no statistical hypothesis tests were run. |
+| *"Greedy reference reproduces the paper's legacy `c880_greedy_select.py` exactly."* | `c880_greedy_select.py` is absent (`ARCHIVE ONLY` in active workspace); `greedy_ref` is an independently implemented incremental `T2 BC%` reference baseline. |
+| *"Yosys logic-cell counts represent physical FPGA LUT utilization, timing closure, or power."* | Generic `synth -top` produces technology-independent Boolean cell counts (`$scopeinfo` excluded), distinct from Artix-7 Vivado P&R LUTs, critical-path delay, and power. |
+| *"All 156 Icarus simulations passed 100%."* | `155/156` simulations (`620/624` rows) passed cleanly (`432/432` primary, `188/192` secondary); `c432 / random_seed3 / g16 / test` failed compile due to transient Windows `iverilog` exit `3221225477` (`3/3` retries) and is classified Python-only. |
+
+
+################################################################################
+# FILE: software_demonstration_guide.md (results/task_o_final_closure/software_demonstration_guide.md)
+################################################################################
+
+# Live Software Demonstration Guide (December 4, 2026 Evaluation)
+
+**Evaluation Mode:** Strictly software-only (`Python 3.12.10`, `Yosys 0.71+140`, `Icarus Verilog / VVP 14.0 devel`).  
+**Estimated Live Demo Duration:** ~3–5 minutes (reusing pre-generated frozen artifacts and running read-only / non-destructive verification checks).
+
+---
+
+## 1. Environment Initialization (Run Once in CMD)
+
+Open `cmd.exe` in the repository root and initialize the toolchain (Python `3.12.10` stays first on `PATH`):
+
+```bat
+cd /d S:\HST\GateLock_Antigravity\GateLock_Base_Paper
+call setup_environment.bat
+```
+
+*(Note: A non-fatal `Permission denied` stderr message on `gdk-pixbuf` `loaders.cache` inside sandboxed runs does not affect Python, Yosys, Icarus, or VVP exit codes.)*
+
+---
+
+## 2. Step-by-Step Live Demonstration Sequence
+
+### Step 1 — Verify Toolchain & Frozen Baseline Integrity (`~2 seconds`)
+Show that all `68` canonical base-paper artifacts remain bit-for-bit intact and preflight software checks pass (Vivado/XSim intentionally `SKIPPED`):
+
+```bat
+python novelty_v1/pipeline/check_baseline_freeze.py --phase live_demo
+python scripts/preflight.py --run-id demo-preflight-check
+```
+Expected result: `[live_demo] verified=68 matched=68 mismatched=0` and `preflight` exits `0` (`Yosys`, `Icarus`, `VVP`, `PySAT`, formal controls `PASS`; `vivado`/`xsim` `SKIPPED`).
+
+### Step 2 — Verify Disjoint Dataset Integrity Across C432, C880, and C1908 (`~3 seconds`)
+Demonstrate strict data separation (`10,000` train / `5,000` val / `5,000` test, `0` inter-split overlap, `0` overlap with historical `vectors.mem`):
+
+```bat
+python novelty_v1/pipeline/dataset_gen.py --benchmark c432 --verify-only
+python novelty_v1/pipeline/dataset_gen.py --benchmark c880 --verify-only
+python novelty_v1/pipeline/dataset_gen.py --benchmark c1908 --verify-only
+```
+Expected result: `[c432] checks_passed=True (11/11)`, `[c880] checks_passed=True (11/11)`, `[c1908] checks_passed=True (11/11)`.
+
+### Step 3 — Verify Cross-Task Evidence Consistency Read-Only (`~1 second`)
+Run the automated Task O audit script to verify `AUD-FREEZE-01`..`AUD-DOC-01` across Tasks J, L, M, and N:
+
+```bat
+python novelty_v1/pipeline/audit_task_o.py
+```
+Expected result: JSON summary showing `"baseline_freeze": "68/68"`, `"primary_configs_complete": "36/36"`, `"total_rtl_py_match": "620/624"`, `"formal_equiv": "114/114"`, `"yosys_synth": "111/111"`.
+
+### Step 4 — Live Hardware Equivalence, RTL Simulation & Yosys Synthesis Check (`~4 seconds`)
+Demonstrate live RTL simulation and Yosys synthesis on an isolated configuration (`c432_g8` `gen_aware` held-out `test` split and `c432_orig` vs `c432_g8_open` Yosys synth into a temporary folder without touching `results/task_o_final_closure/`):
+
+```bat
+yosys -s results\novelty_v1\c432_task_m\formal\gen_aware\c432_g8_activated\prove.ys
+cmd /d /c "pushd results\novelty_v1\c432_task_m\sim\gen_aware\g08\test && vvp sim.vvp && popd"
+yosys -s results\novelty_v1\c432_task_m\yosys_synth\gen_aware\c432_g8_open\synth.ys
+```
+*Wait:* run `yosys -s` inside its working directory via `pushd`:
+```bat
+cmd /d /c "pushd results\novelty_v1\c432_task_m\formal\gen_aware\c432_g8_activated && yosys -s prove.ys && popd"
+```
+Expected outputs:
+- Formal: `SAT proof finished - no model found: SUCCESS!`
+- Packed Icarus (`vvp`): `METRIC,T1,good,0,0,5000,35000`, `METRIC,T2,all_bad,5000,14764,5000,35000`, `PASS c432_g8_top`
+- Yosys Synth: `c432_g8_open` prints `164 cells` (`8` `$scopeinfo` excluded $\implies$ `156` net logic cells vs `122` in `c432_orig`).
+
+### Step 5 — Walk Through Comparative Tables & Publication Figures
+Present:
+- [TASK_O_REPORT.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/TASK_O_REPORT.md)
+- [final_comparative_results.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_comparative_results.csv)
+- Figures `fig01`–`fig08` under [results/task_o_final_closure/figures](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/figures)
+
+
+################################################################################
+# FILE: recommended_paper_figures_and_tables.md (results/task_o_final_closure/recommended_paper_figures_and_tables.md)
+################################################################################
+
+# Recommended Tables and Figures for the IEEE Research Paper
+
+All artifacts below reside under [results/task_o_final_closure/](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/) and are backed directly by audited CSVs. Every figure is available in `300 dpi` PNG, vector PDF, and vector SVG.
+
+---
+
+## 1. Recommended Paper Tables
+
+| Paper Table | Title / Content | Source File(s) | Target Paper Section |
+|---|---|---|---|
+| **Table I** | Benchmark Specifications (`c432`, `c880`, `c1908` PIs, POs, total gates, eligible gate counts, `10k/5k/5k` split provenance & disjointness verification) | [dataset_integrity.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_n_full_comparison/dataset_integrity.csv), [manifests/benchmarks.json](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/manifests/benchmarks.json) | Experimental Setup |
+| **Table II** | Methodological Comparison: Base Random (`seed=1`) vs. Greedy Reference (`T2 BC`) vs. Generalization-Aware ($\lambda=5.0, \alpha=1.0, K=5$) | [baseline_vs_novelty_summary.md](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/baseline_vs_novelty_summary.md) | Proposed Methodology |
+| **Table III** | Held-Out Test Fault-Response Results Across All 36 Primary Configurations (`T1`, `T2 VC/BC`, `H_norm`, `T3 Mean/Min BC`, `T4 BC`, plus explicit `pp` and relative `%` deltas) | [final_comparative_results.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_comparative_results.csv) | Comparative Results |
+| **Table IV** | Generalization Gaps (`train-test`, `val-test`) and Held-Out 5-Subset Standard Deviations Across `G = 8..64` | [final_generalization_results.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_generalization_results.csv) | Generalization Analysis |
+| **Table V** | Secondary Random-Seed Variability (`seeds 1..5` mean $\pm$ std and `[min, max]`) vs. Deterministic Selectors | [random_seed_variability.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_n_full_comparison/random_seed_variability.csv) | Robustness Analysis |
+| **Table VI** | Generic Yosys Synthesis Logic-Cell Counts and Overheads (`_orig`, `_top`, `_open`, `_activity_fixture` separated; `$scopeinfo` excluded) | [final_resource_comparison.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_resource_comparison.csv) | Hardware Resource Overhead |
+| **Table VII** | End-to-End Verification Summary (`33/33` dataset, `620/624` RTL-Py match preserving `c432/seed3/g16`, `114/114` formal, `111/111` synth, `68/68` freeze) | [final_verification_summary.csv](file:///S:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/task_o_final_closure/final_verification_summary.csv) | Verification & Reproducibility |
+
+---
+
+## 2. Recommended Publication Figures (All Generated in PNG, PDF, SVG)
+
+| Paper Fig | Caption / Role | File Stem (under `results/task_o_final_closure/figures/`) |
+|---|---|---|
+| **Fig. 1** | Held-out test `T2` bit corruption (`BC%`) comparison across `c432`, `c880`, and `c1908` with 5-seed random envelope | `fig01_t2_bit_corruption.{png,pdf,svg}` |
+| **Fig. 2** | Held-out test `T2` vector corruption (`VC%`) comparison across `c432`, `c880`, and `c1908` | `fig02_t2_vector_corruption.{png,pdf,svg}` |
+| **Fig. 3** | Held-out 5-subset variability (`std dev` across `5 × 1,000`-vector disjoint test subsets) | `fig03_held_out_subset_variability.{png,pdf,svg}` |
+| **Fig. 4** | Train-to-held-out-test absolute generalization gap (`|Train - Test|` in percentage points) | `fig04_generalization_gap.{png,pdf,svg}` |
+| **Fig. 5** | Single-fault (`T3 mean BC%`) and fixed random wrong-key (`T4 BC%`) comparative trade-offs | `fig05_t3_t4_comparison.{png,pdf,svg}` |
+| **Fig. 6** | Random-seed (`1..5`) mean $\pm$ std & scatter vs. deterministic `greedy_ref` and `gen_aware` selectors | `fig06_random_seed_variability.{png,pdf,svg}` |
+| **Fig. 7** | Generic Yosys net logic-cell counts (`_orig` baseline, `_open`, and `_activity_fixture`, excluding `$scopeinfo`) | `fig07_yosys_logic_cells.{png,pdf,svg}` |
+| **Fig. 8** | Generic Yosys relative logic-cell overhead (`%` vs. `_orig`) across all three benchmarks | `fig08_yosys_resource_overhead.{png,pdf,svg}` |
+
+
+################################################################################
+# FILE: final_comparative_results.csv (results/task_o_final_closure/final_comparative_results.csv)
+################################################################################
+
+method,benchmark,g,split,vector_count,t1_status,t2_vc_pct,t2_bc_pct,t2_active_pos,t2_po_bc_std_pct,t2_po_norm_entropy,t2_vc_subset5_std_pct,t2_bc_subset5_std_pct,t3_mean_vc_pct,t3_mean_bc_pct,t3_min_bc_pct,t3_max_bc_pct,t3_zero_impact_gates,t3_mean_bc_subset5_std_pct,t4_vc_pct,t4_bc_pct,t4_pattern_hex,evidence_source,t2_vc_pp_diff_vs_rand1,t2_bc_pp_diff_vs_rand1,t2_bc_rel_pct_diff_vs_rand1,t2_bc_pp_diff_vs_greedy,t2_bc_rel_pct_diff_vs_greedy,t3_mean_bc_pp_diff_vs_greedy,t4_bc_pp_diff_vs_greedy
+random_frozen_seed1,c432,8,train,10000,PASS,57.08,25.49,7/7,9.1505,0.9634,1.1587,0.6263,21.775,9.3996,1.1214,18.2543,0,0.2118,46.59,23.0843,0x9d03,reused_from_task_l,0.0,0.0,0.0,-15.1686,-37.31,-2.8329,-10.3843
+random_frozen_seed1,c432,8,val,5000,PASS,56.58,25.5914,7/7,9.0884,0.9647,2.2275,1.093,21.8125,9.5754,1.0971,18.8171,0,0.3069,46.38,23.5229,0x9d03,reused_from_task_l,0.0,0.0,0.0,-14.7229,-36.52,-2.5935,-9.5257
+random_frozen_seed1,c432,8,test,5000,PASS,57.8,26.5143,7/7,9.5572,0.9628,1.3928,0.4626,22.36,9.8239,1.1343,19.3286,0,0.2268,48.0,24.3514,0x9d03,reused_from_task_l,0.0,0.0,0.0,-13.8543,-34.32,-2.6843,-8.8543
+random_frozen_seed1,c432,8,historical_baseline,20000,PASS,57.465,25.97,7/7,9.4883,0.962,,,22.0287,9.6028,1.1864,18.6979,0,,46.91,23.5593,0x9d03,reused_from_task_l,0.0,0.0,0.0,-14.4229,-35.71,-2.7562,-9.8021
+random_frozen_seed1,c432,16,train,10000,PASS,60.22,28.4286,7/7,10.644,0.9598,0.5972,0.4762,18.0919,7.7211,1.1214,18.2543,0,0.1824,55.9,26.0386,0x1a5c4b65,reused_from_task_l,0.0,0.0,0.0,-12.7914,-31.03,-0.6821,-14.6828
+random_frozen_seed1,c432,16,val,5000,PASS,59.96,28.7657,7/7,10.6329,0.9613,1.9438,0.7852,18.0113,7.7646,1.0971,18.8171,0,0.1617,55.42,26.1486,0x1a5c4b65,reused_from_task_l,0.0,0.0,0.0,-11.9257,-29.31,-0.6497,-14.5314
+random_frozen_seed1,c432,16,test,5000,PASS,61.54,29.64,7/7,11.1459,0.9591,1.0984,0.353,18.4788,8.0084,1.1343,19.3286,0,0.1466,56.6,26.98,0x1a5c4b65,reused_from_task_l,0.0,0.0,0.0,-11.1229,-27.29,-0.5598,-14.1371
+random_frozen_seed1,c432,16,historical_baseline,20000,PASS,61.06,29.1779,7/7,11.167,0.958,,,18.31,7.8854,1.1864,18.6979,0,,56.66,26.5986,0x1a5c4b65,reused_from_task_l,0.0,0.0,0.0,-11.7364,-28.69,-0.5976,-14.105
+random_frozen_seed1,c432,32,train,10000,PASS,87.96,35.8943,7/7,13.8739,0.9522,0.2332,0.3445,16.835,6.6537,1.1214,18.2543,0,0.1123,74.08,30.0557,0x3036eb3cce08dc73,reused_from_task_l,0.0,0.0,0.0,-5.2971,-12.86,0.191,-12.0386
+random_frozen_seed1,c432,32,val,5000,PASS,87.12,35.9514,7/7,13.9475,0.9524,1.4689,0.3329,16.8206,6.7145,1.0971,18.8171,0,0.1209,73.16,30.2686,0x3036eb3cce08dc73,reused_from_task_l,0.0,0.0,0.0,-4.5257,-11.18,0.223,-11.7257
+random_frozen_seed1,c432,32,test,5000,PASS,87.9,36.6743,7/7,14.1224,0.9521,1.3008,0.6936,17.0063,6.8366,1.1343,19.3286,0,0.1076,74.88,31.1057,0x3036eb3cce08dc73,reused_from_task_l,0.0,0.0,0.0,-4.1028,-10.06,0.217,-11.1257
+random_frozen_seed1,c432,32,historical_baseline,20000,PASS,87.815,36.2286,7/7,13.9867,0.9521,,,16.9569,6.7654,1.1864,18.6979,0,,74.04,30.3021,0x3036eb3cce08dc73,reused_from_task_l,0.0,0.0,0.0,-4.83,-11.76,0.218,-12.1386
+random_frozen_seed1,c432,64,train,10000,PASS,97.76,36.8014,7/7,14.6414,0.9488,0.5426,0.3216,18.9291,7.2766,1.1214,18.4357,0,0.1112,80.66,33.4843,0x8a0daff37188898388328929a07b4929,reused_from_task_l,0.0,0.0,0.0,-5.1729,-12.32,1.2057,-2.4471
+random_frozen_seed1,c432,64,val,5000,PASS,97.68,36.9543,7/7,14.783,0.9486,0.4167,0.4814,18.8938,7.3197,1.0971,18.8514,0,0.1187,79.76,33.3429,0x8a0daff37188898388328929a07b4929,reused_from_task_l,0.0,0.0,0.0,-5.0114,-11.94,1.2197,-2.8571
+random_frozen_seed1,c432,64,test,5000,PASS,98.1,37.5,7/7,14.8161,0.949,0.3847,0.6555,19.2175,7.5205,1.1343,19.3771,0,0.1218,81.04,34.4,0x8a0daff37188898388328929a07b4929,reused_from_task_l,0.0,0.0,0.0,-4.5057,-10.73,1.3041,-2.0057
+random_frozen_seed1,c432,64,historical_baseline,20000,PASS,97.605,37.1679,7/7,14.7109,0.9489,,,19.1243,7.4241,1.1864,18.9179,0,,81.085,33.925,0x8a0daff37188898388328929a07b4929,reused_from_task_l,0.0,0.0,0.0,-4.7671,-11.37,1.2803,-2.1414
+greedy_ref,c432,8,train,10000,PASS,100.0,40.6586,7/7,15.2458,0.9556,0.0,0.2083,42.4288,12.2325,4.9857,18.4571,0,0.1317,90.97,33.4686,0x9d03,new_task_m,42.92,15.1686,59.51,0.0,0.0,0.0,0.0
+greedy_ref,c432,8,val,5000,PASS,100.0,40.3143,7/7,15.1531,0.9557,0.0,0.431,42.135,12.1689,5.3114,18.62,0,0.1861,90.8,33.0486,0x9d03,new_task_m,43.42,14.7229,57.53,0.0,0.0,0.0,0.0
+greedy_ref,c432,8,test,5000,PASS,100.0,40.3686,7/7,14.6663,0.958,0.0,0.6118,42.7275,12.5082,4.8771,19.3086,0,0.1097,90.36,33.2057,0x9d03,new_task_m,42.2,13.8543,52.25,0.0,0.0,0.0,0.0
+greedy_ref,c432,8,historical_baseline,20000,PASS,100.0,40.3929,7/7,14.8898,0.9569,,,42.5219,12.359,4.9286,18.935,0,,91.115,33.3614,0x9d03,new_task_m,42.535,14.4229,55.54,0.0,0.0,0.0,0.0
+greedy_ref,c432,16,train,10000,PASS,100.0,41.22,7/7,16.1079,0.9502,0.0,0.2266,27.8863,8.4032,1.6529,18.4571,0,0.0823,99.49,40.7214,0x1a5c4b65,new_task_m,39.78,12.7914,44.99,0.0,0.0,0.0,0.0
+greedy_ref,c432,16,val,5000,PASS,100.0,40.6914,7/7,15.8899,0.9509,0.0,0.4412,27.725,8.4143,1.52,18.62,0,0.1622,99.54,40.68,0x1a5c4b65,new_task_m,40.04,11.9257,41.46,0.0,0.0,0.0,0.0
+greedy_ref,c432,16,test,5000,PASS,100.0,40.7629,7/7,15.745,0.9509,0.0,0.6456,28.0637,8.5682,1.72,19.3086,0,0.1149,99.64,41.1171,0x1a5c4b65,new_task_m,38.46,11.1229,37.53,0.0,0.0,0.0,0.0
+greedy_ref,c432,16,historical_baseline,20000,PASS,100.0,40.9143,7/7,15.7912,0.9512,,,27.9413,8.483,1.5329,18.935,0,,99.39,40.7036,0x1a5c4b65,new_task_m,38.94,11.7364,40.22,0.0,0.0,0.0,0.0
+greedy_ref,c432,32,train,10000,PASS,100.0,41.1914,7/7,16.0809,0.9503,0.0,0.2294,20.3453,6.4627,1.1214,18.4571,0,0.0711,99.37,42.0943,0x3036eb3cce08dc73,new_task_m,12.04,5.2971,14.76,0.0,0.0,0.0,0.0
+greedy_ref,c432,32,val,5000,PASS,100.0,40.4771,7/7,15.8612,0.9508,0.0,0.3785,20.28,6.4915,1.0971,18.62,0,0.0945,99.4,41.9943,0x3036eb3cce08dc73,new_task_m,12.88,4.5257,12.59,0.0,0.0,0.0,0.0
+greedy_ref,c432,32,test,5000,PASS,100.0,40.7771,7/7,15.7253,0.951,0.0,0.4963,20.5719,6.6196,1.1343,19.3086,0,0.1097,99.2,42.2314,0x3036eb3cce08dc73,new_task_m,12.1,4.1028,11.19,0.0,0.0,0.0,0.0
+greedy_ref,c432,32,historical_baseline,20000,PASS,100.0,41.0586,7/7,15.8917,0.951,,,20.4377,6.5474,1.1864,18.935,0,,99.33,42.4407,0x3036eb3cce08dc73,new_task_m,12.185,4.83,13.33,0.0,0.0,0.0,0.0
+greedy_ref,c432,64,train,10000,PASS,99.77,41.9743,7/7,15.3046,0.9542,0.0748,0.2264,17.3486,6.0709,1.1214,18.4571,0,0.0883,96.17,35.9314,0x8a0daff37188898388328929a07b4929,new_task_m,2.01,5.1729,14.06,0.0,0.0,0.0,0.0
+greedy_ref,c432,64,val,5000,PASS,99.78,41.9657,7/7,15.0538,0.9556,0.0748,0.5173,17.3544,6.1,1.0971,18.62,0,0.0935,96.46,36.2,0x8a0daff37188898388328929a07b4929,new_task_m,2.1,5.0114,13.56,0.0,0.0,0.0,0.0
+greedy_ref,c432,64,test,5000,PASS,99.82,42.0057,7/7,15.1135,0.9548,0.04,0.5534,17.5572,6.2164,1.1343,19.3086,0,0.1103,96.06,36.4057,0x8a0daff37188898388328929a07b4929,new_task_m,1.72,4.5057,12.02,0.0,0.0,0.0,0.0
+greedy_ref,c432,64,historical_baseline,20000,PASS,99.805,41.935,7/7,15.1844,0.9543,,,17.4549,6.1438,1.1864,18.935,0,,96.305,36.0664,0x8a0daff37188898388328929a07b4929,new_task_m,2.2,4.7671,12.83,0.0,0.0,0.0,0.0
+gen_aware,c432,8,train,10000,PASS,100.0,42.61,7/7,19.3437,0.9403,0.0,0.1692,39.3937,10.7811,6.24,17.8243,0,0.0789,54.4,17.4714,0x9d03,new_task_m,42.92,17.12,67.16,1.9514,4.8,-1.4514,-15.9972
+gen_aware,c432,8,val,5000,PASS,100.0,42.0257,7/7,18.8768,0.9423,0.0,0.4214,39.13,10.7625,6.2057,17.7457,0,0.1618,52.58,17.3971,0x9d03,new_task_m,43.42,16.4343,64.22,1.7114,4.25,-1.4064,-15.6515
+gen_aware,c432,8,test,5000,PASS,100.0,42.1829,7/7,18.7437,0.9426,0.0,0.2283,39.7075,11.0321,6.5057,17.3657,0,0.1032,55.24,17.8429,0x9d03,new_task_m,42.2,15.6686,59.09,1.8143,4.49,-1.4761,-15.3628
+gen_aware,c432,8,historical_baseline,20000,PASS,100.0,42.3364,7/7,19.1093,0.9409,,,39.4094,10.9015,6.47,17.7821,0,,53.58,17.2336,0x9d03,new_task_m,42.535,16.3664,63.02,1.9435,4.81,-1.4575,-16.1278
+gen_aware,c432,16,train,10000,PASS,100.0,45.6,7/7,18.1675,0.9488,0.0,0.087,25.2644,7.1888,1.6529,17.8243,0,0.0475,99.34,39.0029,0x1a5c4b65,new_task_m,39.78,17.1714,60.4,4.38,10.63,-1.2144,-1.7185
+gen_aware,c432,16,val,5000,PASS,100.0,45.3686,7/7,17.7593,0.951,0.0,0.6581,25.2037,7.2107,1.52,17.7457,0,0.1412,99.48,39.2743,0x1a5c4b65,new_task_m,40.04,16.6029,57.72,4.6772,11.49,-1.2036,-1.4057
+gen_aware,c432,16,test,5000,PASS,100.0,45.5029,7/7,17.7538,0.9506,0.0,0.3169,25.4312,7.297,1.72,17.3657,0,0.0544,99.56,39.3429,0x1a5c4b65,new_task_m,38.46,15.8629,53.52,4.74,11.63,-1.2712,-1.7742
+gen_aware,c432,16,historical_baseline,20000,PASS,100.0,45.3493,7/7,17.8538,0.9499,,,25.2975,7.2613,1.5329,17.7821,0,,99.37,39.0707,0x1a5c4b65,new_task_m,38.94,16.1714,55.42,4.435,10.84,-1.2217,-1.6329
+gen_aware,c432,32,train,10000,PASS,99.96,45.6614,7/7,17.9193,0.9498,0.049,0.0508,19.8425,6.0053,1.1214,17.8243,0,0.0638,91.98,35.4071,0x3036eb3cce08dc73,new_task_m,12.0,9.7671,27.21,4.47,10.85,-0.4574,-6.6872
+gen_aware,c432,32,val,5000,PASS,99.96,45.3371,7/7,17.4346,0.9523,0.049,0.2245,19.9475,6.0886,1.0971,17.7457,0,0.0606,91.84,35.1971,0x3036eb3cce08dc73,new_task_m,12.84,9.3857,26.11,4.86,12.01,-0.4029,-6.7972
+gen_aware,c432,32,test,5000,PASS,99.92,45.22,7/7,17.2872,0.9521,0.0748,0.4713,20.0787,6.161,1.1343,17.3657,0,0.0591,92.56,36.0743,0x3036eb3cce08dc73,new_task_m,12.02,8.5457,23.3,4.4429,10.9,-0.4586,-6.1571
+gen_aware,c432,32,historical_baseline,20000,PASS,99.95,45.385,7/7,17.5419,0.9511,,,19.9692,6.1078,1.1864,17.7821,0,,91.64,35.5379,0x3036eb3cce08dc73,new_task_m,12.135,9.1564,25.27,4.3264,10.54,-0.4396,-6.9028
+gen_aware,c432,64,train,10000,PASS,99.9,41.7871,7/7,17.6259,0.9418,0.0707,0.0661,17.8566,6.216,1.1214,17.8243,0,0.0743,94.08,33.4286,0x8a0daff37188898388328929a07b4929,new_task_m,2.14,4.9857,13.55,-0.1872,-0.45,0.1451,-2.5028
+gen_aware,c432,64,val,5000,PASS,99.7,41.5314,7/7,17.4358,0.9426,0.1673,0.2214,17.925,6.2661,1.0971,17.7457,0,0.0964,93.6,32.8371,0x8a0daff37188898388328929a07b4929,new_task_m,2.02,4.5771,12.39,-0.4343,-1.03,0.1661,-3.3629
+gen_aware,c432,64,test,5000,PASS,99.76,41.3714,7/7,17.1707,0.9435,0.08,0.546,18.1166,6.4035,1.1343,17.3657,0,0.0939,94.44,33.4,0x8a0daff37188898388328929a07b4929,new_task_m,1.66,3.8714,10.32,-0.6343,-1.51,0.1871,-3.0057
+gen_aware,c432,64,historical_baseline,20000,PASS,99.84,41.6286,7/7,17.332,0.9429,,,18.015,6.3288,1.1864,17.7821,0,,93.97,33.2457,0x8a0daff37188898388328929a07b4929,new_task_m,2.235,4.4607,12.0,-0.3064,-0.73,0.185,-2.8207
+random_frozen_seed1,c880,8,train,10000,PASS,100.0,12.0188,11/26,24.515,0.5656,0.0,0.04,46.5,1.9288,0.1481,3.8462,0,0.0137,96.21,9.1338,0xde47,new_task_n,0.0,0.0,0.0,-21.512,-64.16,-2.2625,-3.6539
+random_frozen_seed1,c880,8,val,5000,PASS,100.0,11.9515,11/26,24.4437,0.5654,0.0,0.2095,45.975,1.9059,0.1423,3.8462,0,0.0238,95.58,8.9477,0xde47,new_task_n,0.0,0.0,0.0,-21.5262,-64.3,-2.2788,-3.8731
+random_frozen_seed1,c880,8,test,5000,PASS,100.0,12.0262,11/26,24.4769,0.5671,0.0,0.0765,46.275,1.9268,0.1477,3.8462,0,0.0174,96.04,9.0585,0xde47,new_task_n,0.0,0.0,0.0,-21.4169,-64.04,-2.2536,-3.7753
+random_frozen_seed1,c880,8,historical_baseline,20000,PASS,100.0,12.0138,11/26,24.4839,0.5665,,,46.3025,1.9236,0.1594,3.8462,0,,95.82,9.0292,0xde47,new_task_n,0.0,0.0,0.0,-21.5166,-64.17,-2.2677,-3.8531
+random_frozen_seed1,c880,16,train,10000,PASS,90.43,8.9273,11/26,12.9014,0.6788,0.8286,0.1494,46.1906,1.8625,0.1481,3.8462,0,0.0106,89.94,8.3054,0xae3a29aa,new_task_n,0.0,0.0,0.0,-39.2508,-81.47,-2.065,-17.6534
+random_frozen_seed1,c880,16,val,5000,PASS,90.66,8.9838,11/26,13.0728,0.6774,0.8015,0.1868,45.85,1.8463,0.1423,3.8462,0,0.0294,90.42,8.35,0xae3a29aa,new_task_n,0.0,0.0,0.0,-39.1908,-81.35,-2.0684,-17.6162
+random_frozen_seed1,c880,16,test,5000,PASS,90.38,8.9077,11/26,12.7603,0.6812,0.3187,0.1181,45.9612,1.8566,0.1477,3.8462,0,0.0084,89.92,8.24,0xae3a29aa,new_task_n,0.0,0.0,0.0,-39.1585,-81.47,-2.0493,-17.6454
+random_frozen_seed1,c880,16,historical_baseline,20000,PASS,90.625,8.9569,11/26,12.8906,0.6799,,,46.0819,1.8598,0.1594,3.8462,0,,89.99,8.3813,0xae3a29aa,new_task_n,0.0,0.0,0.0,-39.1494,-81.38,-2.0622,-17.5333
+random_frozen_seed1,c880,32,train,10000,PASS,98.4,15.395,11/26,20.2387,0.7074,0.2569,0.0437,48.1459,2.0414,0.1481,6.6077,0,0.0088,96.15,12.3308,0xd5236f72d80f1cb4,new_task_n,0.0,0.0,0.0,-38.4431,-71.41,-0.6085,-12.3254
+random_frozen_seed1,c880,32,val,5000,PASS,98.72,15.5962,11/26,20.4917,0.708,0.4069,0.2716,47.775,2.0246,0.1423,6.5546,0,0.0266,96.48,12.4238,0xd5236f72d80f1cb4,new_task_n,0.0,0.0,0.0,-38.063,-70.93,-0.6116,-12.1754
+random_frozen_seed1,c880,32,test,5000,PASS,98.56,15.3223,11/26,20.1834,0.7076,0.2728,0.2286,47.9038,2.0318,0.1477,6.52,0,0.0108,96.58,12.2292,0xd5236f72d80f1cb4,new_task_n,0.0,0.0,0.0,-38.4446,-71.5,-0.6011,-12.3623
+random_frozen_seed1,c880,32,historical_baseline,20000,PASS,98.48,15.4048,11/26,20.2622,0.7075,,,48.0553,2.0406,0.1594,6.6073,0,,96.635,12.2958,0xd5236f72d80f1cb4,new_task_n,0.0,0.0,0.0,-38.399,-71.37,-0.6078,-12.4163
+random_frozen_seed1,c880,64,train,10000,PASS,100.0,28.8288,15/26,29.4127,0.8078,0.0,0.2039,55.5011,2.3263,0.1481,6.6077,0,0.0129,100.0,20.1215,0x9a9d9f5c8dd9c2d06d1667124aef4a4b,new_task_n,0.0,0.0,0.0,-25.947,-47.37,0.5219,-6.9654
+random_frozen_seed1,c880,64,val,5000,PASS,100.0,28.9385,15/26,29.5384,0.8075,0.0,0.21,55.2938,2.3162,0.1423,6.5546,0,0.0221,100.0,19.9,0x9a9d9f5c8dd9c2d06d1667124aef4a4b,new_task_n,0.0,0.0,0.0,-25.5761,-46.92,0.524,-7.1654
+random_frozen_seed1,c880,64,test,5000,PASS,100.0,28.5954,15/26,29.3281,0.8069,0.0,0.322,55.3728,2.3166,0.1477,6.52,0,0.0125,100.0,20.02,0x9a9d9f5c8dd9c2d06d1667124aef4a4b,new_task_n,0.0,0.0,0.0,-25.9538,-47.58,0.525,-7.0454
+random_frozen_seed1,c880,64,historical_baseline,20000,PASS,100.0,28.6956,15/26,29.3443,0.8075,,,55.4531,2.3247,0.1594,6.6073,0,,100.0,20.0546,0x9a9d9f5c8dd9c2d06d1667124aef4a4b,new_task_n,0.0,0.0,0.0,-26.0525,-47.59,0.5196,-7.0466
+greedy_ref,c880,8,train,10000,PASS,100.0,33.5308,16/26,41.3507,0.7614,0.0,0.1064,97.3688,4.1913,3.8462,6.6077,0,0.0133,99.94,12.7877,0xde47,new_task_n,0.0,21.512,178.99,0.0,0.0,0.0,0.0
+greedy_ref,c880,8,val,5000,PASS,100.0,33.4777,16/26,41.4001,0.7602,0.0,0.0929,97.3325,4.1847,3.8462,6.5546,0,0.0116,99.98,12.8208,0xde47,new_task_n,0.0,21.5262,180.11,0.0,0.0,0.0,0.0
+greedy_ref,c880,8,test,5000,PASS,100.0,33.4431,16/26,41.4005,0.7599,0.0,0.0889,97.285,4.1804,3.8462,6.52,0,0.0111,99.98,12.8338,0xde47,new_task_n,0.0,21.4169,178.09,0.0,0.0,0.0,0.0
+greedy_ref,c880,8,historical_baseline,20000,PASS,100.0,33.5304,16/26,41.356,0.7613,,,97.3206,4.1913,3.8462,6.6073,0,,99.96,12.8823,0xde47,new_task_n,0.0,21.5166,179.1,0.0,0.0,0.0,0.0
+greedy_ref,c880,16,train,10000,PASS,100.0,48.1781,18/26,42.7001,0.8446,0.0,0.1902,86.4169,3.9275,2.3327,6.6077,0,0.0119,100.0,25.9588,0xae3a29aa,new_task_n,9.57,39.2508,439.67,0.0,0.0,0.0,0.0
+greedy_ref,c880,16,val,5000,PASS,100.0,48.1746,18/26,42.7313,0.8444,0.0,0.2683,86.3175,3.9147,2.3185,6.5546,0,0.0231,100.0,25.9662,0xae3a29aa,new_task_n,9.34,39.1908,436.24,0.0,0.0,0.0,0.0
+greedy_ref,c880,16,test,5000,PASS,100.0,48.0662,18/26,42.7422,0.8439,0.0,0.1431,86.2237,3.9059,2.28,6.52,0,0.0063,100.0,25.8854,0xae3a29aa,new_task_n,9.62,39.1585,439.6,0.0,0.0,0.0,0.0
+greedy_ref,c880,16,historical_baseline,20000,PASS,100.0,48.1063,18/26,42.7065,0.8443,,,86.2972,3.922,2.3288,6.6073,0,,100.0,25.9146,0xae3a29aa,new_task_n,9.375,39.1494,437.09,0.0,0.0,0.0,0.0
+greedy_ref,c880,32,train,10000,PASS,100.0,53.8381,18/26,41.0304,0.8719,0.0,0.2855,60.0156,2.6499,0.1292,6.6077,0,0.0091,100.0,24.6562,0xd5236f72d80f1cb4,new_task_n,1.6,38.4431,249.71,0.0,0.0,0.0,0.0
+greedy_ref,c880,32,val,5000,PASS,100.0,53.6592,18/26,41.0632,0.8713,0.0,0.4112,59.7906,2.6362,0.1423,6.5546,0,0.0206,99.98,24.5992,0xd5236f72d80f1cb4,new_task_n,1.28,38.063,244.05,0.0,0.0,0.0,0.0
+greedy_ref,c880,32,test,5000,PASS,100.0,53.7669,18/26,41.0726,0.8715,0.0,0.2306,59.8019,2.6329,0.1246,6.52,0,0.0048,100.0,24.5915,0xd5236f72d80f1cb4,new_task_n,1.44,38.4446,250.91,0.0,0.0,0.0,0.0
+greedy_ref,c880,32,historical_baseline,20000,PASS,100.0,53.8038,18/26,41.0271,0.8718,,,60.0203,2.6484,0.1294,6.6073,0,,99.995,24.7121,0xd5236f72d80f1cb4,new_task_n,1.52,38.399,249.27,0.0,0.0,0.0,0.0
+greedy_ref,c880,64,train,10000,PASS,100.0,54.7758,18/26,40.7099,0.8752,0.0,0.2547,42.1747,1.8044,0.1292,6.6077,0,0.0077,100.0,27.0869,0x9a9d9f5c8dd9c2d06d1667124aef4a4b,new_task_n,0.0,25.947,90.0,0.0,0.0,0.0,0.0
+greedy_ref,c880,64,val,5000,PASS,100.0,54.5146,18/26,40.7445,0.8744,0.0,0.4138,41.9541,1.7922,0.1423,6.5546,0,0.022,100.0,27.0654,0x9a9d9f5c8dd9c2d06d1667124aef4a4b,new_task_n,0.0,25.5761,88.38,0.0,0.0,0.0,0.0
+greedy_ref,c880,64,test,5000,PASS,100.0,54.5492,18/26,40.7323,0.8745,0.0,0.1571,41.9778,1.7916,0.1246,6.52,0,0.0054,100.0,27.0654,0x9a9d9f5c8dd9c2d06d1667124aef4a4b,new_task_n,0.0,25.9538,90.76,0.0,0.0,0.0,0.0
+greedy_ref,c880,64,historical_baseline,20000,PASS,100.0,54.7481,18/26,40.6887,0.8752,,,42.2241,1.8051,0.1294,6.6073,0,,100.0,27.1012,0x9a9d9f5c8dd9c2d06d1667124aef4a4b,new_task_n,0.0,26.0525,90.79,0.0,0.0,0.0,0.0
+gen_aware,c880,8,train,10000,PASS,100.0,33.5308,16/26,41.3507,0.7614,0.0,0.1064,97.3688,4.1913,3.8462,6.6077,0,0.0133,99.94,12.7877,0xde47,new_task_n,0.0,21.512,178.99,0.0,0.0,0.0,0.0
+gen_aware,c880,8,val,5000,PASS,100.0,33.4777,16/26,41.4001,0.7602,0.0,0.0929,97.3325,4.1847,3.8462,6.5546,0,0.0116,99.98,12.8208,0xde47,new_task_n,0.0,21.5262,180.11,0.0,0.0,0.0,0.0
+gen_aware,c880,8,test,5000,PASS,100.0,33.4431,16/26,41.4005,0.7599,0.0,0.0889,97.285,4.1804,3.8462,6.52,0,0.0111,99.98,12.8338,0xde47,new_task_n,0.0,21.4169,178.09,0.0,0.0,0.0,0.0
+gen_aware,c880,8,historical_baseline,20000,PASS,100.0,33.5304,16/26,41.356,0.7613,,,97.3206,4.1913,3.8462,6.6073,0,,99.96,12.8823,0xde47,new_task_n,0.0,21.5166,179.1,0.0,0.0,0.0,0.0
+gen_aware,c880,16,train,10000,PASS,100.0,48.0204,18/26,41.9939,0.8486,0.0,0.1397,85.3256,3.6662,2.3142,6.6077,0,0.0088,100.0,26.5281,0xae3a29aa,new_task_n,9.57,39.0931,437.91,-0.1577,-0.33,-0.2613,0.5693
+gen_aware,c880,16,val,5000,PASS,100.0,47.9508,18/26,42.016,0.8481,0.0,0.2865,85.185,3.6544,2.2831,6.5546,0,0.0215,100.0,26.4862,0xae3a29aa,new_task_n,9.34,38.967,433.75,-0.2238,-0.46,-0.2603,0.52
+gen_aware,c880,16,test,5000,PASS,100.0,47.9115,18/26,42.0659,0.8477,0.0,0.152,85.165,3.6498,2.28,6.52,0,0.0062,100.0,26.43,0xae3a29aa,new_task_n,9.62,39.0038,437.87,-0.1547,-0.32,-0.2561,0.5446
+gen_aware,c880,16,historical_baseline,20000,PASS,100.0,47.9673,18/26,41.9892,0.8485,,,85.1984,3.6599,2.291,6.6073,0,,100.0,26.4654,0xae3a29aa,new_task_n,9.375,39.0104,435.53,-0.139,-0.29,-0.2621,0.5508
+gen_aware,c880,32,train,10000,PASS,100.0,53.8185,18/26,41.0421,0.8718,0.0,0.2331,59.2788,2.6262,0.1292,6.6077,0,0.0092,100.0,24.0835,0xd5236f72d80f1cb4,new_task_n,1.6,38.4235,249.58,-0.0196,-0.04,-0.0237,-0.5727
+gen_aware,c880,32,val,5000,PASS,100.0,53.6562,18/26,41.0752,0.8712,0.0,0.3436,59.0087,2.6109,0.1423,6.5546,0,0.0214,100.0,23.8946,0xd5236f72d80f1cb4,new_task_n,1.28,38.06,244.03,-0.003,-0.01,-0.0253,-0.7046
+gen_aware,c880,32,test,5000,PASS,100.0,53.6992,18/26,41.0821,0.8713,0.0,0.2871,59.0456,2.61,0.1246,6.52,0,0.0055,99.98,24.0,0xd5236f72d80f1cb4,new_task_n,1.44,38.3769,250.46,-0.0677,-0.13,-0.0229,-0.5915
+gen_aware,c880,32,historical_baseline,20000,PASS,100.0,53.7829,18/26,41.0405,0.8717,,,59.2481,2.6234,0.1294,6.6073,0,,99.985,24.0815,0xd5236f72d80f1cb4,new_task_n,1.52,38.3781,249.13,-0.0209,-0.04,-0.025,-0.6306
+gen_aware,c880,64,train,10000,PASS,100.0,55.0762,18/26,41.0708,0.8746,0.0,0.1178,44.8316,1.9362,0.1292,6.6077,0,0.0089,100.0,28.2923,0x9a9d9f5c8dd9c2d06d1667124aef4a4b,new_task_n,0.0,26.2474,91.05,0.3004,0.55,0.1318,1.2054
+gen_aware,c880,64,val,5000,PASS,100.0,55.0485,18/26,41.0987,0.8744,0.0,0.2911,44.6581,1.9268,0.1423,6.5546,0,0.0271,100.0,28.3438,0x9a9d9f5c8dd9c2d06d1667124aef4a4b,new_task_n,0.0,26.11,90.23,0.5339,0.98,0.1346,1.2784
+gen_aware,c880,64,test,5000,PASS,100.0,54.9954,18/26,41.0861,0.8744,0.0,0.164,44.5953,1.9218,0.1246,6.52,0,0.0068,100.0,28.3969,0x9a9d9f5c8dd9c2d06d1667124aef4a4b,new_task_n,0.0,26.4,92.32,0.4462,0.82,0.1302,1.3315
+gen_aware,c880,64,historical_baseline,20000,PASS,100.0,55.059,18/26,41.0555,0.8746,,,44.8339,1.9345,0.1294,6.6073,0,,100.0,28.4017,0x9a9d9f5c8dd9c2d06d1667124aef4a4b,new_task_n,0.0,26.3634,91.87,0.3109,0.57,0.1294,1.3005
+random_frozen_seed1,c1908,8,train,10000,PASS,100.0,20.8528,23/25,34.3209,0.6143,0.0,0.1257,82.6287,3.6801,2.4988,4.614,0,0.0163,96.89,12.856,0x686b,new_task_n,0.0,0.0,0.0,-15.3376,-42.38,-0.8703,-4.8628
+random_frozen_seed1,c1908,8,val,5000,PASS,100.0,21.0144,23/25,34.4643,0.6157,0.0,0.1148,82.9225,3.7168,2.5904,4.784,0,0.0179,96.84,12.9344,0x686b,new_task_n,0.0,0.0,0.0,-15.184,-41.95,-0.8362,-4.804
+random_frozen_seed1,c1908,8,test,5000,PASS,100.0,20.8984,23/25,34.3298,0.6158,0.0,0.2601,82.69,3.6954,2.5624,4.6888,0,0.0449,97.58,12.8936,0x686b,new_task_n,0.0,0.0,0.0,-15.2368,-42.17,-0.8523,-4.7584
+random_frozen_seed1,c1908,8,historical_baseline,20000,PASS,100.0,20.9184,23/25,34.3708,0.6153,,,82.73,3.6917,2.5156,4.6758,0,,97.065,12.9176,0x686b,new_task_n,0.0,0.0,0.0,-15.296,-42.24,-0.8637,-4.7052
+random_frozen_seed1,c1908,16,train,10000,PASS,100.0,23.026,25/25,33.4048,0.6829,0.0,0.0908,60.7231,2.8708,0.2508,4.7144,0,0.018,97.76,15.9548,0x0350e83b,new_task_n,0.0,0.0,0.0,-45.0676,-66.18,-1.4037,-16.79
+random_frozen_seed1,c1908,16,val,5000,PASS,100.0,22.9864,25/25,33.3646,0.6829,0.0,0.3015,60.9338,2.8969,0.276,4.784,0,0.0225,97.88,16.0504,0x0350e83b,new_task_n,0.0,0.0,0.0,-45.1016,-66.24,-1.3786,-16.6672
+random_frozen_seed1,c1908,16,test,5000,PASS,100.0,23.092,25/25,33.368,0.6843,0.0,0.2517,60.7475,2.8789,0.26,4.7552,0,0.047,98.32,16.1504,0x0350e83b,new_task_n,0.0,0.0,0.0,-44.9328,-66.05,-1.3941,-16.4624
+random_frozen_seed1,c1908,16,historical_baseline,20000,PASS,100.0,23.026,25/25,33.3683,0.6833,,,60.8331,2.8813,0.2718,4.6758,0,,97.955,16.0642,0x0350e83b,new_task_n,0.0,0.0,0.0,-45.0842,-66.19,-1.3957,-16.483
+random_frozen_seed1,c1908,32,train,10000,PASS,100.0,30.782,25/25,36.9035,0.7587,0.0,0.0704,63.7625,3.0475,0.2508,6.2412,0,0.0205,99.98,22.3348,0xd3ddf557166820de,new_task_n,0.0,0.0,0.0,-65.0152,-67.87,0.0196,-28.0752
+random_frozen_seed1,c1908,32,val,5000,PASS,100.0,30.7264,25/25,36.9177,0.7577,0.0,0.3409,63.9269,3.0658,0.276,6.2432,0,0.0204,99.96,22.3208,0xd3ddf557166820de,new_task_n,0.0,0.0,0.0,-65.0464,-67.92,0.0392,-28.176
+random_frozen_seed1,c1908,32,test,5000,PASS,100.0,30.9496,25/25,36.9524,0.7588,0.0,0.1129,63.81,3.0515,0.26,6.2072,0,0.0415,100.0,22.3672,0xd3ddf557166820de,new_task_n,0.0,0.0,0.0,-64.7648,-67.66,0.0236,-27.868
+random_frozen_seed1,c1908,32,historical_baseline,20000,PASS,100.0,30.7184,25/25,36.8797,0.7579,,,63.903,3.0586,0.2718,6.2436,0,,99.985,22.2704,0xd3ddf557166820de,new_task_n,0.0,0.0,0.0,-65.0908,-67.94,0.03,-28.1676
+random_frozen_seed1,c1908,64,train,10000,PASS,100.0,38.1652,25/25,32.743,0.8541,0.0,0.2115,58.2403,2.7308,0.0332,6.26,0,0.0182,99.79,22.7652,0x9fddac8bf5132c0e3b8f5580bfe8e08b,new_task_n,0.0,0.0,0.0,-57.3912,-60.06,1.1002,-22.2092
+random_frozen_seed1,c1908,64,val,5000,PASS,100.0,38.148,25/25,32.7187,0.8546,0.0,0.3843,58.3759,2.7459,0.028,6.2432,0,0.0219,99.74,22.7272,0x9fddac8bf5132c0e3b8f5580bfe8e08b,new_task_n,0.0,0.0,0.0,-57.4416,-60.09,1.109,-22.3872
+random_frozen_seed1,c1908,64,test,5000,PASS,100.0,38.2768,25/25,32.8299,0.8538,0.0,0.2308,58.2816,2.7332,0.0352,6.2208,0,0.0383,99.8,22.5176,0x9fddac8bf5132c0e3b8f5580bfe8e08b,new_task_n,0.0,0.0,0.0,-57.2776,-59.94,1.1023,-22.5992
+random_frozen_seed1,c1908,64,historical_baseline,20000,PASS,100.0,38.1354,25/25,32.7317,0.8538,,,58.3727,2.7405,0.0328,6.255,0,,99.77,22.7972,0x9fddac8bf5132c0e3b8f5580bfe8e08b,new_task_n,0.0,0.0,0.0,-57.4596,-60.11,1.11,-22.1374
+greedy_ref,c1908,8,train,10000,PASS,100.0,36.1904,25/25,44.4549,0.7253,0.0,0.1018,95.225,4.5504,3.9968,6.26,0,0.0137,100.0,17.7188,0x686b,new_task_n,0.0,15.3376,73.55,0.0,0.0,0.0,0.0
+greedy_ref,c1908,8,val,5000,PASS,100.0,36.1984,25/25,44.4225,0.7261,0.0,0.1714,95.26,4.553,3.9952,6.2416,0,0.0204,100.0,17.7384,0x686b,new_task_n,0.0,15.184,72.26,0.0,0.0,0.0,0.0
+greedy_ref,c1908,8,test,5000,PASS,100.0,36.1352,25/25,44.4003,0.7253,0.0,0.143,95.2575,4.5477,3.9984,6.2208,0,0.0232,100.0,17.652,0x686b,new_task_n,0.0,15.2368,72.91,0.0,0.0,0.0,0.0
+greedy_ref,c1908,8,historical_baseline,20000,PASS,100.0,36.2144,25/25,44.4609,0.7254,,,95.2938,4.5554,3.9968,6.255,0,,100.0,17.6228,0x686b,new_task_n,0.0,15.296,73.12,0.0,0.0,0.0,0.0
+greedy_ref,c1908,16,train,10000,PASS,100.0,68.0936,25/25,42.8948,0.9012,0.0,0.1054,97.5944,4.2745,3.996,6.26,0,0.0068,100.0,32.7448,0x0350e83b,new_task_n,0.0,45.0676,195.72,0.0,0.0,0.0,0.0
+greedy_ref,c1908,16,val,5000,PASS,100.0,68.088,25/25,42.8526,0.9015,0.0,0.1787,97.605,4.2755,3.9952,6.2416,0,0.0105,100.0,32.7176,0x0350e83b,new_task_n,0.0,45.1016,196.21,0.0,0.0,0.0,0.0
+greedy_ref,c1908,16,test,5000,PASS,100.0,68.0248,25/25,42.8786,0.901,0.0,0.1392,97.6075,4.273,3.996,6.2208,0,0.0119,100.0,32.6128,0x0350e83b,new_task_n,0.0,44.9328,194.58,0.0,0.0,0.0,0.0
+greedy_ref,c1908,16,historical_baseline,20000,PASS,100.0,68.1102,25/25,42.8818,0.9012,,,97.6303,4.277,3.9968,6.255,0,,100.0,32.5472,0x0350e83b,new_task_n,0.0,45.0842,195.8,0.0,0.0,0.0,0.0
+greedy_ref,c1908,32,train,10000,PASS,100.0,95.7972,25/25,9.1976,0.9985,0.0,0.0994,70.9044,3.0279,0.02,6.26,0,0.0029,100.0,50.41,0xd3ddf557166820de,new_task_n,0.0,65.0152,211.21,0.0,0.0,0.0,0.0
+greedy_ref,c1908,32,val,5000,PASS,100.0,95.7728,25/25,9.2182,0.9985,0.0,0.1934,70.8544,3.0266,0.0112,6.2416,0,0.0054,100.0,50.4968,0xd3ddf557166820de,new_task_n,0.0,65.0464,211.7,0.0,0.0,0.0,0.0
+greedy_ref,c1908,32,test,5000,PASS,100.0,95.7144,25/25,9.3065,0.9984,0.0,0.1222,70.9169,3.0279,0.0192,6.2208,0,0.0065,100.0,50.2352,0xd3ddf557166820de,new_task_n,0.0,64.7648,209.26,0.0,0.0,0.0,0.0
+greedy_ref,c1908,32,historical_baseline,20000,PASS,100.0,95.8092,25/25,9.1335,0.9985,,,70.9077,3.0286,0.0166,6.255,0,,100.0,50.438,0xd3ddf557166820de,new_task_n,0.0,65.0908,211.9,0.0,0.0,0.0,0.0
+greedy_ref,c1908,64,train,10000,PASS,100.0,95.5564,25/25,9.4088,0.9984,0.0,0.1126,37.1809,1.6306,0.0052,6.26,0,0.0058,100.0,44.9744,0x9fddac8bf5132c0e3b8f5580bfe8e08b,new_task_n,0.0,57.3912,150.38,0.0,0.0,0.0,0.0
+greedy_ref,c1908,64,val,5000,PASS,100.0,95.5896,25/25,9.2719,0.9984,0.0,0.204,37.2225,1.6369,0.0016,6.2416,0,0.0079,100.0,45.1144,0x9fddac8bf5132c0e3b8f5580bfe8e08b,new_task_n,0.0,57.4416,150.58,0.0,0.0,0.0,0.0
+greedy_ref,c1908,64,test,5000,PASS,100.0,95.5544,25/25,9.3706,0.9984,0.0,0.1893,37.2094,1.6309,0.0032,6.2208,0,0.0122,100.0,45.1168,0x9fddac8bf5132c0e3b8f5580bfe8e08b,new_task_n,0.0,57.2776,149.64,0.0,0.0,0.0,0.0
+greedy_ref,c1908,64,historical_baseline,20000,PASS,100.0,95.595,25/25,9.2768,0.9984,,,37.2071,1.6305,0.003,6.255,0,,100.0,44.9346,0x9fddac8bf5132c0e3b8f5580bfe8e08b,new_task_n,0.0,57.4596,150.67,0.0,0.0,0.0,0.0
+gen_aware,c1908,8,train,10000,PASS,100.0,36.1704,24/25,44.4451,0.7248,0.0,0.0831,95.2212,4.5503,3.9964,6.26,0,0.0131,100.0,18.6932,0x686b,new_task_n,0.0,15.3176,73.46,-0.02,-0.06,-0.0001,0.9744
+gen_aware,c1908,8,val,5000,PASS,100.0,36.1768,24/25,44.4149,0.7255,0.0,0.1906,95.2575,4.5529,3.996,6.2416,0,0.0211,100.0,18.6848,0x686b,new_task_n,0.0,15.1624,72.15,-0.0216,-0.06,-0.0001,0.9464
+gen_aware,c1908,8,test,5000,PASS,100.0,36.1064,24/25,44.386,0.7246,0.0,0.1494,95.2375,4.5469,3.9936,6.2208,0,0.0234,100.0,18.748,0x686b,new_task_n,0.0,15.208,72.77,-0.0288,-0.08,-0.0008,1.096
+gen_aware,c1908,8,historical_baseline,20000,PASS,100.0,36.2008,24/25,44.458,0.725,,,95.29,4.5552,3.9954,6.255,0,,100.0,18.5958,0x686b,new_task_n,0.0,15.2824,73.06,-0.0136,-0.04,-0.0002,0.973
+gen_aware,c1908,16,train,10000,PASS,100.0,68.082,25/25,42.8928,0.9011,0.0,0.0841,97.5856,4.2741,3.996,6.26,0,0.0065,100.0,36.1128,0x0350e83b,new_task_n,0.0,45.056,195.67,-0.0116,-0.02,-0.0004,3.368
+gen_aware,c1908,16,val,5000,PASS,100.0,68.0816,25/25,42.859,0.9014,0.0,0.1883,97.6075,4.2756,3.996,6.2416,0,0.0106,100.0,36.148,0x0350e83b,new_task_n,0.0,45.0952,196.18,-0.0064,-0.01,0.0001,3.4304
+gen_aware,c1908,16,test,5000,PASS,100.0,68.0272,25/25,42.8766,0.9011,0.0,0.1491,97.6,4.2727,3.9936,6.2208,0,0.0118,100.0,36.2016,0x0350e83b,new_task_n,0.0,44.9352,194.59,0.0024,0.0,-0.0003,3.5888
+gen_aware,c1908,16,historical_baseline,20000,PASS,100.0,68.1144,25/25,42.8817,0.9012,,,97.6241,4.2768,3.9954,6.255,0,,100.0,36.0712,0x0350e83b,new_task_n,0.0,45.0884,195.82,0.0042,0.01,-0.0002,3.524
+gen_aware,c1908,32,train,10000,PASS,100.0,95.7492,25/25,9.2012,0.9985,0.0,0.0811,70.8803,3.0253,0.02,6.26,0,0.0031,100.0,51.348,0xd3ddf557166820de,new_task_n,0.0,64.9672,211.06,-0.048,-0.05,-0.0026,0.938
+gen_aware,c1908,32,val,5000,PASS,100.0,95.7128,25/25,9.2213,0.9985,0.0,0.2058,70.8306,3.0241,0.0112,6.2416,0,0.0067,100.0,51.5424,0xd3ddf557166820de,new_task_n,0.0,64.9864,211.5,-0.06,-0.06,-0.0025,1.0456
+gen_aware,c1908,32,test,5000,PASS,100.0,95.68,25/25,9.3092,0.9984,0.0,0.1198,70.8894,3.0252,0.0192,6.2208,0,0.0066,100.0,51.5608,0xd3ddf557166820de,new_task_n,0.0,64.7304,209.15,-0.0344,-0.04,-0.0027,1.3256
+gen_aware,c1908,32,historical_baseline,20000,PASS,100.0,95.7636,25/25,9.1331,0.9985,,,70.873,3.0256,0.0166,6.255,0,,100.0,51.3954,0xd3ddf557166820de,new_task_n,0.0,65.0452,211.75,-0.0456,-0.05,-0.003,0.9574
+gen_aware,c1908,64,train,10000,PASS,100.0,95.682,25/25,9.2871,0.9984,0.0,0.0911,36.4498,1.603,0.0052,6.26,0,0.0061,100.0,52.6124,0x9fddac8bf5132c0e3b8f5580bfe8e08b,new_task_n,0.0,57.5168,150.7,0.1256,0.13,-0.0276,7.638
+gen_aware,c1908,64,val,5000,PASS,100.0,95.6544,25/25,9.2921,0.9984,0.0,0.1823,36.4772,1.6088,0.0016,6.2416,0,0.0093,100.0,52.6328,0x9fddac8bf5132c0e3b8f5580bfe8e08b,new_task_n,0.0,57.5064,150.75,0.0648,0.07,-0.0281,7.5184
+gen_aware,c1908,64,test,5000,PASS,100.0,95.5904,25/25,9.4104,0.9984,0.0,0.1004,36.4606,1.6041,0.0032,6.2208,0,0.0126,100.0,52.8216,0x9fddac8bf5132c0e3b8f5580bfe8e08b,new_task_n,0.0,57.3136,149.73,0.036,0.04,-0.0268,7.7048
+gen_aware,c1908,64,historical_baseline,20000,PASS,100.0,95.6786,25/25,9.2171,0.9985,,,36.4684,1.6033,0.003,6.255,0,,100.0,52.6856,0x9fddac8bf5132c0e3b8f5580bfe8e08b,new_task_n,0.0,57.5432,150.89,0.0836,0.09,-0.0272,7.751
+
+
+################################################################################
+# FILE: final_generalization_results.csv (results/task_o_final_closure/final_generalization_results.csv)
+################################################################################
+
+method,benchmark,g,metric,train_val,val_val,test_val,historical_20k_val,gap_train_minus_test,abs_gap_train_test,gap_val_minus_test,abs_gap_val_test,gap_train_minus_val,evidence_source,train_5subset_std_pp,test_5subset_std_pp
+random_frozen_seed1,c432,8,t2_vc_pct,57.08,56.58,57.8,57.465,-0.72,0.72,-1.22,1.22,0.5,reused_from_task_l,,
+random_frozen_seed1,c432,8,t2_bc_pct,25.49,25.5914,26.5143,25.97,-1.0243,1.0243,-0.9229,0.9229,-0.1014,reused_from_task_l,0.6263,0.4626
+random_frozen_seed1,c432,8,t3_mean_vc_pct,21.775,21.8125,22.36,22.0287,-0.585,0.585,-0.5475,0.5475,-0.0375,reused_from_task_l,,
+random_frozen_seed1,c432,8,t3_mean_bc_pct,9.3996,9.5754,9.8239,9.6028,-0.4243,0.4243,-0.2486,0.2486,-0.1757,reused_from_task_l,,
+random_frozen_seed1,c432,8,t4_vc_pct,46.59,46.38,48.0,46.91,-1.41,1.41,-1.62,1.62,0.21,reused_from_task_l,,
+random_frozen_seed1,c432,8,t4_bc_pct,23.0843,23.5229,24.3514,23.5593,-1.2671,1.2671,-0.8286,0.8286,-0.4386,reused_from_task_l,,
+random_frozen_seed1,c432,16,t2_vc_pct,60.22,59.96,61.54,61.06,-1.32,1.32,-1.58,1.58,0.26,reused_from_task_l,,
+random_frozen_seed1,c432,16,t2_bc_pct,28.4286,28.7657,29.64,29.1779,-1.2114,1.2114,-0.8743,0.8743,-0.3371,reused_from_task_l,0.4762,0.353
+random_frozen_seed1,c432,16,t3_mean_vc_pct,18.0919,18.0113,18.4788,18.31,-0.3869,0.3869,-0.4675,0.4675,0.0806,reused_from_task_l,,
+random_frozen_seed1,c432,16,t3_mean_bc_pct,7.7211,7.7646,8.0084,7.8854,-0.2873,0.2873,-0.2437,0.2437,-0.0436,reused_from_task_l,,
+random_frozen_seed1,c432,16,t4_vc_pct,55.9,55.42,56.6,56.66,-0.7,0.7,-1.18,1.18,0.48,reused_from_task_l,,
+random_frozen_seed1,c432,16,t4_bc_pct,26.0386,26.1486,26.98,26.5986,-0.9414,0.9414,-0.8314,0.8314,-0.11,reused_from_task_l,,
+random_frozen_seed1,c432,32,t2_vc_pct,87.96,87.12,87.9,87.815,0.06,0.06,-0.78,0.78,0.84,reused_from_task_l,,
+random_frozen_seed1,c432,32,t2_bc_pct,35.8943,35.9514,36.6743,36.2286,-0.78,0.78,-0.7229,0.7229,-0.0571,reused_from_task_l,0.3445,0.6936
+random_frozen_seed1,c432,32,t3_mean_vc_pct,16.835,16.8206,17.0063,16.9569,-0.1713,0.1713,-0.1856,0.1856,0.0144,reused_from_task_l,,
+random_frozen_seed1,c432,32,t3_mean_bc_pct,6.6537,6.7145,6.8366,6.7654,-0.1829,0.1829,-0.1221,0.1221,-0.0608,reused_from_task_l,,
+random_frozen_seed1,c432,32,t4_vc_pct,74.08,73.16,74.88,74.04,-0.8,0.8,-1.72,1.72,0.92,reused_from_task_l,,
+random_frozen_seed1,c432,32,t4_bc_pct,30.0557,30.2686,31.1057,30.3021,-1.05,1.05,-0.8371,0.8371,-0.2129,reused_from_task_l,,
+random_frozen_seed1,c432,64,t2_vc_pct,97.76,97.68,98.1,97.605,-0.34,0.34,-0.42,0.42,0.08,reused_from_task_l,,
+random_frozen_seed1,c432,64,t2_bc_pct,36.8014,36.9543,37.5,37.1679,-0.6986,0.6986,-0.5457,0.5457,-0.1529,reused_from_task_l,0.3216,0.6555
+random_frozen_seed1,c432,64,t3_mean_vc_pct,18.9291,18.8938,19.2175,19.1243,-0.2884,0.2884,-0.3238,0.3238,0.0353,reused_from_task_l,,
+random_frozen_seed1,c432,64,t3_mean_bc_pct,7.2766,7.3197,7.5205,7.4241,-0.244,0.244,-0.2008,0.2008,-0.0431,reused_from_task_l,,
+random_frozen_seed1,c432,64,t4_vc_pct,80.66,79.76,81.04,81.085,-0.38,0.38,-1.28,1.28,0.9,reused_from_task_l,,
+random_frozen_seed1,c432,64,t4_bc_pct,33.4843,33.3429,34.4,33.925,-0.9157,0.9157,-1.0571,1.0571,0.1414,reused_from_task_l,,
+greedy_ref,c432,8,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_m,,
+greedy_ref,c432,8,t2_bc_pct,40.6586,40.3143,40.3686,40.3929,0.29,0.29,-0.0543,0.0543,0.3443,new_task_m,0.2083,0.6118
+greedy_ref,c432,8,t2_po_norm_entropy,0.9556,0.9557,0.958,0.9569,-0.0024,0.0024,-0.0023,0.0023,-0.0001,new_task_m,,
+greedy_ref,c432,8,t3_mean_vc_pct,42.4288,42.135,42.7275,42.5219,-0.2987,0.2987,-0.5925,0.5925,0.2938,new_task_m,,
+greedy_ref,c432,8,t3_mean_bc_pct,12.2325,12.1689,12.5082,12.359,-0.2757,0.2757,-0.3393,0.3393,0.0636,new_task_m,,
+greedy_ref,c432,8,t4_vc_pct,90.97,90.8,90.36,91.115,0.61,0.61,0.44,0.44,0.17,new_task_m,,
+greedy_ref,c432,8,t4_bc_pct,33.4686,33.0486,33.2057,33.3614,0.2629,0.2629,-0.1571,0.1571,0.42,new_task_m,,
+greedy_ref,c432,16,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_m,,
+greedy_ref,c432,16,t2_bc_pct,41.22,40.6914,40.7629,40.9143,0.4571,0.4571,-0.0714,0.0714,0.5286,new_task_m,0.2266,0.6456
+greedy_ref,c432,16,t2_po_norm_entropy,0.9502,0.9509,0.9509,0.9512,-0.0007,0.0007,0.0,0.0,-0.0007,new_task_m,,
+greedy_ref,c432,16,t3_mean_vc_pct,27.8863,27.725,28.0637,27.9413,-0.1775,0.1775,-0.3387,0.3387,0.1612,new_task_m,,
+greedy_ref,c432,16,t3_mean_bc_pct,8.4032,8.4143,8.5682,8.483,-0.165,0.165,-0.1539,0.1539,-0.0111,new_task_m,,
+greedy_ref,c432,16,t4_vc_pct,99.49,99.54,99.64,99.39,-0.15,0.15,-0.1,0.1,-0.05,new_task_m,,
+greedy_ref,c432,16,t4_bc_pct,40.7214,40.68,41.1171,40.7036,-0.3957,0.3957,-0.4371,0.4371,0.0414,new_task_m,,
+greedy_ref,c432,32,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_m,,
+greedy_ref,c432,32,t2_bc_pct,41.1914,40.4771,40.7771,41.0586,0.4143,0.4143,-0.3,0.3,0.7143,new_task_m,0.2294,0.4963
+greedy_ref,c432,32,t2_po_norm_entropy,0.9503,0.9508,0.951,0.951,-0.0007,0.0007,-0.0003,0.0003,-0.0004,new_task_m,,
+greedy_ref,c432,32,t3_mean_vc_pct,20.3453,20.28,20.5719,20.4377,-0.2266,0.2266,-0.2919,0.2919,0.0653,new_task_m,,
+greedy_ref,c432,32,t3_mean_bc_pct,6.4627,6.4915,6.6196,6.5474,-0.1569,0.1569,-0.1281,0.1281,-0.0288,new_task_m,,
+greedy_ref,c432,32,t4_vc_pct,99.37,99.4,99.2,99.33,0.17,0.17,0.2,0.2,-0.03,new_task_m,,
+greedy_ref,c432,32,t4_bc_pct,42.0943,41.9943,42.2314,42.4407,-0.1371,0.1371,-0.2371,0.2371,0.1,new_task_m,,
+greedy_ref,c432,64,t2_vc_pct,99.77,99.78,99.82,99.805,-0.05,0.05,-0.04,0.04,-0.01,new_task_m,,
+greedy_ref,c432,64,t2_bc_pct,41.9743,41.9657,42.0057,41.935,-0.0314,0.0314,-0.04,0.04,0.0086,new_task_m,0.2264,0.5534
+greedy_ref,c432,64,t2_po_norm_entropy,0.9542,0.9556,0.9548,0.9543,-0.0006,0.0006,0.0008,0.0008,-0.0015,new_task_m,,
+greedy_ref,c432,64,t3_mean_vc_pct,17.3486,17.3544,17.5572,17.4549,-0.2086,0.2086,-0.2028,0.2028,-0.0058,new_task_m,,
+greedy_ref,c432,64,t3_mean_bc_pct,6.0709,6.1,6.2164,6.1438,-0.1455,0.1455,-0.1165,0.1165,-0.029,new_task_m,,
+greedy_ref,c432,64,t4_vc_pct,96.17,96.46,96.06,96.305,0.11,0.11,0.4,0.4,-0.29,new_task_m,,
+greedy_ref,c432,64,t4_bc_pct,35.9314,36.2,36.4057,36.0664,-0.4743,0.4743,-0.2057,0.2057,-0.2686,new_task_m,,
+gen_aware,c432,8,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_m,,
+gen_aware,c432,8,t2_bc_pct,42.61,42.0257,42.1829,42.3364,0.4271,0.4271,-0.1571,0.1571,0.5843,new_task_m,0.1692,0.2283
+gen_aware,c432,8,t2_po_norm_entropy,0.9403,0.9423,0.9426,0.9409,-0.0024,0.0024,-0.0003,0.0003,-0.0021,new_task_m,,
+gen_aware,c432,8,t3_mean_vc_pct,39.3937,39.13,39.7075,39.4094,-0.3137,0.3137,-0.5775,0.5775,0.2637,new_task_m,,
+gen_aware,c432,8,t3_mean_bc_pct,10.7811,10.7625,11.0321,10.9015,-0.2511,0.2511,-0.2696,0.2696,0.0186,new_task_m,,
+gen_aware,c432,8,t4_vc_pct,54.4,52.58,55.24,53.58,-0.84,0.84,-2.66,2.66,1.82,new_task_m,,
+gen_aware,c432,8,t4_bc_pct,17.4714,17.3971,17.8429,17.2336,-0.3714,0.3714,-0.4457,0.4457,0.0743,new_task_m,,
+gen_aware,c432,16,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_m,,
+gen_aware,c432,16,t2_bc_pct,45.6,45.3686,45.5029,45.3493,0.0971,0.0971,-0.1343,0.1343,0.2314,new_task_m,0.087,0.3169
+gen_aware,c432,16,t2_po_norm_entropy,0.9488,0.951,0.9506,0.9499,-0.0018,0.0018,0.0004,0.0004,-0.0022,new_task_m,,
+gen_aware,c432,16,t3_mean_vc_pct,25.2644,25.2037,25.4312,25.2975,-0.1669,0.1669,-0.2275,0.2275,0.0606,new_task_m,,
+gen_aware,c432,16,t3_mean_bc_pct,7.1888,7.2107,7.297,7.2613,-0.1081,0.1081,-0.0862,0.0862,-0.0219,new_task_m,,
+gen_aware,c432,16,t4_vc_pct,99.34,99.48,99.56,99.37,-0.22,0.22,-0.08,0.08,-0.14,new_task_m,,
+gen_aware,c432,16,t4_bc_pct,39.0029,39.2743,39.3429,39.0707,-0.34,0.34,-0.0686,0.0686,-0.2714,new_task_m,,
+gen_aware,c432,32,t2_vc_pct,99.96,99.96,99.92,99.95,0.04,0.04,0.04,0.04,0.0,new_task_m,,
+gen_aware,c432,32,t2_bc_pct,45.6614,45.3371,45.22,45.385,0.4414,0.4414,0.1171,0.1171,0.3243,new_task_m,0.0508,0.4713
+gen_aware,c432,32,t2_po_norm_entropy,0.9498,0.9523,0.9521,0.9511,-0.0022,0.0022,0.0002,0.0002,-0.0024,new_task_m,,
+gen_aware,c432,32,t3_mean_vc_pct,19.8425,19.9475,20.0787,19.9692,-0.2362,0.2362,-0.1312,0.1312,-0.105,new_task_m,,
+gen_aware,c432,32,t3_mean_bc_pct,6.0053,6.0886,6.161,6.1078,-0.1557,0.1557,-0.0724,0.0724,-0.0833,new_task_m,,
+gen_aware,c432,32,t4_vc_pct,91.98,91.84,92.56,91.64,-0.58,0.58,-0.72,0.72,0.14,new_task_m,,
+gen_aware,c432,32,t4_bc_pct,35.4071,35.1971,36.0743,35.5379,-0.6671,0.6671,-0.8771,0.8771,0.21,new_task_m,,
+gen_aware,c432,64,t2_vc_pct,99.9,99.7,99.76,99.84,0.14,0.14,-0.06,0.06,0.2,new_task_m,,
+gen_aware,c432,64,t2_bc_pct,41.7871,41.5314,41.3714,41.6286,0.4157,0.4157,0.16,0.16,0.2557,new_task_m,0.0661,0.546
+gen_aware,c432,64,t2_po_norm_entropy,0.9418,0.9426,0.9435,0.9429,-0.0017,0.0017,-0.0009,0.0009,-0.0008,new_task_m,,
+gen_aware,c432,64,t3_mean_vc_pct,17.8566,17.925,18.1166,18.015,-0.26,0.26,-0.1916,0.1916,-0.0684,new_task_m,,
+gen_aware,c432,64,t3_mean_bc_pct,6.216,6.2661,6.4035,6.3288,-0.1875,0.1875,-0.1374,0.1374,-0.0501,new_task_m,,
+gen_aware,c432,64,t4_vc_pct,94.08,93.6,94.44,93.97,-0.36,0.36,-0.84,0.84,0.48,new_task_m,,
+gen_aware,c432,64,t4_bc_pct,33.4286,32.8371,33.4,33.2457,0.0286,0.0286,-0.5629,0.5629,0.5914,new_task_m,,
+random_frozen_seed1,c880,8,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+random_frozen_seed1,c880,8,t2_bc_pct,12.0188,11.9515,12.0262,12.0138,-0.0073,0.0073,-0.0746,0.0746,0.0673,new_task_n,0.04,0.0765
+random_frozen_seed1,c880,8,t2_po_norm_entropy,0.5656,0.5654,0.5671,0.5665,-0.0015,0.0015,-0.0017,0.0017,0.0002,new_task_n,,
+random_frozen_seed1,c880,8,t3_mean_vc_pct,46.5,45.975,46.275,46.3025,0.225,0.225,-0.3,0.3,0.525,new_task_n,,
+random_frozen_seed1,c880,8,t3_mean_bc_pct,1.9288,1.9059,1.9268,1.9236,0.002,0.002,-0.021,0.021,0.0229,new_task_n,,
+random_frozen_seed1,c880,8,t4_vc_pct,96.21,95.58,96.04,95.82,0.17,0.17,-0.46,0.46,0.63,new_task_n,,
+random_frozen_seed1,c880,8,t4_bc_pct,9.1338,8.9477,9.0585,9.0292,0.0754,0.0754,-0.1108,0.1108,0.1862,new_task_n,,
+random_frozen_seed1,c880,16,t2_vc_pct,90.43,90.66,90.38,90.625,0.05,0.05,0.28,0.28,-0.23,new_task_n,,
+random_frozen_seed1,c880,16,t2_bc_pct,8.9273,8.9838,8.9077,8.9569,0.0196,0.0196,0.0762,0.0762,-0.0565,new_task_n,0.1494,0.1181
+random_frozen_seed1,c880,16,t2_po_norm_entropy,0.6788,0.6774,0.6812,0.6799,-0.0023,0.0023,-0.0038,0.0038,0.0015,new_task_n,,
+random_frozen_seed1,c880,16,t3_mean_vc_pct,46.1906,45.85,45.9612,46.0819,0.2294,0.2294,-0.1112,0.1112,0.3406,new_task_n,,
+random_frozen_seed1,c880,16,t3_mean_bc_pct,1.8625,1.8463,1.8566,1.8598,0.0059,0.0059,-0.0102,0.0102,0.0161,new_task_n,,
+random_frozen_seed1,c880,16,t4_vc_pct,89.94,90.42,89.92,89.99,0.02,0.02,0.5,0.5,-0.48,new_task_n,,
+random_frozen_seed1,c880,16,t4_bc_pct,8.3054,8.35,8.24,8.3813,0.0654,0.0654,0.11,0.11,-0.0446,new_task_n,,
+random_frozen_seed1,c880,32,t2_vc_pct,98.4,98.72,98.56,98.48,-0.16,0.16,0.16,0.16,-0.32,new_task_n,,
+random_frozen_seed1,c880,32,t2_bc_pct,15.395,15.5962,15.3223,15.4048,0.0727,0.0727,0.2738,0.2738,-0.2012,new_task_n,0.0437,0.2286
+random_frozen_seed1,c880,32,t2_po_norm_entropy,0.7074,0.708,0.7076,0.7075,-0.0002,0.0002,0.0005,0.0005,-0.0007,new_task_n,,
+random_frozen_seed1,c880,32,t3_mean_vc_pct,48.1459,47.775,47.9038,48.0553,0.2422,0.2422,-0.1288,0.1288,0.3709,new_task_n,,
+random_frozen_seed1,c880,32,t3_mean_bc_pct,2.0414,2.0246,2.0318,2.0406,0.0097,0.0097,-0.0072,0.0072,0.0169,new_task_n,,
+random_frozen_seed1,c880,32,t4_vc_pct,96.15,96.48,96.58,96.635,-0.43,0.43,-0.1,0.1,-0.33,new_task_n,,
+random_frozen_seed1,c880,32,t4_bc_pct,12.3308,12.4238,12.2292,12.2958,0.1015,0.1015,0.1946,0.1946,-0.0931,new_task_n,,
+random_frozen_seed1,c880,64,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+random_frozen_seed1,c880,64,t2_bc_pct,28.8288,28.9385,28.5954,28.6956,0.2335,0.2335,0.3431,0.3431,-0.1096,new_task_n,0.2039,0.322
+random_frozen_seed1,c880,64,t2_po_norm_entropy,0.8078,0.8075,0.8069,0.8075,0.0008,0.0008,0.0006,0.0006,0.0003,new_task_n,,
+random_frozen_seed1,c880,64,t3_mean_vc_pct,55.5011,55.2938,55.3728,55.4531,0.1283,0.1283,-0.0791,0.0791,0.2073,new_task_n,,
+random_frozen_seed1,c880,64,t3_mean_bc_pct,2.3263,2.3162,2.3166,2.3247,0.0096,0.0096,-0.0005,0.0005,0.0101,new_task_n,,
+random_frozen_seed1,c880,64,t4_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+random_frozen_seed1,c880,64,t4_bc_pct,20.1215,19.9,20.02,20.0546,0.1015,0.1015,-0.12,0.12,0.2215,new_task_n,,
+greedy_ref,c880,8,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c880,8,t2_bc_pct,33.5308,33.4777,33.4431,33.5304,0.0877,0.0877,0.0346,0.0346,0.0531,new_task_n,0.1064,0.0889
+greedy_ref,c880,8,t2_po_norm_entropy,0.7614,0.7602,0.7599,0.7613,0.0014,0.0014,0.0002,0.0002,0.0012,new_task_n,,
+greedy_ref,c880,8,t3_mean_vc_pct,97.3688,97.3325,97.285,97.3206,0.0838,0.0838,0.0475,0.0475,0.0363,new_task_n,,
+greedy_ref,c880,8,t3_mean_bc_pct,4.1913,4.1847,4.1804,4.1913,0.011,0.011,0.0043,0.0043,0.0066,new_task_n,,
+greedy_ref,c880,8,t4_vc_pct,99.94,99.98,99.98,99.96,-0.04,0.04,0.0,0.0,-0.04,new_task_n,,
+greedy_ref,c880,8,t4_bc_pct,12.7877,12.8208,12.8338,12.8823,-0.0462,0.0462,-0.0131,0.0131,-0.0331,new_task_n,,
+greedy_ref,c880,16,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c880,16,t2_bc_pct,48.1781,48.1746,48.0662,48.1063,0.1119,0.1119,0.1085,0.1085,0.0035,new_task_n,0.1902,0.1431
+greedy_ref,c880,16,t2_po_norm_entropy,0.8446,0.8444,0.8439,0.8443,0.0007,0.0007,0.0005,0.0005,0.0002,new_task_n,,
+greedy_ref,c880,16,t3_mean_vc_pct,86.4169,86.3175,86.2237,86.2972,0.1931,0.1931,0.0938,0.0938,0.0994,new_task_n,,
+greedy_ref,c880,16,t3_mean_bc_pct,3.9275,3.9147,3.9059,3.922,0.0216,0.0216,0.0088,0.0088,0.0128,new_task_n,,
+greedy_ref,c880,16,t4_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c880,16,t4_bc_pct,25.9588,25.9662,25.8854,25.9146,0.0735,0.0735,0.0808,0.0808,-0.0073,new_task_n,,
+greedy_ref,c880,32,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c880,32,t2_bc_pct,53.8381,53.6592,53.7669,53.8038,0.0712,0.0712,-0.1077,0.1077,0.1788,new_task_n,0.2855,0.2306
+greedy_ref,c880,32,t2_po_norm_entropy,0.8719,0.8713,0.8715,0.8718,0.0004,0.0004,-0.0002,0.0002,0.0006,new_task_n,,
+greedy_ref,c880,32,t3_mean_vc_pct,60.0156,59.7906,59.8019,60.0203,0.2137,0.2137,-0.0113,0.0113,0.225,new_task_n,,
+greedy_ref,c880,32,t3_mean_bc_pct,2.6499,2.6362,2.6329,2.6484,0.017,0.017,0.0033,0.0033,0.0137,new_task_n,,
+greedy_ref,c880,32,t4_vc_pct,100.0,99.98,100.0,99.995,0.0,0.0,-0.02,0.02,0.02,new_task_n,,
+greedy_ref,c880,32,t4_bc_pct,24.6562,24.5992,24.5915,24.7121,0.0646,0.0646,0.0077,0.0077,0.0569,new_task_n,,
+greedy_ref,c880,64,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c880,64,t2_bc_pct,54.7758,54.5146,54.5492,54.7481,0.2265,0.2265,-0.0346,0.0346,0.2612,new_task_n,0.2547,0.1571
+greedy_ref,c880,64,t2_po_norm_entropy,0.8752,0.8744,0.8745,0.8752,0.0006,0.0006,-0.0001,0.0001,0.0008,new_task_n,,
+greedy_ref,c880,64,t3_mean_vc_pct,42.1747,41.9541,41.9778,42.2241,0.1969,0.1969,-0.0237,0.0237,0.2206,new_task_n,,
+greedy_ref,c880,64,t3_mean_bc_pct,1.8044,1.7922,1.7916,1.8051,0.0128,0.0128,0.0006,0.0006,0.0122,new_task_n,,
+greedy_ref,c880,64,t4_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c880,64,t4_bc_pct,27.0869,27.0654,27.0654,27.1012,0.0215,0.0215,0.0,0.0,0.0215,new_task_n,,
+gen_aware,c880,8,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c880,8,t2_bc_pct,33.5308,33.4777,33.4431,33.5304,0.0877,0.0877,0.0346,0.0346,0.0531,new_task_n,0.1064,0.0889
+gen_aware,c880,8,t2_po_norm_entropy,0.7614,0.7602,0.7599,0.7613,0.0014,0.0014,0.0002,0.0002,0.0012,new_task_n,,
+gen_aware,c880,8,t3_mean_vc_pct,97.3688,97.3325,97.285,97.3206,0.0838,0.0838,0.0475,0.0475,0.0363,new_task_n,,
+gen_aware,c880,8,t3_mean_bc_pct,4.1913,4.1847,4.1804,4.1913,0.011,0.011,0.0043,0.0043,0.0066,new_task_n,,
+gen_aware,c880,8,t4_vc_pct,99.94,99.98,99.98,99.96,-0.04,0.04,0.0,0.0,-0.04,new_task_n,,
+gen_aware,c880,8,t4_bc_pct,12.7877,12.8208,12.8338,12.8823,-0.0462,0.0462,-0.0131,0.0131,-0.0331,new_task_n,,
+gen_aware,c880,16,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c880,16,t2_bc_pct,48.0204,47.9508,47.9115,47.9673,0.1088,0.1088,0.0392,0.0392,0.0696,new_task_n,0.1397,0.152
+gen_aware,c880,16,t2_po_norm_entropy,0.8486,0.8481,0.8477,0.8485,0.0009,0.0009,0.0005,0.0005,0.0004,new_task_n,,
+gen_aware,c880,16,t3_mean_vc_pct,85.3256,85.185,85.165,85.1984,0.1606,0.1606,0.02,0.02,0.1406,new_task_n,,
+gen_aware,c880,16,t3_mean_bc_pct,3.6662,3.6544,3.6498,3.6599,0.0164,0.0164,0.0047,0.0047,0.0118,new_task_n,,
+gen_aware,c880,16,t4_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c880,16,t4_bc_pct,26.5281,26.4862,26.43,26.4654,0.0981,0.0981,0.0562,0.0562,0.0419,new_task_n,,
+gen_aware,c880,32,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c880,32,t2_bc_pct,53.8185,53.6562,53.6992,53.7829,0.1192,0.1192,-0.0431,0.0431,0.1623,new_task_n,0.2331,0.2871
+gen_aware,c880,32,t2_po_norm_entropy,0.8718,0.8712,0.8713,0.8717,0.0005,0.0005,-0.0001,0.0001,0.0005,new_task_n,,
+gen_aware,c880,32,t3_mean_vc_pct,59.2788,59.0087,59.0456,59.2481,0.2331,0.2331,-0.0369,0.0369,0.27,new_task_n,,
+gen_aware,c880,32,t3_mean_bc_pct,2.6262,2.6109,2.61,2.6234,0.0162,0.0162,0.0009,0.0009,0.0153,new_task_n,,
+gen_aware,c880,32,t4_vc_pct,100.0,100.0,99.98,99.985,0.02,0.02,0.02,0.02,0.0,new_task_n,,
+gen_aware,c880,32,t4_bc_pct,24.0835,23.8946,24.0,24.0815,0.0835,0.0835,-0.1054,0.1054,0.1888,new_task_n,,
+gen_aware,c880,64,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c880,64,t2_bc_pct,55.0762,55.0485,54.9954,55.059,0.0808,0.0808,0.0531,0.0531,0.0277,new_task_n,0.1178,0.164
+gen_aware,c880,64,t2_po_norm_entropy,0.8746,0.8744,0.8744,0.8746,0.0003,0.0003,0.0001,0.0001,0.0002,new_task_n,,
+gen_aware,c880,64,t3_mean_vc_pct,44.8316,44.6581,44.5953,44.8339,0.2362,0.2362,0.0628,0.0628,0.1734,new_task_n,,
+gen_aware,c880,64,t3_mean_bc_pct,1.9362,1.9268,1.9218,1.9345,0.0144,0.0144,0.005,0.005,0.0094,new_task_n,,
+gen_aware,c880,64,t4_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c880,64,t4_bc_pct,28.2923,28.3438,28.3969,28.4017,-0.1046,0.1046,-0.0531,0.0531,-0.0515,new_task_n,,
+random_frozen_seed1,c1908,8,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+random_frozen_seed1,c1908,8,t2_bc_pct,20.8528,21.0144,20.8984,20.9184,-0.0456,0.0456,0.116,0.116,-0.1616,new_task_n,0.1257,0.2601
+random_frozen_seed1,c1908,8,t2_po_norm_entropy,0.6143,0.6157,0.6158,0.6153,-0.0015,0.0015,-0.0001,0.0001,-0.0014,new_task_n,,
+random_frozen_seed1,c1908,8,t3_mean_vc_pct,82.6287,82.9225,82.69,82.73,-0.0613,0.0613,0.2325,0.2325,-0.2938,new_task_n,,
+random_frozen_seed1,c1908,8,t3_mean_bc_pct,3.6801,3.7168,3.6954,3.6917,-0.0153,0.0153,0.0214,0.0214,-0.0367,new_task_n,,
+random_frozen_seed1,c1908,8,t4_vc_pct,96.89,96.84,97.58,97.065,-0.69,0.69,-0.74,0.74,0.05,new_task_n,,
+random_frozen_seed1,c1908,8,t4_bc_pct,12.856,12.9344,12.8936,12.9176,-0.0376,0.0376,0.0408,0.0408,-0.0784,new_task_n,,
+random_frozen_seed1,c1908,16,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+random_frozen_seed1,c1908,16,t2_bc_pct,23.026,22.9864,23.092,23.026,-0.066,0.066,-0.1056,0.1056,0.0396,new_task_n,0.0908,0.2517
+random_frozen_seed1,c1908,16,t2_po_norm_entropy,0.6829,0.6829,0.6843,0.6833,-0.0014,0.0014,-0.0014,0.0014,0.0,new_task_n,,
+random_frozen_seed1,c1908,16,t3_mean_vc_pct,60.7231,60.9338,60.7475,60.8331,-0.0244,0.0244,0.1863,0.1863,-0.2106,new_task_n,,
+random_frozen_seed1,c1908,16,t3_mean_bc_pct,2.8708,2.8969,2.8789,2.8813,-0.0081,0.0081,0.018,0.018,-0.0261,new_task_n,,
+random_frozen_seed1,c1908,16,t4_vc_pct,97.76,97.88,98.32,97.955,-0.56,0.56,-0.44,0.44,-0.12,new_task_n,,
+random_frozen_seed1,c1908,16,t4_bc_pct,15.9548,16.0504,16.1504,16.0642,-0.1956,0.1956,-0.1,0.1,-0.0956,new_task_n,,
+random_frozen_seed1,c1908,32,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+random_frozen_seed1,c1908,32,t2_bc_pct,30.782,30.7264,30.9496,30.7184,-0.1676,0.1676,-0.2232,0.2232,0.0556,new_task_n,0.0704,0.1129
+random_frozen_seed1,c1908,32,t2_po_norm_entropy,0.7587,0.7577,0.7588,0.7579,-0.0002,0.0002,-0.0011,0.0011,0.0009,new_task_n,,
+random_frozen_seed1,c1908,32,t3_mean_vc_pct,63.7625,63.9269,63.81,63.903,-0.0475,0.0475,0.1169,0.1169,-0.1644,new_task_n,,
+random_frozen_seed1,c1908,32,t3_mean_bc_pct,3.0475,3.0658,3.0515,3.0586,-0.004,0.004,0.0143,0.0143,-0.0183,new_task_n,,
+random_frozen_seed1,c1908,32,t4_vc_pct,99.98,99.96,100.0,99.985,-0.02,0.02,-0.04,0.04,0.02,new_task_n,,
+random_frozen_seed1,c1908,32,t4_bc_pct,22.3348,22.3208,22.3672,22.2704,-0.0324,0.0324,-0.0464,0.0464,0.014,new_task_n,,
+random_frozen_seed1,c1908,64,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+random_frozen_seed1,c1908,64,t2_bc_pct,38.1652,38.148,38.2768,38.1354,-0.1116,0.1116,-0.1288,0.1288,0.0172,new_task_n,0.2115,0.2308
+random_frozen_seed1,c1908,64,t2_po_norm_entropy,0.8541,0.8546,0.8538,0.8538,0.0003,0.0003,0.0009,0.0009,-0.0006,new_task_n,,
+random_frozen_seed1,c1908,64,t3_mean_vc_pct,58.2403,58.3759,58.2816,58.3727,-0.0412,0.0412,0.0944,0.0944,-0.1356,new_task_n,,
+random_frozen_seed1,c1908,64,t3_mean_bc_pct,2.7308,2.7459,2.7332,2.7405,-0.0024,0.0024,0.0127,0.0127,-0.0151,new_task_n,,
+random_frozen_seed1,c1908,64,t4_vc_pct,99.79,99.74,99.8,99.77,-0.01,0.01,-0.06,0.06,0.05,new_task_n,,
+random_frozen_seed1,c1908,64,t4_bc_pct,22.7652,22.7272,22.5176,22.7972,0.2476,0.2476,0.2096,0.2096,0.038,new_task_n,,
+greedy_ref,c1908,8,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c1908,8,t2_bc_pct,36.1904,36.1984,36.1352,36.2144,0.0552,0.0552,0.0632,0.0632,-0.008,new_task_n,0.1018,0.143
+greedy_ref,c1908,8,t2_po_norm_entropy,0.7253,0.7261,0.7253,0.7254,0.0001,0.0001,0.0009,0.0009,-0.0008,new_task_n,,
+greedy_ref,c1908,8,t3_mean_vc_pct,95.225,95.26,95.2575,95.2938,-0.0325,0.0325,0.0025,0.0025,-0.035,new_task_n,,
+greedy_ref,c1908,8,t3_mean_bc_pct,4.5504,4.553,4.5477,4.5554,0.0027,0.0027,0.0053,0.0053,-0.0026,new_task_n,,
+greedy_ref,c1908,8,t4_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c1908,8,t4_bc_pct,17.7188,17.7384,17.652,17.6228,0.0668,0.0668,0.0864,0.0864,-0.0196,new_task_n,,
+greedy_ref,c1908,16,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c1908,16,t2_bc_pct,68.0936,68.088,68.0248,68.1102,0.0688,0.0688,0.0632,0.0632,0.0056,new_task_n,0.1054,0.1392
+greedy_ref,c1908,16,t2_po_norm_entropy,0.9012,0.9015,0.901,0.9012,0.0002,0.0002,0.0005,0.0005,-0.0003,new_task_n,,
+greedy_ref,c1908,16,t3_mean_vc_pct,97.5944,97.605,97.6075,97.6303,-0.0131,0.0131,-0.0025,0.0025,-0.0106,new_task_n,,
+greedy_ref,c1908,16,t3_mean_bc_pct,4.2745,4.2755,4.273,4.277,0.0015,0.0015,0.0025,0.0025,-0.001,new_task_n,,
+greedy_ref,c1908,16,t4_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c1908,16,t4_bc_pct,32.7448,32.7176,32.6128,32.5472,0.132,0.132,0.1048,0.1048,0.0272,new_task_n,,
+greedy_ref,c1908,32,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c1908,32,t2_bc_pct,95.7972,95.7728,95.7144,95.8092,0.0828,0.0828,0.0584,0.0584,0.0244,new_task_n,0.0994,0.1222
+greedy_ref,c1908,32,t2_po_norm_entropy,0.9985,0.9985,0.9984,0.9985,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c1908,32,t3_mean_vc_pct,70.9044,70.8544,70.9169,70.9077,-0.0125,0.0125,-0.0625,0.0625,0.05,new_task_n,,
+greedy_ref,c1908,32,t3_mean_bc_pct,3.0279,3.0266,3.0279,3.0286,-0.0,0.0,-0.0013,0.0013,0.0013,new_task_n,,
+greedy_ref,c1908,32,t4_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c1908,32,t4_bc_pct,50.41,50.4968,50.2352,50.438,0.1748,0.1748,0.2616,0.2616,-0.0868,new_task_n,,
+greedy_ref,c1908,64,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c1908,64,t2_bc_pct,95.5564,95.5896,95.5544,95.595,0.002,0.002,0.0352,0.0352,-0.0332,new_task_n,0.1126,0.1893
+greedy_ref,c1908,64,t2_po_norm_entropy,0.9984,0.9984,0.9984,0.9984,-0.0,0.0,0.0,0.0,-0.0,new_task_n,,
+greedy_ref,c1908,64,t3_mean_vc_pct,37.1809,37.2225,37.2094,37.2071,-0.0284,0.0284,0.0131,0.0131,-0.0416,new_task_n,,
+greedy_ref,c1908,64,t3_mean_bc_pct,1.6306,1.6369,1.6309,1.6305,-0.0002,0.0002,0.0061,0.0061,-0.0063,new_task_n,,
+greedy_ref,c1908,64,t4_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+greedy_ref,c1908,64,t4_bc_pct,44.9744,45.1144,45.1168,44.9346,-0.1424,0.1424,-0.0024,0.0024,-0.14,new_task_n,,
+gen_aware,c1908,8,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c1908,8,t2_bc_pct,36.1704,36.1768,36.1064,36.2008,0.064,0.064,0.0704,0.0704,-0.0064,new_task_n,0.0831,0.1494
+gen_aware,c1908,8,t2_po_norm_entropy,0.7248,0.7255,0.7246,0.725,0.0003,0.0003,0.001,0.001,-0.0007,new_task_n,,
+gen_aware,c1908,8,t3_mean_vc_pct,95.2212,95.2575,95.2375,95.29,-0.0162,0.0162,0.02,0.02,-0.0362,new_task_n,,
+gen_aware,c1908,8,t3_mean_bc_pct,4.5503,4.5529,4.5469,4.5552,0.0034,0.0034,0.006,0.006,-0.0027,new_task_n,,
+gen_aware,c1908,8,t4_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c1908,8,t4_bc_pct,18.6932,18.6848,18.748,18.5958,-0.0548,0.0548,-0.0632,0.0632,0.0084,new_task_n,,
+gen_aware,c1908,16,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c1908,16,t2_bc_pct,68.082,68.0816,68.0272,68.1144,0.0548,0.0548,0.0544,0.0544,0.0004,new_task_n,0.0841,0.1491
+gen_aware,c1908,16,t2_po_norm_entropy,0.9011,0.9014,0.9011,0.9012,0.0,0.0,0.0003,0.0003,-0.0003,new_task_n,,
+gen_aware,c1908,16,t3_mean_vc_pct,97.5856,97.6075,97.6,97.6241,-0.0144,0.0144,0.0075,0.0075,-0.0219,new_task_n,,
+gen_aware,c1908,16,t3_mean_bc_pct,4.2741,4.2756,4.2727,4.2768,0.0014,0.0014,0.0029,0.0029,-0.0015,new_task_n,,
+gen_aware,c1908,16,t4_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c1908,16,t4_bc_pct,36.1128,36.148,36.2016,36.0712,-0.0888,0.0888,-0.0536,0.0536,-0.0352,new_task_n,,
+gen_aware,c1908,32,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c1908,32,t2_bc_pct,95.7492,95.7128,95.68,95.7636,0.0692,0.0692,0.0328,0.0328,0.0364,new_task_n,0.0811,0.1198
+gen_aware,c1908,32,t2_po_norm_entropy,0.9985,0.9985,0.9984,0.9985,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c1908,32,t3_mean_vc_pct,70.8803,70.8306,70.8894,70.873,-0.0091,0.0091,-0.0588,0.0588,0.0497,new_task_n,,
+gen_aware,c1908,32,t3_mean_bc_pct,3.0253,3.0241,3.0252,3.0256,0.0001,0.0001,-0.001,0.001,0.0012,new_task_n,,
+gen_aware,c1908,32,t4_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c1908,32,t4_bc_pct,51.348,51.5424,51.5608,51.3954,-0.2128,0.2128,-0.0184,0.0184,-0.1944,new_task_n,,
+gen_aware,c1908,64,t2_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c1908,64,t2_bc_pct,95.682,95.6544,95.5904,95.6786,0.0916,0.0916,0.064,0.064,0.0276,new_task_n,0.0911,0.1004
+gen_aware,c1908,64,t2_po_norm_entropy,0.9984,0.9984,0.9984,0.9985,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c1908,64,t3_mean_vc_pct,36.4498,36.4772,36.4606,36.4684,-0.0108,0.0108,0.0166,0.0166,-0.0273,new_task_n,,
+gen_aware,c1908,64,t3_mean_bc_pct,1.603,1.6088,1.6041,1.6033,-0.0011,0.0011,0.0046,0.0046,-0.0057,new_task_n,,
+gen_aware,c1908,64,t4_vc_pct,100.0,100.0,100.0,100.0,0.0,0.0,0.0,0.0,0.0,new_task_n,,
+gen_aware,c1908,64,t4_bc_pct,52.6124,52.6328,52.8216,52.6856,-0.2092,0.2092,-0.1888,0.1888,-0.0204,new_task_n,,
+
+
+################################################################################
+# FILE: final_resource_comparison.csv (results/task_o_final_closure/final_resource_comparison.csv)
+################################################################################
+
+method,variant_id,circuit_role,benchmark,g,status,raw_total_cells,scopeinfo_cells_excluded,logic_cells,logic_delta_vs_orig,logic_overhead_pct,wires,wire_bits,ports,port_bits,seconds,cell_breakdown_json,evidence_source,log_path,logic_cell_delta_vs_rand1,overhead_pp_diff_vs_rand1
+baseline_orig,c432_orig,baseline_original,c432,0,PASS,122,0,122,0,0.0,129,170,2,43,0.297,"{""$_AND_"": 46, ""$_NAND_"": 39, ""$_ORNOT_"": 22, ""$_OR_"": 15}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_orig/yosys.log,0,0.0
+random_frozen_seed1,c432_g8_top,activated_top_const_folded,c432,8,PASS,138,16,122,0,0.0,194,258,2,43,0.359,"{""$_AND_"": 45, ""$_NAND_"": 40, ""$_ORNOT_"": 22, ""$_OR_"": 15, ""$scopeinfo"": 16}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g8_top/yosys.log,0,0.0
+random_frozen_seed1,c432_g8_open,open_locked_external_keys,c432,8,PASS,164,8,156,34,27.87,186,242,3,59,0.375,"{""$_ANDNOT_"": 3, ""$_AND_"": 45, ""$_MUX_"": 7, ""$_NAND_"": 60, ""$_NOR_"": 3, ""$_NOT_"": 7, ""$_ORNOT_"": 15, ""$_OR_"": 16, ""$scopeinfo"": 8}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g8_open/yosys.log,0,0.0
+random_frozen_seed1,c432_g8_activity_fixture,parameterized_full_hardware,c432,8,PASS,165,8,157,35,28.69,171,243,3,75,0.391,"{""$_ANDNOT_"": 7, ""$_AND_"": 42, ""$_MUX_"": 15, ""$_NAND_"": 51, ""$_NOR_"": 6, ""$_NOT_"": 8, ""$_ORNOT_"": 17, ""$_OR_"": 11, ""$scopeinfo"": 8}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g8_activity_fixture/yosys.log,0,0.0
+random_frozen_seed1,c432_g16_top,activated_top_const_folded,c432,16,PASS,155,32,123,1,0.82,253,341,2,43,0.375,"{""$_ANDNOT_"": 2, ""$_AND_"": 45, ""$_NAND_"": 41, ""$_NOR_"": 1, ""$_ORNOT_"": 22, ""$_OR_"": 12, ""$scopeinfo"": 32}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g16_top/yosys.log,0,0.0
+random_frozen_seed1,c432_g16_open,open_locked_external_keys,c432,16,PASS,202,16,186,64,52.46,238,310,3,75,0.375,"{""$_ANDNOT_"": 6, ""$_AND_"": 53, ""$_MUX_"": 13, ""$_NAND_"": 69, ""$_NOR_"": 2, ""$_NOT_"": 13, ""$_ORNOT_"": 13, ""$_OR_"": 17, ""$scopeinfo"": 16}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g16_open/yosys.log,0,0.0
+random_frozen_seed1,c432_g16_activity_fixture,parameterized_full_hardware,c432,16,PASS,214,16,198,76,62.3,218,322,3,107,0.438,"{""$_ANDNOT_"": 10, ""$_AND_"": 48, ""$_MUX_"": 30, ""$_NAND_"": 60, ""$_NOR_"": 6, ""$_NOT_"": 18, ""$_ORNOT_"": 17, ""$_OR_"": 9, ""$scopeinfo"": 16}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g16_activity_fixture/yosys.log,0,0.0
+random_frozen_seed1,c432_g32_top,activated_top_const_folded,c432,32,PASS,187,64,123,1,0.82,378,514,2,43,0.36,"{""$_AND_"": 47, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 22, ""$_OR_"": 13, ""$scopeinfo"": 64}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g32_top/yosys.log,0,0.0
+random_frozen_seed1,c432_g32_open,open_locked_external_keys,c432,32,PASS,256,32,224,102,83.61,329,433,3,107,0.391,"{""$_ANDNOT_"": 3, ""$_AND_"": 55, ""$_MUX_"": 27, ""$_NAND_"": 67, ""$_NOR_"": 4, ""$_NOT_"": 27, ""$_ORNOT_"": 20, ""$_OR_"": 21, ""$scopeinfo"": 32}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g32_open/yosys.log,0,0.0
+random_frozen_seed1,c432_g32_activity_fixture,parameterized_full_hardware,c432,32,PASS,269,32,237,115,94.26,278,446,3,171,0.421,"{""$_ANDNOT_"": 22, ""$_AND_"": 30, ""$_MUX_"": 64, ""$_NAND_"": 59, ""$_NOR_"": 7, ""$_NOT_"": 32, ""$_ORNOT_"": 17, ""$_OR_"": 6, ""$scopeinfo"": 32}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g32_activity_fixture/yosys.log,0,0.0
+random_frozen_seed1,c432_g64_top,activated_top_const_folded,c432,64,PASS,250,128,122,0,0.0,631,863,2,43,0.438,"{""$_AND_"": 45, ""$_NAND_"": 40, ""$_ORNOT_"": 22, ""$_OR_"": 15, ""$scopeinfo"": 128}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g64_top/yosys.log,0,0.0
+random_frozen_seed1,c432_g64_open,open_locked_external_keys,c432,64,PASS,353,64,289,167,136.89,487,655,3,171,0.469,"{""$_ANDNOT_"": 4, ""$_AND_"": 58, ""$_MUX_"": 57, ""$_NAND_"": 60, ""$_NOR_"": 2, ""$_NOT_"": 58, ""$_ORNOT_"": 18, ""$_OR_"": 32, ""$scopeinfo"": 64}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g64_open/yosys.log,0,0.0
+random_frozen_seed1,c432_g64_activity_fixture,parameterized_full_hardware,c432,64,PASS,384,64,320,198,162.3,390,686,3,299,0.515,"{""$_ANDNOT_"": 19, ""$_AND_"": 31, ""$_MUX_"": 120, ""$_NAND_"": 41, ""$_NOR_"": 8, ""$_NOT_"": 66, ""$_ORNOT_"": 18, ""$_OR_"": 17, ""$scopeinfo"": 64}",reused_from_task_l,results/novelty_v1/c432_pilot/yosys_synth/c432_g64_activity_fixture/yosys.log,0,0.0
+greedy_ref,c432_g8_top,activated_top_const_folded,c432,8,PASS,139,16,123,1,0.82,197,261,2,43,0.422,"{""$_ANDNOT_"": 1, ""$_AND_"": 46, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 23, ""$_OR_"": 12, ""$scopeinfo"": 16}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g8_top/yosys.log,1,0.82
+greedy_ref,c432_g8_open,open_locked_external_keys,c432,8,PASS,166,8,158,36,29.51,190,246,3,59,0.36,"{""$_ANDNOT_"": 3, ""$_AND_"": 50, ""$_MUX_"": 8, ""$_NAND_"": 57, ""$_NOR_"": 4, ""$_NOT_"": 8, ""$_ORNOT_"": 18, ""$_OR_"": 10, ""$scopeinfo"": 8}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g8_open/yosys.log,2,1.64
+greedy_ref,c432_g8_activity_fixture,parameterized_full_hardware,c432,8,PASS,171,8,163,41,33.61,179,251,3,75,0.422,"{""$_ANDNOT_"": 9, ""$_AND_"": 41, ""$_MUX_"": 14, ""$_NAND_"": 58, ""$_NOR_"": 6, ""$_NOT_"": 7, ""$_ORNOT_"": 15, ""$_OR_"": 13, ""$scopeinfo"": 8}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g8_activity_fixture/yosys.log,6,4.92
+greedy_ref,c432_g16_top,activated_top_const_folded,c432,16,PASS,155,32,123,1,0.82,259,347,2,43,0.437,"{""$_ANDNOT_"": 1, ""$_AND_"": 46, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 23, ""$_OR_"": 12, ""$scopeinfo"": 32}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g16_top/yosys.log,0,0.0
+greedy_ref,c432_g16_open,open_locked_external_keys,c432,16,PASS,198,16,182,60,49.18,240,312,3,75,0.39,"{""$_ANDNOT_"": 4, ""$_AND_"": 52, ""$_MUX_"": 14, ""$_NAND_"": 58, ""$_NOR_"": 3, ""$_NOT_"": 14, ""$_ORNOT_"": 20, ""$_OR_"": 17, ""$scopeinfo"": 16}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g16_open/yosys.log,-4,-3.28
+greedy_ref,c432_g16_activity_fixture,parameterized_full_hardware,c432,16,PASS,209,16,193,71,58.2,219,323,3,107,0.422,"{""$_ANDNOT_"": 15, ""$_AND_"": 45, ""$_MUX_"": 26, ""$_NAND_"": 57, ""$_NOR_"": 7, ""$_NOT_"": 13, ""$_ORNOT_"": 17, ""$_OR_"": 13, ""$scopeinfo"": 16}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g16_activity_fixture/yosys.log,-5,-4.1
+greedy_ref,c432_g32_top,activated_top_const_folded,c432,32,PASS,187,64,123,1,0.82,378,514,2,43,0.453,"{""$_ANDNOT_"": 1, ""$_AND_"": 46, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 23, ""$_OR_"": 12, ""$scopeinfo"": 64}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g32_top/yosys.log,0,0.0
+greedy_ref,c432_g32_open,open_locked_external_keys,c432,32,PASS,252,32,220,98,80.33,327,431,3,107,0.406,"{""$_ANDNOT_"": 5, ""$_AND_"": 53, ""$_MUX_"": 29, ""$_NAND_"": 61, ""$_NOR_"": 3, ""$_NOT_"": 29, ""$_ORNOT_"": 20, ""$_OR_"": 20, ""$scopeinfo"": 32}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g32_open/yosys.log,-4,-3.28
+greedy_ref,c432_g32_activity_fixture,parameterized_full_hardware,c432,32,PASS,273,32,241,119,97.54,284,452,3,171,0.484,"{""$_ANDNOT_"": 20, ""$_AND_"": 41, ""$_MUX_"": 59, ""$_NAND_"": 57, ""$_NOR_"": 4, ""$_NOT_"": 29, ""$_ORNOT_"": 17, ""$_OR_"": 14, ""$scopeinfo"": 32}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g32_activity_fixture/yosys.log,4,3.28
+greedy_ref,c432_g64_top,activated_top_const_folded,c432,64,PASS,251,128,123,1,0.82,626,858,2,43,0.484,"{""$_ANDNOT_"": 1, ""$_AND_"": 45, ""$_NAND_"": 41, ""$_NOR_"": 1, ""$_ORNOT_"": 23, ""$_OR_"": 12, ""$scopeinfo"": 128}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g64_top/yosys.log,1,0.82
+greedy_ref,c432_g64_open,open_locked_external_keys,c432,64,PASS,355,64,291,169,138.52,502,670,3,171,0.437,"{""$_ANDNOT_"": 5, ""$_AND_"": 58, ""$_MUX_"": 61, ""$_NAND_"": 47, ""$_NOR_"": 5, ""$_NOT_"": 63, ""$_ORNOT_"": 13, ""$_OR_"": 39, ""$scopeinfo"": 64}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g64_open/yosys.log,2,1.63
+greedy_ref,c432_g64_activity_fixture,parameterized_full_hardware,c432,64,PASS,401,64,337,215,176.23,420,716,3,299,0.641,"{""$_ANDNOT_"": 18, ""$_AND_"": 53, ""$_MUX_"": 113, ""$_NAND_"": 45, ""$_NOR_"": 16, ""$_NOT_"": 61, ""$_ORNOT_"": 7, ""$_OR_"": 24, ""$scopeinfo"": 64}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/greedy_ref/c432_g64_activity_fixture/yosys.log,17,13.93
+gen_aware,c432_g8_top,activated_top_const_folded,c432,8,PASS,138,16,122,0,0.0,196,260,2,43,0.422,"{""$_ANDNOT_"": 3, ""$_AND_"": 44, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 22, ""$_OR_"": 12, ""$scopeinfo"": 16}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g8_top/yosys.log,0,0.0
+gen_aware,c432_g8_open,open_locked_external_keys,c432,8,PASS,164,8,156,34,27.87,186,242,3,59,0.406,"{""$_ANDNOT_"": 5, ""$_AND_"": 53, ""$_MUX_"": 7, ""$_NAND_"": 49, ""$_NOR_"": 1, ""$_NOT_"": 7, ""$_ORNOT_"": 20, ""$_OR_"": 14, ""$scopeinfo"": 8}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g8_open/yosys.log,0,0.0
+gen_aware,c432_g8_activity_fixture,parameterized_full_hardware,c432,8,PASS,168,8,160,38,31.15,174,246,3,75,0.406,"{""$_ANDNOT_"": 9, ""$_AND_"": 42, ""$_MUX_"": 14, ""$_NAND_"": 48, ""$_NOR_"": 1, ""$_NOT_"": 7, ""$_ORNOT_"": 24, ""$_OR_"": 15, ""$scopeinfo"": 8}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g8_activity_fixture/yosys.log,3,2.46
+gen_aware,c432_g16_top,activated_top_const_folded,c432,16,PASS,154,32,122,0,0.0,254,342,2,43,0.391,"{""$_ANDNOT_"": 3, ""$_AND_"": 44, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 22, ""$_OR_"": 12, ""$scopeinfo"": 32}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g16_top/yosys.log,-1,-0.82
+gen_aware,c432_g16_open,open_locked_external_keys,c432,16,PASS,200,16,184,62,50.82,240,312,3,75,0.406,"{""$_ANDNOT_"": 10, ""$_AND_"": 48, ""$_MUX_"": 16, ""$_NAND_"": 65, ""$_NOT_"": 16, ""$_ORNOT_"": 16, ""$_OR_"": 13, ""$scopeinfo"": 16}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g16_open/yosys.log,-2,-1.64
+gen_aware,c432_g16_activity_fixture,parameterized_full_hardware,c432,16,PASS,207,16,191,69,56.56,215,319,3,107,0.484,"{""$_ANDNOT_"": 18, ""$_AND_"": 36, ""$_MUX_"": 29, ""$_NAND_"": 64, ""$_NOR_"": 2, ""$_NOT_"": 14, ""$_ORNOT_"": 16, ""$_OR_"": 12, ""$scopeinfo"": 16}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g16_activity_fixture/yosys.log,-7,-5.74
+gen_aware,c432_g32_top,activated_top_const_folded,c432,32,PASS,187,64,123,1,0.82,378,514,2,43,0.406,"{""$_ANDNOT_"": 1, ""$_AND_"": 46, ""$_NAND_"": 40, ""$_NOR_"": 1, ""$_ORNOT_"": 23, ""$_OR_"": 12, ""$scopeinfo"": 64}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g32_top/yosys.log,0,0.0
+gen_aware,c432_g32_open,open_locked_external_keys,c432,32,PASS,257,32,225,103,84.43,337,441,3,107,0.422,"{""$_ANDNOT_"": 8, ""$_AND_"": 53, ""$_MUX_"": 31, ""$_NAND_"": 60, ""$_NOR_"": 1, ""$_NOT_"": 31, ""$_ORNOT_"": 27, ""$_OR_"": 14, ""$scopeinfo"": 32}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g32_open/yosys.log,1,0.82
+gen_aware,c432_g32_activity_fixture,parameterized_full_hardware,c432,32,PASS,275,32,243,121,99.18,291,459,3,171,0.485,"{""$_ANDNOT_"": 32, ""$_AND_"": 34, ""$_MUX_"": 58, ""$_NAND_"": 58, ""$_NOR_"": 1, ""$_NOT_"": 32, ""$_ORNOT_"": 15, ""$_OR_"": 13, ""$scopeinfo"": 32}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g32_activity_fixture/yosys.log,6,4.92
+gen_aware,c432_g64_top,activated_top_const_folded,c432,64,PASS,251,128,123,1,0.82,626,858,2,43,0.454,"{""$_ANDNOT_"": 1, ""$_AND_"": 45, ""$_NAND_"": 41, ""$_NOR_"": 1, ""$_ORNOT_"": 23, ""$_OR_"": 12, ""$scopeinfo"": 128}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g64_top/yosys.log,1,0.82
+gen_aware,c432_g64_open,open_locked_external_keys,c432,64,PASS,359,64,295,173,141.8,504,672,3,171,0.485,"{""$_ANDNOT_"": 11, ""$_AND_"": 59, ""$_MUX_"": 61, ""$_NAND_"": 46, ""$_NOR_"": 4, ""$_NOT_"": 64, ""$_ORNOT_"": 5, ""$_OR_"": 45, ""$scopeinfo"": 64}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g64_open/yosys.log,6,4.91
+gen_aware,c432_g64_activity_fixture,parameterized_full_hardware,c432,64,PASS,405,64,341,219,179.51,422,718,3,299,0.563,"{""$_ANDNOT_"": 35, ""$_AND_"": 45, ""$_MUX_"": 108, ""$_NAND_"": 61, ""$_NOR_"": 5, ""$_NOT_"": 60, ""$_ORNOT_"": 16, ""$_OR_"": 11, ""$scopeinfo"": 64}",new_task_m,results/novelty_v1/c432_task_m/yosys_synth/gen_aware/c432_g64_activity_fixture/yosys.log,21,17.21
+baseline_orig,c880_orig,baseline_original,c880,0,PASS,257,0,257,0,0.0,297,381,2,86,0.344,"{""$_ANDNOT_"": 20, ""$_AND_"": 84, ""$_NAND_"": 109, ""$_NOT_"": 1, ""$_ORNOT_"": 1, ""$_OR_"": 17, ""$_XNOR_"": 16, ""$_XOR_"": 9}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/c880_orig/yosys.log,0,0.0
+random_frozen_seed1,c880_g8_top,activated_top_const_folded,c880,8,PASS,270,16,254,-3,-1.17,362,469,2,86,0.375,"{""$_ANDNOT_"": 15, ""$_AND_"": 83, ""$_NAND_"": 111, ""$_ORNOT_"": 5, ""$_OR_"": 13, ""$_XNOR_"": 16, ""$_XOR_"": 11, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/random_frozen_seed1/c880_g8_top/yosys.log,0,0.0
+random_frozen_seed1,c880_g8_open,open_locked_external_keys,c880,8,PASS,280,8,272,15,5.84,337,436,3,102,0.359,"{""$_ANDNOT_"": 12, ""$_AND_"": 89, ""$_MUX_"": 7, ""$_NAND_"": 110, ""$_NOR_"": 1, ""$_NOT_"": 5, ""$_ORNOT_"": 7, ""$_OR_"": 18, ""$_XNOR_"": 19, ""$_XOR_"": 4, ""$scopeinfo"": 8}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/random_frozen_seed1/c880_g8_open/yosys.log,0,0.0
+random_frozen_seed1,c880_g8_activity_fixture,parameterized_full_hardware,c880,8,PASS,297,8,289,32,12.45,338,453,3,118,0.39,"{""$_ANDNOT_"": 17, ""$_AND_"": 92, ""$_MUX_"": 7, ""$_NAND_"": 116, ""$_NOR_"": 2, ""$_NOT_"": 3, ""$_ORNOT_"": 9, ""$_OR_"": 20, ""$_XNOR_"": 18, ""$_XOR_"": 5, ""$scopeinfo"": 8}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/random_frozen_seed1/c880_g8_activity_fixture/yosys.log,0,0.0
+random_frozen_seed1,c880_g16_top,activated_top_const_folded,c880,16,PASS,289,32,257,0,0.0,426,557,2,86,0.422,"{""$_ANDNOT_"": 18, ""$_AND_"": 84, ""$_NAND_"": 110, ""$_NOT_"": 1, ""$_ORNOT_"": 1, ""$_OR_"": 18, ""$_XNOR_"": 15, ""$_XOR_"": 10, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/random_frozen_seed1/c880_g16_top/yosys.log,0,0.0
+random_frozen_seed1,c880_g16_open,open_locked_external_keys,c880,16,PASS,312,16,296,39,15.18,382,497,3,118,0.375,"{""$_ANDNOT_"": 13, ""$_AND_"": 95, ""$_MUX_"": 11, ""$_NAND_"": 113, ""$_NOR_"": 2, ""$_NOT_"": 10, ""$_ORNOT_"": 7, ""$_OR_"": 25, ""$_XNOR_"": 17, ""$_XOR_"": 3, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/random_frozen_seed1/c880_g16_open/yosys.log,0,0.0
+random_frozen_seed1,c880_g16_activity_fixture,parameterized_full_hardware,c880,16,PASS,336,16,320,63,24.51,374,521,3,150,0.422,"{""$_ANDNOT_"": 19, ""$_AND_"": 98, ""$_MUX_"": 19, ""$_NAND_"": 113, ""$_NOR_"": 7, ""$_NOT_"": 8, ""$_ORNOT_"": 11, ""$_OR_"": 25, ""$_XNOR_"": 15, ""$_XOR_"": 5, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/random_frozen_seed1/c880_g16_activity_fixture/yosys.log,0,0.0
+random_frozen_seed1,c880_g32_top,activated_top_const_folded,c880,32,PASS,319,64,255,-2,-0.78,551,730,2,86,0.469,"{""$_ANDNOT_"": 20, ""$_AND_"": 85, ""$_NAND_"": 106, ""$_NOT_"": 1, ""$_ORNOT_"": 1, ""$_OR_"": 16, ""$_XNOR_"": 17, ""$_XOR_"": 9, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/random_frozen_seed1/c880_g32_top/yosys.log,0,0.0
+random_frozen_seed1,c880_g32_open,open_locked_external_keys,c880,32,PASS,365,32,333,76,29.57,461,608,3,150,0.437,"{""$_ANDNOT_"": 20, ""$_AND_"": 103, ""$_MUX_"": 19, ""$_NAND_"": 119, ""$_NOR_"": 3, ""$_NOT_"": 15, ""$_ORNOT_"": 12, ""$_OR_"": 24, ""$_XNOR_"": 15, ""$_XOR_"": 3, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/random_frozen_seed1/c880_g32_open/yosys.log,0,0.0
+random_frozen_seed1,c880_g32_activity_fixture,parameterized_full_hardware,c880,32,PASS,411,32,379,122,47.47,443,654,3,214,0.531,"{""$_ANDNOT_"": 19, ""$_AND_"": 109, ""$_MUX_"": 38, ""$_NAND_"": 121, ""$_NOR_"": 4, ""$_NOT_"": 21, ""$_ORNOT_"": 19, ""$_OR_"": 29, ""$_XNOR_"": 13, ""$_XOR_"": 6, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/random_frozen_seed1/c880_g32_activity_fixture/yosys.log,0,0.0
+random_frozen_seed1,c880_g64_top,activated_top_const_folded,c880,64,PASS,383,128,255,-2,-0.78,812,1087,2,86,0.453,"{""$_ANDNOT_"": 19, ""$_AND_"": 85, ""$_NAND_"": 108, ""$_NOT_"": 1, ""$_ORNOT_"": 1, ""$_OR_"": 15, ""$_XNOR_"": 16, ""$_XOR_"": 10, ""$scopeinfo"": 128}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/random_frozen_seed1/c880_g64_top/yosys.log,0,0.0
+random_frozen_seed1,c880_g64_open,open_locked_external_keys,c880,64,PASS,469,64,405,148,57.59,619,830,3,214,0.437,"{""$_ANDNOT_"": 14, ""$_AND_"": 101, ""$_MUX_"": 47, ""$_NAND_"": 134, ""$_NOR_"": 4, ""$_NOT_"": 45, ""$_ORNOT_"": 16, ""$_OR_"": 32, ""$_XNOR_"": 9, ""$_XOR_"": 3, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/random_frozen_seed1/c880_g64_open/yosys.log,0,0.0
+random_frozen_seed1,c880_g64_activity_fixture,parameterized_full_hardware,c880,64,PASS,557,64,493,236,91.83,579,918,3,342,0.531,"{""$_ANDNOT_"": 23, ""$_AND_"": 117, ""$_MUX_"": 85, ""$_NAND_"": 131, ""$_NOR_"": 17, ""$_NOT_"": 45, ""$_ORNOT_"": 27, ""$_OR_"": 38, ""$_XNOR_"": 8, ""$_XOR_"": 2, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/random_frozen_seed1/c880_g64_activity_fixture/yosys.log,0,0.0
+greedy_ref,c880_g8_top,activated_top_const_folded,c880,8,PASS,271,16,255,-2,-0.78,361,468,2,86,0.359,"{""$_ANDNOT_"": 20, ""$_AND_"": 85, ""$_NAND_"": 106, ""$_NOT_"": 1, ""$_ORNOT_"": 1, ""$_OR_"": 16, ""$_XNOR_"": 17, ""$_XOR_"": 9, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/greedy_ref/c880_g8_top/yosys.log,1,0.39
+greedy_ref,c880_g8_open,open_locked_external_keys,c880,8,PASS,278,8,270,13,5.06,335,434,3,102,0.359,"{""$_ANDNOT_"": 20, ""$_AND_"": 78, ""$_MUX_"": 8, ""$_NAND_"": 114, ""$_NOR_"": 1, ""$_NOT_"": 8, ""$_ORNOT_"": 5, ""$_OR_"": 13, ""$_XNOR_"": 16, ""$_XOR_"": 7, ""$scopeinfo"": 8}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/greedy_ref/c880_g8_open/yosys.log,-2,-0.78
+greedy_ref,c880_g8_activity_fixture,parameterized_full_hardware,c880,8,PASS,287,8,279,22,8.56,328,443,3,118,0.406,"{""$_ANDNOT_"": 20, ""$_AND_"": 84, ""$_MUX_"": 12, ""$_NAND_"": 103, ""$_NOR_"": 3, ""$_NOT_"": 7, ""$_ORNOT_"": 13, ""$_OR_"": 12, ""$_XNOR_"": 17, ""$_XOR_"": 8, ""$scopeinfo"": 8}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/greedy_ref/c880_g8_activity_fixture/yosys.log,-10,-3.89
+greedy_ref,c880_g16_top,activated_top_const_folded,c880,16,PASS,287,32,255,-2,-0.78,427,558,2,86,0.391,"{""$_ANDNOT_"": 19, ""$_AND_"": 85, ""$_NAND_"": 107, ""$_NOT_"": 1, ""$_ORNOT_"": 1, ""$_OR_"": 16, ""$_XNOR_"": 16, ""$_XOR_"": 10, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/greedy_ref/c880_g16_top/yosys.log,-2,-0.78
+greedy_ref,c880_g16_open,open_locked_external_keys,c880,16,PASS,303,16,287,30,11.67,371,486,3,118,0.391,"{""$_ANDNOT_"": 16, ""$_AND_"": 78, ""$_MUX_"": 13, ""$_NAND_"": 114, ""$_NOR_"": 1, ""$_NOT_"": 13, ""$_ORNOT_"": 7, ""$_OR_"": 21, ""$_XNOR_"": 17, ""$_XOR_"": 7, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/greedy_ref/c880_g16_open/yosys.log,-9,-3.51
+greedy_ref,c880_g16_activity_fixture,parameterized_full_hardware,c880,16,PASS,327,16,311,54,21.01,363,510,3,150,0.437,"{""$_ANDNOT_"": 17, ""$_AND_"": 88, ""$_MUX_"": 21, ""$_NAND_"": 115, ""$_NOR_"": 5, ""$_NOT_"": 10, ""$_ORNOT_"": 9, ""$_OR_"": 22, ""$_XNOR_"": 21, ""$_XOR_"": 3, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/greedy_ref/c880_g16_activity_fixture/yosys.log,-9,-3.5
+greedy_ref,c880_g32_top,activated_top_const_folded,c880,32,PASS,319,64,255,-2,-0.78,559,738,2,86,0.422,"{""$_ANDNOT_"": 20, ""$_AND_"": 85, ""$_NAND_"": 106, ""$_NOT_"": 1, ""$_ORNOT_"": 1, ""$_OR_"": 16, ""$_XNOR_"": 17, ""$_XOR_"": 9, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/greedy_ref/c880_g32_top/yosys.log,0,0.0
+greedy_ref,c880_g32_open,open_locked_external_keys,c880,32,PASS,359,32,327,70,27.24,450,597,3,150,0.422,"{""$_ANDNOT_"": 20, ""$_AND_"": 91, ""$_MUX_"": 24, ""$_NAND_"": 119, ""$_NOR_"": 2, ""$_NOT_"": 22, ""$_ORNOT_"": 9, ""$_OR_"": 18, ""$_XNOR_"": 14, ""$_XOR_"": 8, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/greedy_ref/c880_g32_open/yosys.log,-6,-2.33
+greedy_ref,c880_g32_activity_fixture,parameterized_full_hardware,c880,32,PASS,402,32,370,113,43.97,429,640,3,214,0.453,"{""$_ANDNOT_"": 22, ""$_AND_"": 100, ""$_MUX_"": 40, ""$_NAND_"": 122, ""$_NOR_"": 7, ""$_NOT_"": 18, ""$_ORNOT_"": 12, ""$_OR_"": 27, ""$_XNOR_"": 17, ""$_XOR_"": 5, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/greedy_ref/c880_g32_activity_fixture/yosys.log,-9,-3.5
+greedy_ref,c880_g64_top,activated_top_const_folded,c880,64,PASS,383,128,255,-2,-0.78,826,1101,2,86,0.484,"{""$_ANDNOT_"": 20, ""$_AND_"": 85, ""$_NAND_"": 106, ""$_NOT_"": 1, ""$_ORNOT_"": 1, ""$_OR_"": 16, ""$_XNOR_"": 17, ""$_XOR_"": 9, ""$scopeinfo"": 128}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/greedy_ref/c880_g64_top/yosys.log,0,0.0
+greedy_ref,c880_g64_open,open_locked_external_keys,c880,64,PASS,478,64,414,157,61.09,614,825,3,214,0.5,"{""$_ANDNOT_"": 14, ""$_AND_"": 102, ""$_MUX_"": 48, ""$_NAND_"": 143, ""$_NOR_"": 5, ""$_NOT_"": 47, ""$_ORNOT_"": 12, ""$_OR_"": 25, ""$_XNOR_"": 14, ""$_XOR_"": 4, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/greedy_ref/c880_g64_open/yosys.log,9,3.5
+greedy_ref,c880_g64_activity_fixture,parameterized_full_hardware,c880,64,PASS,541,64,477,220,85.6,549,888,3,342,0.531,"{""$_ANDNOT_"": 29, ""$_AND_"": 111, ""$_MUX_"": 90, ""$_NAND_"": 127, ""$_NOR_"": 8, ""$_NOT_"": 45, ""$_ORNOT_"": 17, ""$_OR_"": 32, ""$_XNOR_"": 15, ""$_XOR_"": 3, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/greedy_ref/c880_g64_activity_fixture/yosys.log,-16,-6.23
+gen_aware,c880_g8_top,activated_top_const_folded,c880,8,PASS,271,16,255,-2,-0.78,361,468,2,86,0.391,"{""$_ANDNOT_"": 20, ""$_AND_"": 85, ""$_NAND_"": 106, ""$_NOT_"": 1, ""$_ORNOT_"": 1, ""$_OR_"": 16, ""$_XNOR_"": 17, ""$_XOR_"": 9, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/gen_aware/c880_g8_top/yosys.log,1,0.39
+gen_aware,c880_g8_open,open_locked_external_keys,c880,8,PASS,278,8,270,13,5.06,335,434,3,102,0.375,"{""$_ANDNOT_"": 20, ""$_AND_"": 78, ""$_MUX_"": 8, ""$_NAND_"": 114, ""$_NOR_"": 1, ""$_NOT_"": 8, ""$_ORNOT_"": 5, ""$_OR_"": 13, ""$_XNOR_"": 16, ""$_XOR_"": 7, ""$scopeinfo"": 8}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/gen_aware/c880_g8_open/yosys.log,-2,-0.78
+gen_aware,c880_g8_activity_fixture,parameterized_full_hardware,c880,8,PASS,287,8,279,22,8.56,328,443,3,118,0.391,"{""$_ANDNOT_"": 20, ""$_AND_"": 84, ""$_MUX_"": 12, ""$_NAND_"": 103, ""$_NOR_"": 3, ""$_NOT_"": 7, ""$_ORNOT_"": 13, ""$_OR_"": 12, ""$_XNOR_"": 17, ""$_XOR_"": 8, ""$scopeinfo"": 8}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/gen_aware/c880_g8_activity_fixture/yosys.log,-10,-3.89
+gen_aware,c880_g16_top,activated_top_const_folded,c880,16,PASS,287,32,255,-2,-0.78,427,558,2,86,0.391,"{""$_ANDNOT_"": 19, ""$_AND_"": 85, ""$_NAND_"": 107, ""$_NOT_"": 1, ""$_ORNOT_"": 1, ""$_OR_"": 16, ""$_XNOR_"": 16, ""$_XOR_"": 10, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/gen_aware/c880_g16_top/yosys.log,-2,-0.78
+gen_aware,c880_g16_open,open_locked_external_keys,c880,16,PASS,303,16,287,30,11.67,371,486,3,118,0.391,"{""$_ANDNOT_"": 20, ""$_AND_"": 77, ""$_MUX_"": 12, ""$_NAND_"": 117, ""$_NOR_"": 1, ""$_NOT_"": 12, ""$_ORNOT_"": 4, ""$_OR_"": 21, ""$_XNOR_"": 17, ""$_XOR_"": 6, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/gen_aware/c880_g16_open/yosys.log,-9,-3.51
+gen_aware,c880_g16_activity_fixture,parameterized_full_hardware,c880,16,PASS,325,16,309,52,20.23,361,508,3,150,0.407,"{""$_ANDNOT_"": 17, ""$_AND_"": 87, ""$_MUX_"": 22, ""$_NAND_"": 114, ""$_NOR_"": 5, ""$_NOT_"": 11, ""$_ORNOT_"": 7, ""$_OR_"": 22, ""$_XNOR_"": 20, ""$_XOR_"": 4, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/gen_aware/c880_g16_activity_fixture/yosys.log,-11,-4.28
+gen_aware,c880_g32_top,activated_top_const_folded,c880,32,PASS,319,64,255,-2,-0.78,559,738,2,86,0.391,"{""$_ANDNOT_"": 20, ""$_AND_"": 85, ""$_NAND_"": 107, ""$_NOT_"": 1, ""$_ORNOT_"": 1, ""$_OR_"": 15, ""$_XNOR_"": 17, ""$_XOR_"": 9, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/gen_aware/c880_g32_top/yosys.log,0,0.0
+gen_aware,c880_g32_open,open_locked_external_keys,c880,32,PASS,364,32,332,75,29.18,455,602,3,150,0.406,"{""$_ANDNOT_"": 12, ""$_AND_"": 97, ""$_MUX_"": 23, ""$_NAND_"": 120, ""$_NOR_"": 1, ""$_NOT_"": 24, ""$_ORNOT_"": 8, ""$_OR_"": 25, ""$_XNOR_"": 21, ""$_XOR_"": 1, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/gen_aware/c880_g32_open/yosys.log,-1,-0.39
+gen_aware,c880_g32_activity_fixture,parameterized_full_hardware,c880,32,PASS,400,32,368,111,43.19,427,638,3,214,0.469,"{""$_ANDNOT_"": 17, ""$_AND_"": 102, ""$_MUX_"": 43, ""$_NAND_"": 116, ""$_NOR_"": 5, ""$_NOT_"": 21, ""$_ORNOT_"": 16, ""$_OR_"": 25, ""$_XNOR_"": 20, ""$_XOR_"": 3, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/gen_aware/c880_g32_activity_fixture/yosys.log,-11,-4.28
+gen_aware,c880_g64_top,activated_top_const_folded,c880,64,PASS,385,128,257,0,0.0,825,1100,2,86,0.453,"{""$_ANDNOT_"": 18, ""$_AND_"": 86, ""$_NAND_"": 108, ""$_NOT_"": 1, ""$_ORNOT_"": 1, ""$_OR_"": 18, ""$_XNOR_"": 17, ""$_XOR_"": 8, ""$scopeinfo"": 128}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/gen_aware/c880_g64_top/yosys.log,2,0.78
+gen_aware,c880_g64_open,open_locked_external_keys,c880,64,PASS,483,64,419,162,63.04,622,833,3,214,0.484,"{""$_ANDNOT_"": 16, ""$_AND_"": 105, ""$_MUX_"": 45, ""$_NAND_"": 142, ""$_NOR_"": 2, ""$_NOT_"": 45, ""$_ORNOT_"": 17, ""$_OR_"": 27, ""$_XNOR_"": 16, ""$_XOR_"": 4, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/gen_aware/c880_g64_open/yosys.log,14,5.45
+gen_aware,c880_g64_activity_fixture,parameterized_full_hardware,c880,64,PASS,533,64,469,212,82.49,544,883,3,342,0.516,"{""$_ANDNOT_"": 27, ""$_AND_"": 108, ""$_MUX_"": 95, ""$_NAND_"": 127, ""$_NOR_"": 8, ""$_NOT_"": 48, ""$_ORNOT_"": 8, ""$_OR_"": 28, ""$_XNOR_"": 17, ""$_XOR_"": 3, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c880/yosys_synth/gen_aware/c880_g64_activity_fixture/yosys.log,-24,-9.34
+baseline_orig,c1908_orig,baseline_original,c1908,0,PASS,205,0,205,0,0.0,296,352,2,58,0.406,"{""$_ANDNOT_"": 14, ""$_AND_"": 63, ""$_MUX_"": 3, ""$_NAND_"": 32, ""$_NOR_"": 8, ""$_ORNOT_"": 8, ""$_OR_"": 5, ""$_XNOR_"": 65, ""$_XOR_"": 7}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/c1908_orig/yosys.log,0,0.0
+random_frozen_seed1,c1908_g8_top,activated_top_const_folded,c1908,8,PASS,221,16,205,0,0.0,372,451,2,58,0.438,"{""$_ANDNOT_"": 14, ""$_AND_"": 63, ""$_MUX_"": 3, ""$_NAND_"": 32, ""$_NOR_"": 8, ""$_ORNOT_"": 8, ""$_OR_"": 5, ""$_XNOR_"": 65, ""$_XOR_"": 7, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/random_frozen_seed1/c1908_g8_top/yosys.log,0,0.0
+random_frozen_seed1,c1908_g8_open,open_locked_external_keys,c1908,8,PASS,228,8,220,15,7.32,333,404,3,74,0.453,"{""$_ANDNOT_"": 14, ""$_AND_"": 62, ""$_MUX_"": 12, ""$_NAND_"": 34, ""$_NOR_"": 12, ""$_NOT_"": 3, ""$_ORNOT_"": 7, ""$_OR_"": 5, ""$_XNOR_"": 61, ""$_XOR_"": 10, ""$scopeinfo"": 8}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/random_frozen_seed1/c1908_g8_open/yosys.log,0,0.0
+random_frozen_seed1,c1908_g8_activity_fixture,parameterized_full_hardware,c1908,8,PASS,256,8,248,43,20.98,345,432,3,90,0.563,"{""$_ANDNOT_"": 19, ""$_AND_"": 64, ""$_MUX_"": 10, ""$_NAND_"": 50, ""$_NOR_"": 9, ""$_NOT_"": 2, ""$_ORNOT_"": 6, ""$_OR_"": 17, ""$_XNOR_"": 63, ""$_XOR_"": 8, ""$scopeinfo"": 8}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/random_frozen_seed1/c1908_g8_activity_fixture/yosys.log,0,0.0
+random_frozen_seed1,c1908_g16_top,activated_top_const_folded,c1908,16,PASS,236,32,204,-1,-0.49,451,554,2,58,0.516,"{""$_ANDNOT_"": 14, ""$_AND_"": 62, ""$_MUX_"": 3, ""$_NAND_"": 34, ""$_NOR_"": 10, ""$_ORNOT_"": 4, ""$_OR_"": 5, ""$_XNOR_"": 69, ""$_XOR_"": 3, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/random_frozen_seed1/c1908_g16_top/yosys.log,0,0.0
+random_frozen_seed1,c1908_g16_open,open_locked_external_keys,c1908,16,PASS,266,16,250,45,21.95,382,469,3,90,0.468,"{""$_ANDNOT_"": 17, ""$_AND_"": 67, ""$_MUX_"": 14, ""$_NAND_"": 44, ""$_NOR_"": 12, ""$_NOT_"": 6, ""$_ORNOT_"": 13, ""$_OR_"": 8, ""$_XNOR_"": 56, ""$_XOR_"": 13, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/random_frozen_seed1/c1908_g16_open/yosys.log,0,0.0
+random_frozen_seed1,c1908_g16_activity_fixture,parameterized_full_hardware,c1908,16,PASS,313,16,297,92,44.88,397,516,3,122,0.469,"{""$_ANDNOT_"": 24, ""$_AND_"": 77, ""$_MUX_"": 17, ""$_NAND_"": 55, ""$_NOR_"": 12, ""$_NOT_"": 4, ""$_ORNOT_"": 15, ""$_OR_"": 28, ""$_XNOR_"": 55, ""$_XOR_"": 10, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/random_frozen_seed1/c1908_g16_activity_fixture/yosys.log,0,0.0
+random_frozen_seed1,c1908_g32_top,activated_top_const_folded,c1908,32,PASS,268,64,204,-1,-0.49,594,745,2,58,0.547,"{""$_ANDNOT_"": 14, ""$_AND_"": 64, ""$_MUX_"": 2, ""$_NAND_"": 31, ""$_NOR_"": 11, ""$_ORNOT_"": 4, ""$_OR_"": 6, ""$_XNOR_"": 62, ""$_XOR_"": 10, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/random_frozen_seed1/c1908_g32_top/yosys.log,0,0.0
+random_frozen_seed1,c1908_g32_open,open_locked_external_keys,c1908,32,PASS,332,32,300,95,46.34,470,589,3,122,0.468,"{""$_ANDNOT_"": 19, ""$_AND_"": 76, ""$_MUX_"": 25, ""$_NAND_"": 59, ""$_NOR_"": 10, ""$_NOT_"": 15, ""$_ORNOT_"": 15, ""$_OR_"": 20, ""$_XNOR_"": 45, ""$_XOR_"": 16, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/random_frozen_seed1/c1908_g32_open/yosys.log,0,0.0
+random_frozen_seed1,c1908_g32_activity_fixture,parameterized_full_hardware,c1908,32,PASS,420,32,388,183,89.27,494,677,3,186,0.594,"{""$_ANDNOT_"": 18, ""$_AND_"": 107, ""$_MUX_"": 28, ""$_NAND_"": 78, ""$_NOR_"": 26, ""$_NOT_"": 7, ""$_ORNOT_"": 25, ""$_OR_"": 40, ""$_XNOR_"": 46, ""$_XOR_"": 13, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/random_frozen_seed1/c1908_g32_activity_fixture/yosys.log,0,0.0
+random_frozen_seed1,c1908_g64_top,activated_top_const_folded,c1908,64,PASS,330,128,202,-3,-1.46,898,1145,2,58,0.579,"{""$_ANDNOT_"": 15, ""$_AND_"": 62, ""$_MUX_"": 4, ""$_NAND_"": 30, ""$_NOR_"": 11, ""$_ORNOT_"": 2, ""$_OR_"": 6, ""$_XNOR_"": 63, ""$_XOR_"": 9, ""$scopeinfo"": 128}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/random_frozen_seed1/c1908_g64_top/yosys.log,0,0.0
+random_frozen_seed1,c1908_g64_open,open_locked_external_keys,c1908,64,PASS,439,64,375,170,82.93,617,800,3,186,0.578,"{""$_ANDNOT_"": 19, ""$_AND_"": 84, ""$_MUX_"": 49, ""$_NAND_"": 74, ""$_NOR_"": 18, ""$_NOT_"": 32, ""$_ORNOT_"": 19, ""$_OR_"": 30, ""$_XNOR_"": 39, ""$_XOR_"": 11, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/random_frozen_seed1/c1908_g64_open/yosys.log,0,0.0
+random_frozen_seed1,c1908_g64_activity_fixture,parameterized_full_hardware,c1908,64,PASS,597,64,533,328,160.0,647,958,3,314,0.609,"{""$_ANDNOT_"": 21, ""$_AND_"": 121, ""$_MUX_"": 67, ""$_NAND_"": 113, ""$_NOR_"": 29, ""$_NOT_"": 29, ""$_ORNOT_"": 40, ""$_OR_"": 67, ""$_XNOR_"": 38, ""$_XOR_"": 8, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/random_frozen_seed1/c1908_g64_activity_fixture/yosys.log,0,0.0
+greedy_ref,c1908_g8_top,activated_top_const_folded,c1908,8,PASS,219,16,203,-2,-0.98,367,446,2,58,0.438,"{""$_ANDNOT_"": 18, ""$_AND_"": 60, ""$_MUX_"": 3, ""$_NAND_"": 33, ""$_NOR_"": 11, ""$_ORNOT_"": 4, ""$_OR_"": 2, ""$_XNOR_"": 65, ""$_XOR_"": 7, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/greedy_ref/c1908_g8_top/yosys.log,-2,-0.98
+greedy_ref,c1908_g8_open,open_locked_external_keys,c1908,8,PASS,230,8,222,17,8.29,336,407,3,74,0.422,"{""$_ANDNOT_"": 17, ""$_AND_"": 53, ""$_MUX_"": 11, ""$_NAND_"": 40, ""$_NOR_"": 10, ""$_NOT_"": 7, ""$_ORNOT_"": 5, ""$_OR_"": 9, ""$_XNOR_"": 63, ""$_XOR_"": 7, ""$scopeinfo"": 8}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/greedy_ref/c1908_g8_open/yosys.log,2,0.97
+greedy_ref,c1908_g8_activity_fixture,parameterized_full_hardware,c1908,8,PASS,256,8,248,43,20.98,346,433,3,90,0.5,"{""$_ANDNOT_"": 23, ""$_AND_"": 63, ""$_MUX_"": 7, ""$_NAND_"": 50, ""$_NOR_"": 16, ""$_ORNOT_"": 7, ""$_OR_"": 14, ""$_XNOR_"": 58, ""$_XOR_"": 10, ""$scopeinfo"": 8}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/greedy_ref/c1908_g8_activity_fixture/yosys.log,0,0.0
+greedy_ref,c1908_g16_top,activated_top_const_folded,c1908,16,PASS,238,32,206,1,0.49,434,537,2,58,0.531,"{""$_ANDNOT_"": 15, ""$_AND_"": 62, ""$_MUX_"": 2, ""$_NAND_"": 34, ""$_NOR_"": 10, ""$_ORNOT_"": 4, ""$_OR_"": 7, ""$_XNOR_"": 67, ""$_XOR_"": 5, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/greedy_ref/c1908_g16_top/yosys.log,2,0.98
+greedy_ref,c1908_g16_open,open_locked_external_keys,c1908,16,PASS,253,16,237,32,15.61,375,462,3,90,0.484,"{""$_ANDNOT_"": 15, ""$_AND_"": 58, ""$_MUX_"": 18, ""$_NAND_"": 49, ""$_NOR_"": 9, ""$_NOT_"": 11, ""$_ORNOT_"": 8, ""$_OR_"": 7, ""$_XNOR_"": 53, ""$_XOR_"": 9, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/greedy_ref/c1908_g16_open/yosys.log,-13,-6.34
+greedy_ref,c1908_g16_activity_fixture,parameterized_full_hardware,c1908,16,PASS,297,16,281,76,37.07,387,506,3,122,0.5,"{""$_ANDNOT_"": 17, ""$_AND_"": 73, ""$_MUX_"": 16, ""$_NAND_"": 64, ""$_NOR_"": 20, ""$_NOT_"": 1, ""$_ORNOT_"": 10, ""$_OR_"": 18, ""$_XNOR_"": 51, ""$_XOR_"": 11, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/greedy_ref/c1908_g16_activity_fixture/yosys.log,-16,-7.81
+greedy_ref,c1908_g32_top,activated_top_const_folded,c1908,32,PASS,271,64,207,2,0.98,578,729,2,58,0.563,"{""$_ANDNOT_"": 16, ""$_AND_"": 63, ""$_MUX_"": 2, ""$_NAND_"": 32, ""$_NOR_"": 9, ""$_ORNOT_"": 5, ""$_OR_"": 9, ""$_XNOR_"": 66, ""$_XOR_"": 5, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/greedy_ref/c1908_g32_top/yosys.log,3,1.47
+greedy_ref,c1908_g32_open,open_locked_external_keys,c1908,32,PASS,303,32,271,66,32.2,449,568,3,122,0.437,"{""$_ANDNOT_"": 21, ""$_AND_"": 65, ""$_MUX_"": 29, ""$_NAND_"": 57, ""$_NOR_"": 12, ""$_NOT_"": 14, ""$_ORNOT_"": 7, ""$_OR_"": 8, ""$_XNOR_"": 51, ""$_XOR_"": 7, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/greedy_ref/c1908_g32_open/yosys.log,-29,-14.14
+greedy_ref,c1908_g32_activity_fixture,parameterized_full_hardware,c1908,32,PASS,406,32,374,169,82.44,488,671,3,186,0.547,"{""$_ANDNOT_"": 24, ""$_AND_"": 98, ""$_MUX_"": 29, ""$_NAND_"": 89, ""$_NOR_"": 19, ""$_NOT_"": 3, ""$_ORNOT_"": 18, ""$_OR_"": 44, ""$_XNOR_"": 41, ""$_XOR_"": 9, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/greedy_ref/c1908_g32_activity_fixture/yosys.log,-14,-6.83
+greedy_ref,c1908_g64_top,activated_top_const_folded,c1908,64,PASS,333,128,205,0,0.0,895,1142,2,58,0.578,"{""$_ANDNOT_"": 22, ""$_AND_"": 55, ""$_MUX_"": 2, ""$_NAND_"": 37, ""$_NOR_"": 9, ""$_ORNOT_"": 3, ""$_OR_"": 5, ""$_XNOR_"": 67, ""$_XOR_"": 5, ""$scopeinfo"": 128}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/greedy_ref/c1908_g64_top/yosys.log,3,1.46
+greedy_ref,c1908_g64_open,open_locked_external_keys,c1908,64,PASS,422,64,358,153,74.63,607,790,3,186,0.5,"{""$_ANDNOT_"": 21, ""$_AND_"": 75, ""$_MUX_"": 44, ""$_NAND_"": 80, ""$_NOR_"": 17, ""$_NOT_"": 26, ""$_ORNOT_"": 19, ""$_OR_"": 18, ""$_XNOR_"": 50, ""$_XOR_"": 8, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/greedy_ref/c1908_g64_open/yosys.log,-17,-8.3
+greedy_ref,c1908_g64_activity_fixture,parameterized_full_hardware,c1908,64,PASS,580,64,516,311,151.71,637,948,3,314,0.578,"{""$_ANDNOT_"": 32, ""$_AND_"": 116, ""$_MUX_"": 65, ""$_NAND_"": 123, ""$_NOR_"": 20, ""$_NOT_"": 14, ""$_ORNOT_"": 32, ""$_OR_"": 65, ""$_XNOR_"": 38, ""$_XOR_"": 11, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/greedy_ref/c1908_g64_activity_fixture/yosys.log,-17,-8.29
+gen_aware,c1908_g8_top,activated_top_const_folded,c1908,8,PASS,219,16,203,-2,-0.98,368,447,2,58,0.484,"{""$_ANDNOT_"": 17, ""$_AND_"": 61, ""$_MUX_"": 3, ""$_NAND_"": 31, ""$_NOR_"": 11, ""$_ORNOT_"": 3, ""$_OR_"": 5, ""$_XNOR_"": 64, ""$_XOR_"": 8, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/gen_aware/c1908_g8_top/yosys.log,-2,-0.98
+gen_aware,c1908_g8_open,open_locked_external_keys,c1908,8,PASS,232,8,224,19,9.27,338,409,3,74,0.469,"{""$_ANDNOT_"": 17, ""$_AND_"": 56, ""$_MUX_"": 10, ""$_NAND_"": 41, ""$_NOR_"": 11, ""$_NOT_"": 6, ""$_ORNOT_"": 4, ""$_OR_"": 10, ""$_XNOR_"": 61, ""$_XOR_"": 8, ""$scopeinfo"": 8}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/gen_aware/c1908_g8_open/yosys.log,4,1.95
+gen_aware,c1908_g8_activity_fixture,parameterized_full_hardware,c1908,8,PASS,256,8,248,43,20.98,346,433,3,90,0.454,"{""$_ANDNOT_"": 16, ""$_AND_"": 70, ""$_MUX_"": 8, ""$_NAND_"": 48, ""$_NOR_"": 16, ""$_NOT_"": 1, ""$_ORNOT_"": 6, ""$_OR_"": 14, ""$_XNOR_"": 59, ""$_XOR_"": 10, ""$scopeinfo"": 8}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/gen_aware/c1908_g8_activity_fixture/yosys.log,0,0.0
+gen_aware,c1908_g16_top,activated_top_const_folded,c1908,16,PASS,238,32,206,1,0.49,432,535,2,58,0.484,"{""$_ANDNOT_"": 13, ""$_AND_"": 63, ""$_MUX_"": 2, ""$_NAND_"": 32, ""$_NOR_"": 12, ""$_ORNOT_"": 5, ""$_OR_"": 7, ""$_XNOR_"": 67, ""$_XOR_"": 5, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/gen_aware/c1908_g16_top/yosys.log,2,0.98
+gen_aware,c1908_g16_open,open_locked_external_keys,c1908,16,PASS,258,16,242,37,18.05,380,467,3,90,0.437,"{""$_ANDNOT_"": 17, ""$_AND_"": 63, ""$_MUX_"": 18, ""$_NAND_"": 50, ""$_NOR_"": 8, ""$_NOT_"": 10, ""$_ORNOT_"": 8, ""$_OR_"": 7, ""$_XNOR_"": 52, ""$_XOR_"": 9, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/gen_aware/c1908_g16_open/yosys.log,-8,-3.9
+gen_aware,c1908_g16_activity_fixture,parameterized_full_hardware,c1908,16,PASS,292,16,276,71,34.63,382,501,3,122,0.437,"{""$_ANDNOT_"": 22, ""$_AND_"": 71, ""$_MUX_"": 19, ""$_NAND_"": 59, ""$_NOR_"": 17, ""$_NOT_"": 1, ""$_ORNOT_"": 8, ""$_OR_"": 20, ""$_XNOR_"": 53, ""$_XOR_"": 6, ""$scopeinfo"": 16}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/gen_aware/c1908_g16_activity_fixture/yosys.log,-21,-10.25
+gen_aware,c1908_g32_top,activated_top_const_folded,c1908,32,PASS,268,64,204,-1,-0.49,576,727,2,58,0.484,"{""$_ANDNOT_"": 13, ""$_AND_"": 65, ""$_MUX_"": 2, ""$_NAND_"": 30, ""$_NOR_"": 12, ""$_ORNOT_"": 4, ""$_OR_"": 6, ""$_XNOR_"": 67, ""$_XOR_"": 5, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/gen_aware/c1908_g32_top/yosys.log,0,0.0
+gen_aware,c1908_g32_open,open_locked_external_keys,c1908,32,PASS,303,32,271,66,32.2,450,569,3,122,0.469,"{""$_ANDNOT_"": 18, ""$_AND_"": 68, ""$_MUX_"": 29, ""$_NAND_"": 54, ""$_NOR_"": 13, ""$_NOT_"": 14, ""$_ORNOT_"": 10, ""$_OR_"": 8, ""$_XNOR_"": 46, ""$_XOR_"": 11, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/gen_aware/c1908_g32_open/yosys.log,-29,-14.14
+gen_aware,c1908_g32_activity_fixture,parameterized_full_hardware,c1908,32,PASS,388,32,356,151,73.66,471,654,3,186,0.531,"{""$_ANDNOT_"": 22, ""$_AND_"": 88, ""$_MUX_"": 36, ""$_NAND_"": 81, ""$_NOR_"": 18, ""$_NOT_"": 5, ""$_ORNOT_"": 17, ""$_OR_"": 35, ""$_XNOR_"": 41, ""$_XOR_"": 13, ""$scopeinfo"": 32}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/gen_aware/c1908_g32_activity_fixture/yosys.log,-32,-15.61
+gen_aware,c1908_g64_top,activated_top_const_folded,c1908,64,PASS,331,128,203,-2,-0.98,897,1144,2,58,0.531,"{""$_ANDNOT_"": 18, ""$_AND_"": 58, ""$_MUX_"": 4, ""$_NAND_"": 32, ""$_NOR_"": 10, ""$_ORNOT_"": 7, ""$_OR_"": 3, ""$_XNOR_"": 64, ""$_XOR_"": 7, ""$scopeinfo"": 128}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/gen_aware/c1908_g64_top/yosys.log,1,0.48
+gen_aware,c1908_g64_open,open_locked_external_keys,c1908,64,PASS,411,64,347,142,69.27,596,779,3,186,0.5,"{""$_ANDNOT_"": 26, ""$_AND_"": 71, ""$_MUX_"": 44, ""$_NAND_"": 76, ""$_NOR_"": 13, ""$_NOT_"": 22, ""$_ORNOT_"": 18, ""$_OR_"": 21, ""$_XNOR_"": 46, ""$_XOR_"": 10, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/gen_aware/c1908_g64_open/yosys.log,-28,-13.66
+gen_aware,c1908_g64_activity_fixture,parameterized_full_hardware,c1908,64,PASS,591,64,527,322,157.07,648,959,3,314,0.703,"{""$_ANDNOT_"": 28, ""$_AND_"": 120, ""$_MUX_"": 61, ""$_NAND_"": 136, ""$_NOR_"": 26, ""$_NOT_"": 15, ""$_ORNOT_"": 34, ""$_OR_"": 58, ""$_XNOR_"": 39, ""$_XOR_"": 10, ""$scopeinfo"": 64}",new_task_n,results/novelty_v1/task_n_c1908/yosys_synth/gen_aware/c1908_g64_activity_fixture/yosys.log,-6,-2.93
+
+
+################################################################################
+# PUBLICATION FIGURES (24 files)
+################################################################################
+
+- results/task_o_final_closure/figures/fig01_t2_bit_corruption.pdf (39113 bytes)
+- results/task_o_final_closure/figures/fig01_t2_bit_corruption.png (317472 bytes)
+- results/task_o_final_closure/figures/fig01_t2_bit_corruption.svg (44927 bytes)
+- results/task_o_final_closure/figures/fig02_t2_vector_corruption.pdf (38838 bytes)
+- results/task_o_final_closure/figures/fig02_t2_vector_corruption.png (240695 bytes)
+- results/task_o_final_closure/figures/fig02_t2_vector_corruption.svg (45673 bytes)
+- results/task_o_final_closure/figures/fig03_held_out_subset_variability.pdf (37207 bytes)
+- results/task_o_final_closure/figures/fig03_held_out_subset_variability.png (190407 bytes)
+- results/task_o_final_closure/figures/fig03_held_out_subset_variability.svg (41519 bytes)
+- results/task_o_final_closure/figures/fig04_generalization_gap.pdf (35607 bytes)
+- results/task_o_final_closure/figures/fig04_generalization_gap.png (174685 bytes)
+- results/task_o_final_closure/figures/fig04_generalization_gap.svg (41541 bytes)
+- results/task_o_final_closure/figures/fig05_t3_t4_comparison.pdf (50307 bytes)
+- results/task_o_final_closure/figures/fig05_t3_t4_comparison.png (619970 bytes)
+- results/task_o_final_closure/figures/fig05_t3_t4_comparison.svg (84677 bytes)
+- results/task_o_final_closure/figures/fig06_random_seed_variability.pdf (45899 bytes)
+- results/task_o_final_closure/figures/fig06_random_seed_variability.png (304802 bytes)
+- results/task_o_final_closure/figures/fig06_random_seed_variability.svg (58923 bytes)
+- results/task_o_final_closure/figures/fig07_yosys_logic_cells.pdf (48389 bytes)
+- results/task_o_final_closure/figures/fig07_yosys_logic_cells.png (378979 bytes)
+- results/task_o_final_closure/figures/fig07_yosys_logic_cells.svg (81970 bytes)
+- results/task_o_final_closure/figures/fig08_yosys_resource_overhead.pdf (46675 bytes)
+- results/task_o_final_closure/figures/fig08_yosys_resource_overhead.png (354081 bytes)
+- results/task_o_final_closure/figures/fig08_yosys_resource_overhead.svg (81550 bytes)
+
+################################################################################
+# BASELINE INTEGRITY
+################################################################################
+post_task_o verified=68 matched=68 mismatched=0
+

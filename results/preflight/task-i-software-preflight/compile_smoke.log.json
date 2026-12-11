@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "iverilog",
+    "-g2012",
+    "-s",
+    "tb_smoke",
+    "-o",
+    "smoke.vvp",
+    "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\verification\\formal\\smoke.sv",
+    "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\verification\\tb\\tb_smoke.sv"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\preflight\\task-i-software-preflight",
+  "started_utc": "2026-11-29T13:02:25.564142+00:00",
+  "seconds": 0.109,
+  "timeout_s": 180,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "4e083230b00cc515a25613badf96a130694fa8b6c5ed86536eaaa94011a68168"
+}

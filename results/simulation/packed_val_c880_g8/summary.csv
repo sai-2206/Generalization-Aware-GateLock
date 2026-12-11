@@ -1,0 +1,2 @@
+case,check,status,compile_exit,simulation_exit,seconds,source_sha256,artifact
+tb_c880_g8,iverilog_packed,PASS,0,0,6.719,5b5c887470c81983fd2b9f6863eeead28e40a7e9fa42076ed9e984700a2910c8,results/simulation/packed_val_c880_g8/tb_c880_g8/simulation.log

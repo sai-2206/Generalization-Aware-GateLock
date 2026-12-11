@@ -1,0 +1,119 @@
+{
+  "tb_c432_g64": {
+    "compile": {
+      "argv": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb_c432_g64",
+        "-o",
+        "sim.vvp",
+        "packed.sv"
+      ],
+      "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+      "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+      "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\packed_c432_g64\\tb_c432_g64",
+      "started_utc": "2026-11-28T12:25:36.773923+00:00",
+      "seconds": 0.266,
+      "timeout_s": 300,
+      "exit_code": 0,
+      "failure": null,
+      "log_sha256": "aacf4c4a78b9ebff087e74ab089e996688300075a75894a44f92958de2b2353c"
+    },
+    "simulation": {
+      "argv": [
+        "vvp",
+        "sim.vvp"
+      ],
+      "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\vvp.exe",
+      "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+      "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\packed_c432_g64\\tb_c432_g64",
+      "started_utc": "2026-11-28T12:25:37.051722+00:00",
+      "seconds": 43.141,
+      "timeout_s": 300,
+      "exit_code": 0,
+      "failure": null,
+      "log_sha256": "73aba2719f1d47e826f4032528b83856019e505424f6813cdd602df98247d1f1"
+    },
+    "simulation_log_sha256": "73aba2719f1d47e826f4032528b83856019e505424f6813cdd602df98247d1f1",
+    "sim_lines": 74
+  },
+  "tb_c880_g64": {
+    "compile": {
+      "argv": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb_c880_g64",
+        "-o",
+        "sim.vvp",
+        "packed.sv"
+      ],
+      "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+      "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+      "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\packed_c880_g64\\tb_c880_g64",
+      "started_utc": "2026-11-28T12:26:31.684933+00:00",
+      "seconds": 0.313,
+      "timeout_s": 300,
+      "exit_code": 0,
+      "failure": null,
+      "log_sha256": "bf8d500a51309f8f4f1ec9fbe3cb28a0d6298c7d1cc17076315c0b6b9ab0bbcc"
+    },
+    "simulation": {
+      "argv": [
+        "vvp",
+        "sim.vvp"
+      ],
+      "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\vvp.exe",
+      "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+      "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\packed_c880_g64\\tb_c880_g64",
+      "started_utc": "2026-11-28T12:26:31.996006+00:00",
+      "seconds": 59.062,
+      "timeout_s": 300,
+      "exit_code": 0,
+      "failure": null,
+      "log_sha256": "69ba9eb9964e0adafe22e020ce336b1e2534dd21457274b7bd5bb0715d2f6e38"
+    },
+    "simulation_log_sha256": "69ba9eb9964e0adafe22e020ce336b1e2534dd21457274b7bd5bb0715d2f6e38",
+    "sim_lines": 74
+  },
+  "tb_c1908_g64": {
+    "compile": {
+      "argv": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb_c1908_g64",
+        "-o",
+        "sim.vvp",
+        "packed.sv"
+      ],
+      "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\iverilog.exe",
+      "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+      "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\packed_c1908_g64\\tb_c1908_g64",
+      "started_utc": "2026-11-28T12:26:56.677299+00:00",
+      "seconds": 0.391,
+      "timeout_s": 300,
+      "exit_code": 0,
+      "failure": null,
+      "log_sha256": "ac59342c565f3564c01056534f84fd8a69a92baa4d08f6dd9f20c793684cb4d5"
+    },
+    "simulation": {
+      "argv": [
+        "vvp",
+        "sim.vvp"
+      ],
+      "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\vvp.exe",
+      "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+      "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\packed_c1908_g64\\tb_c1908_g64",
+      "started_utc": "2026-11-28T12:26:57.081051+00:00",
+      "seconds": 102.141,
+      "timeout_s": 300,
+      "exit_code": 0,
+      "failure": null,
+      "log_sha256": "99880df7b4938b1b6e563d077ef6ba15860bf39f2c332f7548fa020724e19faa"
+    },
+    "simulation_log_sha256": "99880df7b4938b1b6e563d077ef6ba15860bf39f2c332f7548fa020724e19faa",
+    "sim_lines": 74
+  }
+}

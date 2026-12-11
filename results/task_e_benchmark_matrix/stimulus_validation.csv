@@ -1,0 +1,4 @@
+benchmark,vector_file,vector_count,expected_pi_width,observed_pi_widths,non_binary_count,sha256,status
+c432,generated/c432/vectors.mem,20000,36,[36],0,c2fc5b1415fb7fe01307049086999449a76249ca9a2a70d68a3336bfd148697d,VALID
+c880,generated/c880/vectors.mem,20000,60,[60],0,87958a6c2790592fb65ef3be89433471bed000e8e810ed1217c62cfdbd90a76f,VALID
+c1908,generated/c1908/vectors.mem,20000,33,[33],0,58f8bccfbbf8d1e0f3876bffc4ccc0b81ecbe3384865aeeefe35b4d8ed424998,VALID

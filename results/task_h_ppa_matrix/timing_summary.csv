@@ -1,0 +1,79 @@
+benchmark,top,mode,gates,stage,path_type,source_port,dest_port,requirement_ns,input_delay_ns,output_delay_ns,datapath_delay_ns,logic_delay_ns,route_delay_ns,logic_levels,level_breakdown,slack_ns,timing_target_met
+c432,c432_orig,original,0,synth,data (data_i -> data_o),data_i[7],data_o[5],10.0,1.0,1.0,9.1,1.142,7.958,9,LUT4=3 LUT5=2 LUT6=4,-1.125,NO
+c432,c432_orig,original,0,route,data (data_i -> data_o),data_i[7],data_o[3],10.0,1.0,1.0,8.057,1.116,6.941,9,LUT4=3 LUT5=1 LUT6=5,-0.082,NO
+c432,c432_g8_open,open,8,synth,data (data_i -> data_o),data_i[7],data_o[5],10.0,1.0,1.0,9.061,1.142,7.919,9,LUT4=4 LUT5=1 LUT6=4,-1.086,NO
+c432,c432_g8_open,open,8,synth,key (key_i -> data_o),key_i[2],data_o[5],10.0,1.0,1.0,8.824,1.142,7.682,9,N/A,-0.849,NO
+c432,c432_g8_open,open,8,route,data (data_i -> data_o),data_i[31],data_o[3],10.0,1.0,1.0,8.099,1.116,6.983,9,LUT2=1 LUT4=2 LUT5=2 LUT6=4,-0.124,NO
+c432,c432_g8_open,open,8,route,key (key_i -> data_o),key_i[2],data_o[3],10.0,1.0,1.0,8.031,1.116,6.915,9,N/A,-0.056,NO
+c432,c432_g8_top,activated,8,synth,data (data_i -> data_o),data_i[7],data_o[5],10.0,1.0,1.0,9.101,1.142,7.959,9,LUT4=3 LUT5=2 LUT6=4,-1.126,NO
+c432,c432_g8_top,activated,8,route,data (data_i -> data_o),data_i[7],data_o[5],10.0,1.0,1.0,7.841,1.116,6.725,9,LUT2=1 LUT4=4 LUT6=4,0.134,YES
+c432,c432_g16_open,open,16,synth,data (data_i -> data_o),data_i[7],data_o[5],10.0,1.0,1.0,9.538,1.142,8.396,9,LUT4=3 LUT5=1 LUT6=5,-1.563,NO
+c432,c432_g16_open,open,16,synth,key (key_i -> data_o),key_i[10],data_o[5],10.0,1.0,1.0,9.129,1.142,7.987,9,N/A,-1.154,NO
+c432,c432_g16_open,open,16,route,data (data_i -> data_o),data_i[13],data_o[5],10.0,1.0,1.0,8.118,1.116,7.002,9,LUT4=4 LUT5=1 LUT6=4,-0.143,NO
+c432,c432_g16_open,open,16,route,key (key_i -> data_o),key_i[10],data_o[5],10.0,1.0,1.0,8.118,1.116,7.002,9,N/A,-0.143,NO
+c432,c432_g16_top,activated,16,synth,data (data_i -> data_o),data_i[7],data_o[5],10.0,1.0,1.0,9.1,1.142,7.958,9,LUT4=3 LUT5=2 LUT6=4,-1.125,NO
+c432,c432_g16_top,activated,16,route,data (data_i -> data_o),data_i[19],data_o[5],10.0,1.0,1.0,7.743,1.116,6.627,9,LUT2=1 LUT4=3 LUT5=1 LUT6=4,0.232,YES
+c432,c432_g32_open,open,32,synth,data (data_i -> data_o),data_i[11],data_o[3],10.0,1.0,1.0,9.753,1.116,8.637,9,LUT3=1 LUT4=1 LUT5=2 LUT6=5,-1.778,NO
+c432,c432_g32_open,open,32,synth,key (key_i -> data_o),key_i[10],data_o[3],10.0,1.0,1.0,9.753,1.116,8.637,9,N/A,-1.778,NO
+c432,c432_g32_open,open,32,route,data (data_i -> data_o),data_i[11],data_o[3],10.0,1.0,1.0,8.08,0.992,7.088,8,LUT4=1 LUT5=1 LUT6=6,-0.105,NO
+c432,c432_g32_open,open,32,route,key (key_i -> data_o),key_i[10],data_o[3],10.0,1.0,1.0,8.08,0.992,7.088,8,N/A,-0.105,NO
+c432,c432_g32_top,activated,32,synth,data (data_i -> data_o),data_i[15],data_o[5],10.0,1.0,1.0,9.1,1.142,7.958,9,LUT4=3 LUT5=1 LUT6=5,-1.125,NO
+c432,c432_g32_top,activated,32,route,data (data_i -> data_o),data_i[27],data_o[6],10.0,1.0,1.0,8.084,1.116,6.968,9,LUT4=3 LUT5=1 LUT6=5,-0.109,NO
+c432,c432_g64_open,open,64,synth,data (data_i -> data_o),data_i[0],data_o[5],10.0,1.0,1.0,8.689,0.992,7.697,8,LUT4=1 LUT5=2 LUT6=5,-0.714,NO
+c432,c432_g64_open,open,64,synth,key (key_i -> data_o),key_i[123],data_o[5],10.0,1.0,1.0,8.67,0.992,7.678,8,N/A,-0.695,NO
+c432,c432_g64_open,open,64,route,data (data_i -> data_o),data_i[9],data_o[3],10.0,1.0,1.0,7.916,0.992,6.924,8,LUT4=1 LUT5=1 LUT6=6,0.059,YES
+c432,c432_g64_open,open,64,route,key (key_i -> data_o),key_i[72],data_o[3],10.0,1.0,1.0,7.916,0.992,6.924,8,N/A,0.059,YES
+c432,c432_g64_top,activated,64,synth,data (data_i -> data_o),data_i[9],data_o[3],10.0,1.0,1.0,8.759,0.986,7.773,8,LUT3=1 LUT4=2 LUT6=5,-0.784,NO
+c432,c432_g64_top,activated,64,route,data (data_i -> data_o),data_i[17],data_o[6],10.0,1.0,1.0,8.214,0.992,7.222,8,LUT3=1 LUT4=1 LUT6=6,-0.239,NO
+c880,c880_orig,original,0,synth,data (data_i -> data_o),data_i[0],data_o[21],10.0,1.0,1.0,6.475,0.764,5.711,6,LUT3=1 LUT5=2 LUT6=3,1.5,YES
+c880,c880_orig,original,0,route,data (data_i -> data_o),data_i[8],data_o[25],10.0,1.0,1.0,7.312,1.202,6.11,6,LUT3=1 LUT5=2 LUT6=3,0.663,YES
+c880,c880_g8_open,open,8,synth,data (data_i -> data_o),data_i[8],data_o[25],10.0,1.0,1.0,6.295,0.744,5.551,6,LUT3=1 LUT5=1 LUT6=4,1.68,YES
+c880,c880_g8_open,open,8,synth,key (key_i -> data_o),key_i[1],data_o[25],10.0,1.0,1.0,6.13,0.744,5.386,6,N/A,1.845,YES
+c880,c880_g8_open,open,8,route,data (data_i -> data_o),data_i[2],data_o[25],10.0,1.0,1.0,6.64,1.086,5.554,5,LUT4=2 LUT5=1 LUT6=2,1.335,YES
+c880,c880_g8_open,open,8,route,key (key_i -> data_o),key_i[1],data_o[22],10.0,1.0,1.0,6.243,0.85,5.393,5,N/A,1.732,YES
+c880,c880_g8_top,activated,8,synth,data (data_i -> data_o),data_i[10],data_o[21],10.0,1.0,1.0,6.129,0.744,5.385,6,LUT2=1 LUT6=5,1.846,YES
+c880,c880_g8_top,activated,8,route,data (data_i -> data_o),data_i[1],data_o[23],10.0,1.0,1.0,6.945,0.974,5.971,6,LUT4=1 LUT5=1 LUT6=4,1.03,YES
+c880,c880_g16_open,open,16,synth,data (data_i -> data_o),data_i[0],data_o[21],10.0,1.0,1.0,6.489,0.796,5.693,6,LUT3=2 LUT5=1 LUT6=3,1.486,YES
+c880,c880_g16_open,open,16,synth,key (key_i -> data_o),key_i[1],data_o[21],10.0,1.0,1.0,5.935,0.77,5.165,6,N/A,2.04,YES
+c880,c880_g16_open,open,16,route,data (data_i -> data_o),data_i[10],data_o[24],10.0,1.0,1.0,6.911,0.98,5.931,6,LUT2=1 LUT5=1 LUT6=4,1.064,YES
+c880,c880_g16_open,open,16,route,key (key_i -> data_o),key_i[0],data_o[24],10.0,1.0,1.0,6.577,0.744,5.833,6,N/A,1.398,YES
+c880,c880_g16_top,activated,16,synth,data (data_i -> data_o),data_i[8],data_o[24],10.0,1.0,1.0,6.195,0.738,5.457,6,LUT4=1 LUT5=1 LUT6=4,1.78,YES
+c880,c880_g16_top,activated,16,route,data (data_i -> data_o),data_i[8],data_o[21],10.0,1.0,1.0,6.92,0.994,5.926,6,LUT3=1 LUT5=2 LUT6=3,1.055,YES
+c880,c880_g32_open,open,32,synth,data (data_i -> data_o),data_i[0],data_o[24],10.0,1.0,1.0,7.346,0.868,6.478,7,LUT4=3 LUT6=4,0.629,YES
+c880,c880_g32_open,open,32,synth,key (key_i -> data_o),key_i[0],data_o[24],10.0,1.0,1.0,7.163,0.894,6.269,7,N/A,0.812,YES
+c880,c880_g32_open,open,32,route,data (data_i -> data_o),data_i[0],data_o[23],10.0,1.0,1.0,7.416,1.104,6.312,7,LUT3=1 LUT6=6,0.559,YES
+c880,c880_g32_open,open,32,route,key (key_i -> data_o),key_i[0],data_o[23],10.0,1.0,1.0,6.69,0.868,5.822,7,N/A,1.285,YES
+c880,c880_g32_top,activated,32,synth,data (data_i -> data_o),data_i[39],data_o[21],10.0,1.0,1.0,6.44,0.738,5.702,6,LUT2=1 LUT5=1 LUT6=4,1.535,YES
+c880,c880_g32_top,activated,32,route,data (data_i -> data_o),data_i[39],data_o[23],10.0,1.0,1.0,6.77,0.744,6.026,6,LUT2=1 LUT5=2 LUT6=3,1.205,YES
+c880,c880_g64_open,open,64,synth,data (data_i -> data_o),data_i[7],data_o[23],10.0,1.0,1.0,7.802,0.862,6.94,7,LUT4=2 LUT6=5,0.173,YES
+c880,c880_g64_open,open,64,synth,key (key_i -> data_o),key_i[0],data_o[23],10.0,1.0,1.0,7.802,0.862,6.94,7,N/A,0.173,YES
+c880,c880_g64_open,open,64,route,data (data_i -> data_o),data_i[8],data_o[24],10.0,1.0,1.0,7.352,0.868,6.484,7,LUT3=1 LUT6=6,0.623,YES
+c880,c880_g64_open,open,64,route,key (key_i -> data_o),key_i[72],data_o[24],10.0,1.0,1.0,7.213,1.096,6.117,7,N/A,0.762,YES
+c880,c880_g64_top,activated,64,synth,data (data_i -> data_o),data_i[39],data_o[21],10.0,1.0,1.0,6.435,0.738,5.697,6,LUT2=1 LUT5=1 LUT6=4,1.54,YES
+c880,c880_g64_top,activated,64,route,data (data_i -> data_o),data_i[16],data_o[23],10.0,1.0,1.0,6.634,1.458,5.176,6,LUT4=1 LUT5=2 LUT6=3,1.341,YES
+c1908,c1908_orig,original,0,synth,data (data_i -> data_o),data_i[3],data_o[17],10.0,1.0,1.0,6.842,0.772,6.07,6,LUT4=1 LUT5=1 LUT6=4,1.133,YES
+c1908,c1908_orig,original,0,route,data (data_i -> data_o),data_i[8],data_o[20],10.0,1.0,1.0,7.395,1.17,6.225,6,LUT4=1 LUT5=3 LUT6=2,0.58,YES
+c1908,c1908_g8_open,open,8,synth,data (data_i -> data_o),data_i[15],data_o[16],10.0,1.0,1.0,7.349,0.744,6.605,6,LUT2=1 LUT4=1 LUT5=1 LUT6=3,0.626,YES
+c1908,c1908_g8_open,open,8,synth,key (key_i -> data_o),key_i[8],data_o[16],10.0,1.0,1.0,7.349,0.744,6.605,6,N/A,0.626,YES
+c1908,c1908_g8_open,open,8,route,data (data_i -> data_o),data_i[13],data_o[16],10.0,1.0,1.0,7.36,1.224,6.136,6,LUT2=1 LUT3=1 LUT4=1 LUT6=3,0.615,YES
+c1908,c1908_g8_open,open,8,route,key (key_i -> data_o),key_i[12],data_o[16],10.0,1.0,1.0,7.276,0.994,6.282,6,N/A,0.699,YES
+c1908,c1908_g8_top,activated,8,synth,data (data_i -> data_o),data_i[4],data_o[17],10.0,1.0,1.0,7.042,0.744,6.298,6,LUT2=1 LUT3=1 LUT6=4,0.933,YES
+c1908,c1908_g8_top,activated,8,route,data (data_i -> data_o),data_i[4],data_o[19],10.0,1.0,1.0,7.105,0.974,6.131,6,LUT2=1 LUT3=1 LUT6=4,0.87,YES
+c1908,c1908_g16_open,open,16,synth,data (data_i -> data_o),data_i[11],data_o[17],10.0,1.0,1.0,7.598,0.868,6.73,7,LUT3=1 LUT5=3 LUT6=3,0.377,YES
+c1908,c1908_g16_open,open,16,synth,key (key_i -> data_o),key_i[13],data_o[17],10.0,1.0,1.0,7.557,0.868,6.689,7,N/A,0.418,YES
+c1908,c1908_g16_open,open,16,route,data (data_i -> data_o),data_i[2],data_o[17],10.0,1.0,1.0,7.336,1.098,6.238,7,LUT3=1 LUT5=4 LUT6=2,0.639,YES
+c1908,c1908_g16_open,open,16,route,key (key_i -> data_o),key_i[13],data_o[17],10.0,1.0,1.0,7.241,0.868,6.373,7,N/A,0.734,YES
+c1908,c1908_g16_top,activated,16,synth,data (data_i -> data_o),data_i[10],data_o[16],10.0,1.0,1.0,7.281,0.744,6.537,6,LUT3=1 LUT4=1 LUT5=2 LUT6=2,0.694,YES
+c1908,c1908_g16_top,activated,16,route,data (data_i -> data_o),data_i[22],data_o[16],10.0,1.0,1.0,7.238,0.974,6.264,6,LUT4=1 LUT5=2 LUT6=3,0.737,YES
+c1908,c1908_g32_open,open,32,synth,data (data_i -> data_o),data_i[16],data_o[16],10.0,1.0,1.0,8.267,0.896,7.371,7,LUT4=1 LUT5=3 LUT6=3,-0.292,NO
+c1908,c1908_g32_open,open,32,synth,key (key_i -> data_o),key_i[9],data_o[16],10.0,1.0,1.0,8.03,0.868,7.162,7,N/A,-0.055,NO
+c1908,c1908_g32_open,open,32,route,data (data_i -> data_o),data_i[10],data_o[16],10.0,1.0,1.0,7.058,0.868,6.19,7,LUT5=4 LUT6=3,0.917,YES
+c1908,c1908_g32_open,open,32,route,key (key_i -> data_o),key_i[18],data_o[16],10.0,1.0,1.0,7.058,0.868,6.19,7,N/A,0.917,YES
+c1908,c1908_g32_top,activated,32,synth,data (data_i -> data_o),data_i[3],data_o[16],10.0,1.0,1.0,7.28,0.744,6.536,6,LUT6=6,0.695,YES
+c1908,c1908_g32_top,activated,32,route,data (data_i -> data_o),data_i[13],data_o[23],10.0,1.0,1.0,7.245,1.222,6.023,6,LUT3=2 LUT4=1 LUT6=3,0.73,YES
+c1908,c1908_g64_open,open,64,synth,data (data_i -> data_o),data_i[12],data_o[17],10.0,1.0,1.0,7.515,1.012,6.503,8,LUT3=1 LUT5=3 LUT6=4,0.46,YES
+c1908,c1908_g64_open,open,64,synth,key (key_i -> data_o),key_i[61],data_o[17],10.0,1.0,1.0,7.515,1.012,6.503,8,N/A,0.46,YES
+c1908,c1908_g64_open,open,64,route,data (data_i -> data_o),data_i[9],data_o[20],10.0,1.0,1.0,7.511,0.992,6.519,8,LUT3=2 LUT4=1 LUT5=2 LUT6=3,0.464,YES
+c1908,c1908_g64_open,open,64,route,key (key_i -> data_o),key_i[8],data_o[20],10.0,1.0,1.0,7.511,0.992,6.519,8,N/A,0.464,YES
+c1908,c1908_g64_top,activated,64,synth,data (data_i -> data_o),data_i[19],data_o[16],10.0,1.0,1.0,7.295,0.744,6.551,6,LUT4=2 LUT5=2 LUT6=2,0.68,YES
+c1908,c1908_g64_top,activated,64,route,data (data_i -> data_o),data_i[13],data_o[16],10.0,1.0,1.0,7.605,1.43,6.175,6,LUT3=2 LUT4=1 LUT5=1 LUT6=2,0.37,YES

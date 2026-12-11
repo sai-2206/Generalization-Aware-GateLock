@@ -1,0 +1,6 @@
+category,total_checks,executed_checks,passed_checks,failed_checks,timeout_checks,error_checks,total_runtime_s,acceptance_status
+Unit Activation Equivalence,1,1,1,0,0,0,0.391,ACCEPTED
+Reference Specification Equivalence,6,6,6,0,0,0,5.156,ACCEPTED
+Open Netlist Bench Equivalence,12,12,12,0,0,0,13.627,ACCEPTED
+Complete Activated Benchmark Equivalence,12,12,12,0,0,0,17.437,ACCEPTED
+Single-Fault Fixture Equivalence,12,12,12,0,0,0,193.969,ACCEPTED

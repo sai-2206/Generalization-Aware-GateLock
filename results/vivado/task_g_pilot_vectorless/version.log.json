@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vivado",
+    "-version"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\vivado.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\vivado\\task_g_pilot_vectorless",
+  "started_utc": "2026-11-28T16:36:36.521669+00:00",
+  "seconds": 1.422,
+  "timeout_s": 90,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "1feaebae72c234cd54862e1a895da74c4c7b93e18ec9d829ff1aad0a9f14607f"
+}

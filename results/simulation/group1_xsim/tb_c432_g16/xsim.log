@@ -1,0 +1,50 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Sat Nov 28 14:26:55 2026
+# Process ID: 49396
+# Current directory: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/group1_xsim/tb_c432_g16
+# Command line: xsim.exe -mode tcl -source {xsim.dir/tb_c432_g16/xsim_script.tcl}
+# Log file: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/group1_xsim/tb_c432_g16/xsim.log
+# Journal file: C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/simulation/group1_xsim/tb_c432_g16\xsim.jou
+# Running On: ANU, OS: Windows, CPU Frequency: 2496 MHz, CPU Physical cores: 10, Host memory: 16832 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_c432_g16/xsim_script.tcl
+# xsim {tb_c432_g16} -testplusarg vectors=C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c432/vectors.mem -wdb {sample.wdb} -autoloadwcfg -tclbatch {waves.tcl}
+Time resolution is 1 ps
+source waves.tcl
+## open_vcd sample.vcd
+## log_vcd [get_objects {/tb_c432_g16/x /tb_c432_g16/golden /tb_c432_g16/good /tb_c432_g16/bad}]
+## run 16 ns
+## close_vcd
+## run all
+METRIC,T1,good,0,0,20000,140000
+METRIC,T2,all_bad,12212,40849,20000,140000
+METRIC,T3,0,3607,10583,20000,140000
+METRIC,T3,1,4049,15080,20000,140000
+METRIC,T3,2,2788,8309,20000,140000
+METRIC,T3,3,8366,26177,20000,140000
+METRIC,T3,4,2241,5310,20000,140000
+METRIC,T3,5,4180,14383,20000,140000
+METRIC,T3,6,8354,26048,20000,140000
+METRIC,T3,7,1661,1661,20000,140000
+METRIC,T3,8,1453,3226,20000,140000
+METRIC,T3,9,6443,23158,20000,140000
+METRIC,T3,10,2817,8538,20000,140000
+METRIC,T3,11,2244,5510,20000,140000
+METRIC,T3,12,2818,7789,20000,140000
+METRIC,T3,13,2529,6947,20000,140000
+METRIC,T3,14,1391,2817,20000,140000
+METRIC,T3,15,3651,11096,20000,140000
+METRIC,T4,00000000000000000000000000000000,12012,35366,20000,140000
+METRIC,T4,11111111111111111111111111111111,10443,35827,20000,140000
+METRIC,T4,01010101010101010101010101010101,11989,41027,20000,140000
+METRIC,T4,00011010010111000100101101100101,11332,37238,20000,140000
+PASS tb_c432_g16
+$finish called at time : 420 us : File "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/generated/c432/g16/tb_c432_g16.sv" Line 74
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:35 . Memory (MB): peak = 206.367 ; gain = 0.000
+## quit
+INFO: xsimkernel Simulation Memory Usage: 13804 KB (Peak: 13804 KB), Simulation CPU Usage: 32624 ms
+INFO: [Common 17-206] Exiting xsim at Sat Nov 28 14:27:32 2026...

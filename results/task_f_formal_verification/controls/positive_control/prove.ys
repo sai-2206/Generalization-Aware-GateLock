@@ -1,0 +1,5 @@
+read_verilog -sv "C:/HST/GateLock_Antigravity/GateLock_Base_Paper/verification/formal/smoke.sv"
+hierarchy -check -top equal
+prep -top equal -flatten
+opt -full
+sat -verify -prove mismatch 0 -show-inputs -show-outputs

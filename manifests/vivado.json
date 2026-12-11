@@ -1,0 +1,941 @@
+[
+  {
+    "benchmark": "c432",
+    "mode": "original",
+    "top": "c432_orig",
+    "sources": [
+      "generated/c432/c432_orig.sv"
+    ],
+    "simulation_top": "tb_c432_g8",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c432/c432_orig.sv",
+      "generated/c432/g08/c432_g8_open.sv",
+      "generated/c432/g08/c432_g8_top.sv",
+      "generated/c432/g08/c432_g8_activity_fixture.sv",
+      "generated/c432/g08/tb_c432_g8.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 0
+  },
+  {
+    "benchmark": "c432",
+    "mode": "open",
+    "top": "c432_g8_open",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "generated/c432/g08/c432_g8_open.sv"
+    ],
+    "simulation_top": "tb_c432_g8",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c432/c432_orig.sv",
+      "generated/c432/g08/c432_g8_open.sv",
+      "generated/c432/g08/c432_g8_top.sv",
+      "generated/c432/g08/c432_g8_activity_fixture.sv",
+      "generated/c432/g08/tb_c432_g8.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 8
+  },
+  {
+    "benchmark": "c432",
+    "mode": "activated",
+    "top": "c432_g8_top",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c432/g08/c432_g8_top.sv"
+    ],
+    "simulation_top": "tb_c432_g8",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c432/c432_orig.sv",
+      "generated/c432/g08/c432_g8_open.sv",
+      "generated/c432/g08/c432_g8_top.sv",
+      "generated/c432/g08/c432_g8_activity_fixture.sv",
+      "generated/c432/g08/tb_c432_g8.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 8
+  },
+  {
+    "benchmark": "c432",
+    "mode": "open",
+    "top": "c432_g16_open",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "generated/c432/g16/c432_g16_open.sv"
+    ],
+    "simulation_top": "tb_c432_g16",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c432/c432_orig.sv",
+      "generated/c432/g16/c432_g16_open.sv",
+      "generated/c432/g16/c432_g16_top.sv",
+      "generated/c432/g16/c432_g16_activity_fixture.sv",
+      "generated/c432/g16/tb_c432_g16.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 16
+  },
+  {
+    "benchmark": "c432",
+    "mode": "activated",
+    "top": "c432_g16_top",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c432/g16/c432_g16_top.sv"
+    ],
+    "simulation_top": "tb_c432_g16",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c432/c432_orig.sv",
+      "generated/c432/g16/c432_g16_open.sv",
+      "generated/c432/g16/c432_g16_top.sv",
+      "generated/c432/g16/c432_g16_activity_fixture.sv",
+      "generated/c432/g16/tb_c432_g16.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 16
+  },
+  {
+    "benchmark": "c432",
+    "mode": "open",
+    "top": "c432_g32_open",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "generated/c432/g32/c432_g32_open.sv"
+    ],
+    "simulation_top": "tb_c432_g32",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c432/c432_orig.sv",
+      "generated/c432/g32/c432_g32_open.sv",
+      "generated/c432/g32/c432_g32_top.sv",
+      "generated/c432/g32/c432_g32_activity_fixture.sv",
+      "generated/c432/g32/tb_c432_g32.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 32
+  },
+  {
+    "benchmark": "c432",
+    "mode": "activated",
+    "top": "c432_g32_top",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c432/g32/c432_g32_top.sv"
+    ],
+    "simulation_top": "tb_c432_g32",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c432/c432_orig.sv",
+      "generated/c432/g32/c432_g32_open.sv",
+      "generated/c432/g32/c432_g32_top.sv",
+      "generated/c432/g32/c432_g32_activity_fixture.sv",
+      "generated/c432/g32/tb_c432_g32.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 32
+  },
+  {
+    "benchmark": "c432",
+    "mode": "open",
+    "top": "c432_g64_open",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "generated/c432/g64/c432_g64_open.sv"
+    ],
+    "simulation_top": "tb_c432_g64",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c432/c432_orig.sv",
+      "generated/c432/g64/c432_g64_open.sv",
+      "generated/c432/g64/c432_g64_top.sv",
+      "generated/c432/g64/c432_g64_activity_fixture.sv",
+      "generated/c432/g64/tb_c432_g64.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 64
+  },
+  {
+    "benchmark": "c432",
+    "mode": "activated",
+    "top": "c432_g64_top",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c432/g64/c432_g64_top.sv"
+    ],
+    "simulation_top": "tb_c432_g64",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c432/c432_orig.sv",
+      "generated/c432/g64/c432_g64_open.sv",
+      "generated/c432/g64/c432_g64_top.sv",
+      "generated/c432/g64/c432_g64_activity_fixture.sv",
+      "generated/c432/g64/tb_c432_g64.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 64
+  },
+  {
+    "benchmark": "c880",
+    "mode": "original",
+    "top": "c880_orig",
+    "sources": [
+      "generated/c880/c880_orig.sv"
+    ],
+    "simulation_top": "tb_c880_g8",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c880/c880_orig.sv",
+      "generated/c880/g08/c880_g8_open.sv",
+      "generated/c880/g08/c880_g8_top.sv",
+      "generated/c880/g08/c880_g8_activity_fixture.sv",
+      "generated/c880/g08/tb_c880_g8.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 0
+  },
+  {
+    "benchmark": "c880",
+    "mode": "open",
+    "top": "c880_g8_open",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "generated/c880/g08/c880_g8_open.sv"
+    ],
+    "simulation_top": "tb_c880_g8",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c880/c880_orig.sv",
+      "generated/c880/g08/c880_g8_open.sv",
+      "generated/c880/g08/c880_g8_top.sv",
+      "generated/c880/g08/c880_g8_activity_fixture.sv",
+      "generated/c880/g08/tb_c880_g8.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 8
+  },
+  {
+    "benchmark": "c880",
+    "mode": "activated",
+    "top": "c880_g8_top",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c880/g08/c880_g8_top.sv"
+    ],
+    "simulation_top": "tb_c880_g8",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c880/c880_orig.sv",
+      "generated/c880/g08/c880_g8_open.sv",
+      "generated/c880/g08/c880_g8_top.sv",
+      "generated/c880/g08/c880_g8_activity_fixture.sv",
+      "generated/c880/g08/tb_c880_g8.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 8
+  },
+  {
+    "benchmark": "c880",
+    "mode": "open",
+    "top": "c880_g16_open",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "generated/c880/g16/c880_g16_open.sv"
+    ],
+    "simulation_top": "tb_c880_g16",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c880/c880_orig.sv",
+      "generated/c880/g16/c880_g16_open.sv",
+      "generated/c880/g16/c880_g16_top.sv",
+      "generated/c880/g16/c880_g16_activity_fixture.sv",
+      "generated/c880/g16/tb_c880_g16.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 16
+  },
+  {
+    "benchmark": "c880",
+    "mode": "activated",
+    "top": "c880_g16_top",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c880/g16/c880_g16_top.sv"
+    ],
+    "simulation_top": "tb_c880_g16",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c880/c880_orig.sv",
+      "generated/c880/g16/c880_g16_open.sv",
+      "generated/c880/g16/c880_g16_top.sv",
+      "generated/c880/g16/c880_g16_activity_fixture.sv",
+      "generated/c880/g16/tb_c880_g16.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 16
+  },
+  {
+    "benchmark": "c880",
+    "mode": "open",
+    "top": "c880_g32_open",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "generated/c880/g32/c880_g32_open.sv"
+    ],
+    "simulation_top": "tb_c880_g32",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c880/c880_orig.sv",
+      "generated/c880/g32/c880_g32_open.sv",
+      "generated/c880/g32/c880_g32_top.sv",
+      "generated/c880/g32/c880_g32_activity_fixture.sv",
+      "generated/c880/g32/tb_c880_g32.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 32
+  },
+  {
+    "benchmark": "c880",
+    "mode": "activated",
+    "top": "c880_g32_top",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c880/g32/c880_g32_top.sv"
+    ],
+    "simulation_top": "tb_c880_g32",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c880/c880_orig.sv",
+      "generated/c880/g32/c880_g32_open.sv",
+      "generated/c880/g32/c880_g32_top.sv",
+      "generated/c880/g32/c880_g32_activity_fixture.sv",
+      "generated/c880/g32/tb_c880_g32.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 32
+  },
+  {
+    "benchmark": "c880",
+    "mode": "open",
+    "top": "c880_g64_open",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "generated/c880/g64/c880_g64_open.sv"
+    ],
+    "simulation_top": "tb_c880_g64",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c880/c880_orig.sv",
+      "generated/c880/g64/c880_g64_open.sv",
+      "generated/c880/g64/c880_g64_top.sv",
+      "generated/c880/g64/c880_g64_activity_fixture.sv",
+      "generated/c880/g64/tb_c880_g64.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 64
+  },
+  {
+    "benchmark": "c880",
+    "mode": "activated",
+    "top": "c880_g64_top",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c880/g64/c880_g64_top.sv"
+    ],
+    "simulation_top": "tb_c880_g64",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c880/c880_orig.sv",
+      "generated/c880/g64/c880_g64_open.sv",
+      "generated/c880/g64/c880_g64_top.sv",
+      "generated/c880/g64/c880_g64_activity_fixture.sv",
+      "generated/c880/g64/tb_c880_g64.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 64
+  },
+  {
+    "benchmark": "c1908",
+    "mode": "original",
+    "top": "c1908_orig",
+    "sources": [
+      "generated/c1908/c1908_orig.sv"
+    ],
+    "simulation_top": "tb_c1908_g8",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c1908/c1908_orig.sv",
+      "generated/c1908/g08/c1908_g8_open.sv",
+      "generated/c1908/g08/c1908_g8_top.sv",
+      "generated/c1908/g08/c1908_g8_activity_fixture.sv",
+      "generated/c1908/g08/tb_c1908_g8.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 0
+  },
+  {
+    "benchmark": "c1908",
+    "mode": "open",
+    "top": "c1908_g8_open",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "generated/c1908/g08/c1908_g8_open.sv"
+    ],
+    "simulation_top": "tb_c1908_g8",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c1908/c1908_orig.sv",
+      "generated/c1908/g08/c1908_g8_open.sv",
+      "generated/c1908/g08/c1908_g8_top.sv",
+      "generated/c1908/g08/c1908_g8_activity_fixture.sv",
+      "generated/c1908/g08/tb_c1908_g8.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 8
+  },
+  {
+    "benchmark": "c1908",
+    "mode": "activated",
+    "top": "c1908_g8_top",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c1908/g08/c1908_g8_top.sv"
+    ],
+    "simulation_top": "tb_c1908_g8",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c1908/c1908_orig.sv",
+      "generated/c1908/g08/c1908_g8_open.sv",
+      "generated/c1908/g08/c1908_g8_top.sv",
+      "generated/c1908/g08/c1908_g8_activity_fixture.sv",
+      "generated/c1908/g08/tb_c1908_g8.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 8
+  },
+  {
+    "benchmark": "c1908",
+    "mode": "open",
+    "top": "c1908_g16_open",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "generated/c1908/g16/c1908_g16_open.sv"
+    ],
+    "simulation_top": "tb_c1908_g16",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c1908/c1908_orig.sv",
+      "generated/c1908/g16/c1908_g16_open.sv",
+      "generated/c1908/g16/c1908_g16_top.sv",
+      "generated/c1908/g16/c1908_g16_activity_fixture.sv",
+      "generated/c1908/g16/tb_c1908_g16.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 16
+  },
+  {
+    "benchmark": "c1908",
+    "mode": "activated",
+    "top": "c1908_g16_top",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c1908/g16/c1908_g16_top.sv"
+    ],
+    "simulation_top": "tb_c1908_g16",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c1908/c1908_orig.sv",
+      "generated/c1908/g16/c1908_g16_open.sv",
+      "generated/c1908/g16/c1908_g16_top.sv",
+      "generated/c1908/g16/c1908_g16_activity_fixture.sv",
+      "generated/c1908/g16/tb_c1908_g16.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 16
+  },
+  {
+    "benchmark": "c1908",
+    "mode": "open",
+    "top": "c1908_g32_open",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "generated/c1908/g32/c1908_g32_open.sv"
+    ],
+    "simulation_top": "tb_c1908_g32",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c1908/c1908_orig.sv",
+      "generated/c1908/g32/c1908_g32_open.sv",
+      "generated/c1908/g32/c1908_g32_top.sv",
+      "generated/c1908/g32/c1908_g32_activity_fixture.sv",
+      "generated/c1908/g32/tb_c1908_g32.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 32
+  },
+  {
+    "benchmark": "c1908",
+    "mode": "activated",
+    "top": "c1908_g32_top",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c1908/g32/c1908_g32_top.sv"
+    ],
+    "simulation_top": "tb_c1908_g32",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c1908/c1908_orig.sv",
+      "generated/c1908/g32/c1908_g32_open.sv",
+      "generated/c1908/g32/c1908_g32_top.sv",
+      "generated/c1908/g32/c1908_g32_activity_fixture.sv",
+      "generated/c1908/g32/tb_c1908_g32.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 32
+  },
+  {
+    "benchmark": "c1908",
+    "mode": "open",
+    "top": "c1908_g64_open",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "generated/c1908/g64/c1908_g64_open.sv"
+    ],
+    "simulation_top": "tb_c1908_g64",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c1908/c1908_orig.sv",
+      "generated/c1908/g64/c1908_g64_open.sv",
+      "generated/c1908/g64/c1908_g64_top.sv",
+      "generated/c1908/g64/c1908_g64_activity_fixture.sv",
+      "generated/c1908/g64/tb_c1908_g64.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 64
+  },
+  {
+    "benchmark": "c1908",
+    "mode": "activated",
+    "top": "c1908_g64_top",
+    "sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c1908/g64/c1908_g64_top.sv"
+    ],
+    "simulation_top": "tb_c1908_g64",
+    "simulation_sources": [
+      "rtl/gates/locked_and.sv",
+      "rtl/gates/locked_nand.sv",
+      "rtl/gates/locked_or.sv",
+      "rtl/gates/locked_nor.sv",
+      "rtl/gates/locked_xor.sv",
+      "rtl/gates/locked_xnor.sv",
+      "rtl/memory/gl_key2.sv",
+      "generated/c1908/c1908_orig.sv",
+      "generated/c1908/g64/c1908_g64_open.sv",
+      "generated/c1908/g64/c1908_g64_top.sv",
+      "generated/c1908/g64/c1908_g64_activity_fixture.sv",
+      "generated/c1908/g64/tb_c1908_g64.sv"
+    ],
+    "constraints": [
+      "vivado/constraints/core.xdc"
+    ],
+    "part": "xc7a35tcpg236-1",
+    "period_ns": 10,
+    "gates": 64
+  }
+]

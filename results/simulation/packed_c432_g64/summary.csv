@@ -1,0 +1,2 @@
+case,check,status,compile_exit,simulation_exit,seconds,source_sha256,artifact
+tb_c432_g64,iverilog_packed,PASS,0,0,43.407,e7d7595dd5ca4e08bf1e9a64722657567c4c4d394a506e267858e5f4f6461823,results/simulation/packed_c432_g64/tb_c432_g64/simulation.log

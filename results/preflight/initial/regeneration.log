@@ -1,0 +1,40 @@
+{
+  "c432": {
+    "inputs": 36,
+    "outputs": 7,
+    "assignments": 160,
+    "eligible": 101,
+    "eligible_by_type": {
+      "NAND": 64,
+      "NOR": 19,
+      "XOR": 18
+    },
+    "bench_sha256": "4da2c4c5bdba581ca26aa235d8748359526e75802b9dc75dff902ef592aaf941"
+  },
+  "c880": {
+    "inputs": 60,
+    "outputs": 26,
+    "assignments": 383,
+    "eligible": 255,
+    "eligible_by_type": {
+      "AND": 105,
+      "NAND": 60,
+      "NOR": 61,
+      "OR": 29
+    },
+    "bench_sha256": "976ed283e32eb30e634cb88cea00e91461f3629bf89f17ef2c42a2c479fdfaa1"
+  },
+  "c1908": {
+    "inputs": 33,
+    "outputs": 25,
+    "assignments": 880,
+    "eligible": 378,
+    "eligible_by_type": {
+      "AND": 30,
+      "NAND": 347,
+      "NOR": 1
+    },
+    "bench_sha256": "f6c7486ae9a5395da829bceb13ef92c7c40648fde42ed8b0cb040944b44f3266"
+  }
+}
+PASS: 11 parser rejections, 1 topological sort and 106 byte-identical files.

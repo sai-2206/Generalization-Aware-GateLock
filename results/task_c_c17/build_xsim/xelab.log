@@ -1,0 +1,20 @@
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Users/thali/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -debug typical -relax -L xil_defaultlib xil_defaultlib.tb_c17_gatelock -snapshot tb_c17_snap -timescale 1ns/1ps -log xelab.log 
+Multi-threading is on. Using 10 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.c17_orig
+Compiling module xil_defaultlib.key_mem
+Compiling module xil_defaultlib.locked_nand
+Compiling module xil_defaultlib.c17_locked
+Compiling module xil_defaultlib.c17_gatelock_top
+Compiling module xil_defaultlib.key_mem(INIT=16'b01111001111)
+Compiling module xil_defaultlib.c17_gatelock_top(INIT=16'b011110...
+Compiling module xil_defaultlib.tb_c17_gatelock
+Built simulation snapshot tb_c17_snap

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "xvlog",
+    "-sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\vivado_activity\\corrected-pilot-saif\\c432_orig\\timescale-0-c432_orig.sv",
+    "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\vivado\\activity\\c432_orig\\power_tb.sv"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xvlog.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\vivado_activity\\corrected-pilot-saif\\c432_orig",
+  "started_utc": "2026-11-27T09:51:49.014835+00:00",
+  "seconds": 5.875,
+  "timeout_s": 600,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "65a9ba8f79dc34f768b0f415683cb429616a88357f9df77e3f3a4420791c3671"
+}

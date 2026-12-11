@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "xvlog",
+    "-version"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xvlog.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\preflight\\corrected-01",
+  "started_utc": "2026-11-27T09:46:35.631229+00:00",
+  "seconds": 8.579,
+  "timeout_s": 180,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "2775ce2537827471b8f6fd0dd1d89e78c667853a6ca2fb222b8000a273b4498c"
+}

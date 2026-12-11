@@ -1,0 +1,9 @@
+C:/HST/GateLock_Antigravity/GateLock_Base_Paper
+c1908_orig
+xc7a35tcpg236-1
+10
+vivado/constraints/core.xdc
+C:/HST/GateLock_Antigravity/GateLock_Base_Paper/results/vivado_activity/task_h_activity/c1908_orig.saif
+power_tb/dut
+core
+generated/c1908/c1908_orig.sv

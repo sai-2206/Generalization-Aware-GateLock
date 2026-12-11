@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "xelab",
+    "-mt",
+    "2",
+    "-debug",
+    "typical",
+    "tb_c432_g64",
+    "-s",
+    "tb_c432_g64"
+  ],
+  "executable": "C:\\Users\\thali\\Vivado\\2023.2\\bin\\xelab.bat",
+  "initialization": "C:\\Users\\thali\\Vivado\\2023.2\\settings64.bat",
+  "cwd": "C:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\simulation\\group1_xsim\\tb_c432_g64",
+  "started_utc": "2026-11-28T08:57:35.629701+00:00",
+  "seconds": 8.703,
+  "timeout_s": 300,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "6fa4d69125a3fd72f3e62e2f55bf363a11147777b4cc6ee8054b9be9e327e25b"
+}

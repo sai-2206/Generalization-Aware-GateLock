@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "smoke.vvp"
+  ],
+  "executable": "S:\\VLSI_Tools\\oss-cad-suite\\bin\\vvp.exe",
+  "initialization": "S:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "S:\\HST\\GateLock_Antigravity\\GateLock_Base_Paper\\results\\preflight\\task-i-software-preflight",
+  "started_utc": "2026-11-29T13:02:25.681137+00:00",
+  "seconds": 0.078,
+  "timeout_s": 180,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "e09f4fd1c0470d5fc24bec9a29fa9907fc8bfea99015c078e08e885cf7855035"
+}

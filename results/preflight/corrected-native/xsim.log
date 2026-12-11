@@ -1,0 +1,21 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Fri Nov 27 15:19:41 2026
+# Process ID: 24764
+# Current directory: C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/results/preflight/corrected-native
+# Command line: xsim.exe -mode tcl -source {xsim.dir/smoke/xsim_script.tcl}
+# Log file: C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/results/preflight/corrected-native/xsim.log
+# Journal file: C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/results/preflight/corrected-native\xsim.jou
+# Running On: ANU, OS: Windows, CPU Frequency: 2496 MHz, CPU Physical cores: 10, Host memory: 16832 MB
+#-----------------------------------------------------------
+source xsim.dir/smoke/xsim_script.tcl
+# xsim {smoke} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+ICARUS PASS
+$finish called at time : 4 ns : File "C:/Users/thali/OneDrive/Desktop/Hardware_Security_Trust/GateLock_Base_Paper/verification/tb/tb_smoke.sv" Line 13
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Nov 27 15:19:45 2026...

@@ -1,0 +1,5 @@
+case,check,status,compile_exit,simulation_exit,seconds,source_sha256,artifact
+tb_c1908_g8,xsim,PASS,0,0,216.392,54f58d94a2cb17b28a9450650102f1c1940bd1b16ae4f373f6930b5da2cb72ae,results/simulation/group3_xsim/tb_c1908_g8/simulation.log
+tb_c1908_g16,xsim,PASS,0,0,343.36,7f9d9c0b26baeb4ac77f2b3fcc69b333999d1aae77a4c91bbd4ed7b507e3a4d3,results/simulation/group3_xsim/tb_c1908_g16/simulation.log
+tb_c1908_g32,xsim,PASS,0,0,577.609,44ce4ead59584d8c07e59c035881a053ce78e099b417ee07704ae286ce313617,results/simulation/group3_xsim/tb_c1908_g32/simulation.log
+tb_c1908_g64,xsim,TIMEOUT,0,,1223.25,01f268e8e4996cc662282ba92896bbd0b6ecc0076e969e20d46adc5bc8409e2f,results/simulation/group3_xsim/tb_c1908_g64/simulation.log

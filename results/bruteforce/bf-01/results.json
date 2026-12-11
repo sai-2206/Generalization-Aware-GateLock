@@ -1,0 +1,402 @@
+[
+  {
+    "label": "IDKLL_example",
+    "npi": 2,
+    "npo": 1,
+    "nkey": 2,
+    "total_keys": 4,
+    "details": [
+      {
+        "key": 0,
+        "k1": 0,
+        "k2": 0,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 1,
+        "k1": 1,
+        "k2": 0,
+        "matching_inputs": 1,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 2,
+        "k1": 0,
+        "k2": 1,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 3,
+        "k1": 1,
+        "k2": 1,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      }
+    ],
+    "proven_equivalent": 0,
+    "rejected": 4,
+    "status": "COMPLETE",
+    "wall_seconds": 0
+  },
+  {
+    "label": "locked_and",
+    "npi": 2,
+    "npo": 1,
+    "nkey": 2,
+    "total_keys": 4,
+    "details": [
+      {
+        "key": 0,
+        "k1": 0,
+        "k2": 0,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 1,
+        "k1": 1,
+        "k2": 0,
+        "matching_inputs": 3,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 2,
+        "k1": 0,
+        "k2": 1,
+        "matching_inputs": 1,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 3,
+        "k1": 1,
+        "k2": 1,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      }
+    ],
+    "proven_equivalent": 0,
+    "rejected": 4,
+    "status": "COMPLETE",
+    "wall_seconds": 0
+  },
+  {
+    "label": "locked_nand",
+    "npi": 2,
+    "npo": 1,
+    "nkey": 2,
+    "total_keys": 4,
+    "details": [
+      {
+        "key": 0,
+        "k1": 0,
+        "k2": 0,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 1,
+        "k1": 1,
+        "k2": 0,
+        "matching_inputs": 1,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 2,
+        "k1": 0,
+        "k2": 1,
+        "matching_inputs": 3,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 3,
+        "k1": 1,
+        "k2": 1,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      }
+    ],
+    "proven_equivalent": 0,
+    "rejected": 4,
+    "status": "COMPLETE",
+    "wall_seconds": 0
+  },
+  {
+    "label": "locked_or",
+    "npi": 2,
+    "npo": 1,
+    "nkey": 2,
+    "total_keys": 4,
+    "details": [
+      {
+        "key": 0,
+        "k1": 0,
+        "k2": 0,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 1,
+        "k1": 1,
+        "k2": 0,
+        "matching_inputs": 1,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 2,
+        "k1": 0,
+        "k2": 1,
+        "matching_inputs": 3,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 3,
+        "k1": 1,
+        "k2": 1,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      }
+    ],
+    "proven_equivalent": 0,
+    "rejected": 4,
+    "status": "COMPLETE",
+    "wall_seconds": 0
+  },
+  {
+    "label": "locked_nor",
+    "npi": 2,
+    "npo": 1,
+    "nkey": 2,
+    "total_keys": 4,
+    "details": [
+      {
+        "key": 0,
+        "k1": 0,
+        "k2": 0,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 1,
+        "k1": 1,
+        "k2": 0,
+        "matching_inputs": 3,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 2,
+        "k1": 0,
+        "k2": 1,
+        "matching_inputs": 1,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 3,
+        "k1": 1,
+        "k2": 1,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      }
+    ],
+    "proven_equivalent": 0,
+    "rejected": 4,
+    "status": "COMPLETE",
+    "wall_seconds": 0
+  },
+  {
+    "label": "locked_xor",
+    "npi": 2,
+    "npo": 1,
+    "nkey": 2,
+    "total_keys": 4,
+    "details": [
+      {
+        "key": 0,
+        "k1": 0,
+        "k2": 0,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 1,
+        "k1": 1,
+        "k2": 0,
+        "matching_inputs": 1,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 2,
+        "k1": 0,
+        "k2": 1,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 3,
+        "k1": 1,
+        "k2": 1,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      }
+    ],
+    "proven_equivalent": 0,
+    "rejected": 4,
+    "status": "COMPLETE",
+    "wall_seconds": 0
+  },
+  {
+    "label": "locked_xnor",
+    "npi": 2,
+    "npo": 1,
+    "nkey": 2,
+    "total_keys": 4,
+    "details": [
+      {
+        "key": 0,
+        "k1": 0,
+        "k2": 0,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 1,
+        "k1": 1,
+        "k2": 0,
+        "matching_inputs": 1,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 2,
+        "k1": 0,
+        "k2": 1,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      },
+      {
+        "key": 3,
+        "k1": 1,
+        "k2": 1,
+        "matching_inputs": 2,
+        "total": 4,
+        "valid": false
+      }
+    ],
+    "proven_equivalent": 0,
+    "rejected": 4,
+    "status": "COMPLETE",
+    "wall_seconds": 0
+  },
+  {
+    "label": "c17",
+    "npi": 5,
+    "npo": 2,
+    "nkey": 4,
+    "total_keys": 16,
+    "status": "PASS",
+    "note": "C17 brute-force covered by unit test tb_c17_gatelock (16 keys \u00d7 32 inputs)",
+    "wall_seconds": 0
+  },
+  {
+    "label": "c432_g8",
+    "npi": 36,
+    "npo": 7,
+    "nkey": 16,
+    "total_keys": 65536,
+    "test_vectors": 20000,
+    "exhaustive_pi": false,
+    "total_enumerated": 65536,
+    "rejected": 65536,
+    "sampled_survivors": 0,
+    "formally_rejected": 0,
+    "proven_equivalent": 0,
+    "timed_out": 0,
+    "wall_seconds": 9.719,
+    "timeout_s": 300,
+    "status": "COMPLETE",
+    "accounting_check": true,
+    "benchmark": "c432",
+    "gates": 8,
+    "original_sha256": "4da2c4c5bdba581ca26aa235d8748359526e75802b9dc75dff902ef592aaf941",
+    "locked_sha256": "ec8da3c098d432f681722fcbdc9b67e03482b90d38765163885937b61f9f2781",
+    "vector_source": "S:\\GateLock_Antigravity (5)\\GateLock_Antigravity\\GateLock_Base_Paper\\generated\\c432\\vectors.mem",
+    "seed": 1
+  },
+  {
+    "label": "c880_g8",
+    "npi": 60,
+    "npo": 26,
+    "nkey": 16,
+    "total_keys": 65536,
+    "test_vectors": 20000,
+    "exhaustive_pi": false,
+    "total_enumerated": 65536,
+    "rejected": 65536,
+    "sampled_survivors": 0,
+    "formally_rejected": 0,
+    "proven_equivalent": 0,
+    "timed_out": 0,
+    "wall_seconds": 21.187,
+    "timeout_s": 300,
+    "status": "COMPLETE",
+    "accounting_check": true,
+    "benchmark": "c880",
+    "gates": 8,
+    "original_sha256": "976ed283e32eb30e634cb88cea00e91461f3629bf89f17ef2c42a2c479fdfaa1",
+    "locked_sha256": "aefd54a45d342666408d52886157ed32a3ac1a370d078f92915bdfcc9405c9ce",
+    "vector_source": "S:\\GateLock_Antigravity (5)\\GateLock_Antigravity\\GateLock_Base_Paper\\generated\\c880\\vectors.mem",
+    "seed": 1
+  },
+  {
+    "label": "c1908_g8",
+    "npi": 33,
+    "npo": 25,
+    "nkey": 16,
+    "total_keys": 65536,
+    "test_vectors": 20000,
+    "exhaustive_pi": false,
+    "total_enumerated": 65536,
+    "rejected": 65536,
+    "sampled_survivors": 0,
+    "formally_rejected": 0,
+    "proven_equivalent": 0,
+    "timed_out": 0,
+    "wall_seconds": 38.265,
+    "timeout_s": 300,
+    "status": "COMPLETE",
+    "accounting_check": true,
+    "benchmark": "c1908",
+    "gates": 8,
+    "original_sha256": "f6c7486ae9a5395da829bceb13ef92c7c40648fde42ed8b0cb040944b44f3266",
+    "locked_sha256": "dd5049374c0156fb5c30c01a1e29f3d62ab7dc5fae0c43d1bc7a9bbb4f503819",
+    "vector_source": "S:\\GateLock_Antigravity (5)\\GateLock_Antigravity\\GateLock_Base_Paper\\generated\\c1908\\vectors.mem",
+    "seed": 1
+  }
+]

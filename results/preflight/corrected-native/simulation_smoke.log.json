@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "smoke.vvp"
+  ],
+  "executable": "C:\\VLSI_Tools\\oss-cad-suite\\bin\\vvp.exe",
+  "initialization": "C:\\VLSI_Tools\\oss-cad-suite\\environment.bat",
+  "cwd": "C:\\Users\\thali\\OneDrive\\Desktop\\Hardware_Security_Trust\\GateLock_Base_Paper\\results\\preflight\\corrected-native",
+  "started_utc": "2026-11-27T09:48:54.742264+00:00",
+  "seconds": 0.328,
+  "timeout_s": 180,
+  "exit_code": 0,
+  "failure": null,
+  "log_sha256": "e69bfcc15b13d1ceee82b8bc2c631480cde6904cbdfb841c7d10883bff50af42"
+}

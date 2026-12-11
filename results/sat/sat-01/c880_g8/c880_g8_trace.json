@@ -1,0 +1,38 @@
+{
+  "config": {
+    "benchmark": "c880",
+    "gates": 8,
+    "key_bits": 16
+  },
+  "dips": [
+    {
+      "iteration": 1,
+      "dip_value": 620810712939236737,
+      "dip_binary": "100010011101100100000000110111100001100000000000110110000001",
+      "oracle_output": 394720,
+      "oracle_binary": "00000001100000010111100000",
+      "solver_seconds": 0.0
+    }
+  ],
+  "result": {
+    "benchmark": "c880",
+    "gates": 8,
+    "external_key_bits": 16,
+    "seed": 1,
+    "original_bench": "S:\\GateLock_Antigravity (5)\\GateLock_Antigravity\\GateLock_Base_Paper\\benchmarks\\original\\c880.bench",
+    "locked_bench": "S:\\GateLock_Antigravity (5)\\GateLock_Antigravity\\GateLock_Base_Paper\\generated\\c880\\g08\\c880_g8_locked.bench",
+    "original_sha256": "976ed283e32eb30e634cb88cea00e91461f3629bf89f17ef2c42a2c479fdfaa1",
+    "locked_sha256": "aefd54a45d342666408d52886157ed32a3ac1a370d078f92915bdfcc9405c9ce",
+    "solver": "minisat22",
+    "solver_library": "PySAT",
+    "timeout_s": 300,
+    "wall_seconds": 0.016,
+    "solver_seconds": 0.0,
+    "dips": 2,
+    "status": "UNSAT_FIXED_KEY",
+    "candidate_key": null,
+    "candidate_key_hex": null,
+    "validation": "NO_CANDIDATE",
+    "counterexample": null
+  }
+}
